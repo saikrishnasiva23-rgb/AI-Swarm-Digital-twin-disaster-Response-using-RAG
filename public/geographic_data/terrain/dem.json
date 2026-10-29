@@ -1,0 +1,195 @@
+{
+  "bbox": {
+    "west": 79.6,
+    "south": 11.8,
+    "east": 79.92,
+    "north": 12.08
+  },
+  "cols": 871,
+  "rows": 774,
+  "cellMeters": 40,
+  "dLon": 0.0003673938002296296,
+  "dLat": 0.00036175710594315164,
+  "rowOrder": "north-to-south",
+  "elevation": {
+    "file": "terrain/dem.bin",
+    "encoding": "float32-le",
+    "unit": "m",
+    "noData": -9999,
+    "classification": "REAL",
+    "source": "AWS Terrain Tiles (Terrarium) z14 – SRTM-derived; offshore: z10 coarse bathymetry (GEBCO/ETOPO1)",
+    "stats": {
+      "min": -67.819,
+      "max": 69.939,
+      "mean": 13.261
+    },
+    "accuracyNote": "SRTM ≈ ±10–16 m absolute vertical, includes canopy/building bias; offshore values are coarse bathymetry",
+    "processing": {
+      "resampling": "exact area-average (box filter with fractional edge weights) of all Terrarium pixels falling inside each cell",
+      "decode": "elevation_m = (R*256 + G + B/256) - 32768",
+      "zoom": 14,
+      "tileCount": 288,
+      "missingTiles": 0,
+      "meanSourcePixelsPerCell": 18.4,
+      "cellsPartiallyCovered": 0,
+      "filledCells": 0,
+      "openSeaCells": 161977,
+      "bathymetry": {
+        "applied": true,
+        "zoom": 10,
+        "source": "GEBCO / ETOPO1 bathymetry as carried by the same AWS Terrain Tiles at low zoom (native resolution ≈ 450 m or coarser)",
+        "reason": "AWS tiles at z11–z14 are a flat 0 m over open sea (SRTM water mask); real bathymetry exists only at z<=10",
+        "rule": "open-sea cells (|z14 value| <= 0.05 m and flood-connected to the grid boundary) = min(0, bilinear z10 using only pixels whose whole z14 footprint is flat open water); land, lakes and rivers untouched",
+        "artefactGuard": "z10 pixels that touch the coast/land are not used (the composite tiles contain junk values of -100…-400 m in the land/sea transition)",
+        "trustedPixels": 21331,
+        "untrustedPixelsNearCoastOrLand": 52397,
+        "seaCells": 161977,
+        "deepenedCells": 157348,
+        "keptAtZero": 4629,
+        "filledFromSeaNeighbours": 1730,
+        "deepestM": -67.82,
+        "accuracy": "coarse (metres to tens of metres), not survey-grade, not for navigation"
+      },
+      "rowOrder": "row 0 = north, col 0 = west, idx = row*cols + col"
+    }
+  },
+  "surface": {
+    "file": "terrain/surface_mask.bin",
+    "encoding": "uint8",
+    "legend": {
+      "0": "land",
+      "1": "sea",
+      "2": "inland water"
+    },
+    "classification": "REAL",
+    "source": "OpenStreetMap (coastline → sea polygon; water polygons; river/canal centre lines) rasterised on the canonical grid",
+    "method": "cell-centre-in-polygon (scanline). 2 = open-water polygons (all waterBodies kinds except wetland) ∪ cells within 30 m of waterway=river / 20 m of waterway=canal lines; 1 = inside sea.geojson (overrides); 0 = land.",
+    "stats": {
+      "histogram": {
+        "land": 478038,
+        "sea": 168269,
+        "inlandWater": 27847
+      },
+      "seaFraction": 0.2496,
+      "seaKm2": 269.33,
+      "inlandWaterKm2": 44.57,
+      "demAgreement": {
+        "demNegativeCells": 160389,
+        "ofWhichSea": 159636,
+        "seaCellsAbove2m": 983,
+        "landCellsBelowMinus2m": 13
+      },
+      "pointChecks": {
+        "sea 79.90E 11.93N": 1,
+        "JIPMER": 0,
+        "study centre": 0,
+        "inland 79.63E 11.92N": 0,
+        "Ousteri lake 79.75E 11.957N": 2
+      }
+    }
+  },
+  "landcover": {
+    "file": "terrain/landcover.bin",
+    "encoding": "uint8",
+    "legend": {
+      "0": "unmapped/open",
+      "1": "residential",
+      "2": "commercial/industrial",
+      "3": "institutional/public",
+      "4": "farmland",
+      "5": "forest/scrub",
+      "6": "recreation/beach/sand",
+      "7": "wetland"
+    },
+    "classification": "REAL (OSM landuse/natural) – 0 where unmapped",
+    "source": "OpenStreetMap landuse/natural polygons (landuse.geojson) + natural=wetland (waterBodies.geojson)",
+    "method": "cell-centre-in-polygon (scanline), polygons painted largest-first so smaller/more specific ones win; sea cells reset to 0. Mapping: landuse=residential→1, landuse=garages→1, landuse=commercial→2, landuse=retail→2, landuse=industrial→2, landuse=harbour→2, landuse=port→2, landuse=railway→2, landuse=institutional→3, landuse=education→3, landuse=religious→3, landuse=military→3, landuse=cemetery→3, landuse=churchyard→3, landuse=farmland→4, landuse=farmyard→4, landuse=orchard→4, landuse=meadow→4, landuse=plant_nursery→4, landuse=nursery→4, landuse=greenhouse_horticulture→4, landuse=aquaculture→4, landuse=vineyard→4, landuse=allotments→4, landuse=forest→5, natural=wood→5, natural=scrub→5, natural=heath→5, natural=grassland→5, landuse=grass→6, landuse=recreation_ground→6, landuse=village_green→6, landuse=flowerbed→6, natural=beach→6, natural=sand→6, amenity=school→3, amenity=college→3, amenity=university→3, amenity=kindergarten→3, amenity=hospital→3, amenity=townhall→3, amenity=community_centre→3, amenity=place_of_worship→3, amenity=police→3, amenity=fire_station→3, amenity=library→3, amenity=courthouse→3, amenity=prison→3, amenity=marketplace→2, leisure=park→6, leisure=garden→6, leisure=stadium→6, leisure=pitch→6, leisure=sports_centre→6, leisure=playground→6, leisure=golf_course→6, leisure=recreation_ground→6, leisure=track→6, natural=wetland→7; others 0.",
+    "stats": {
+      "unmapped/open": {
+        "cells": 630769,
+        "km2": 1009.59
+      },
+      "residential": {
+        "cells": 3866,
+        "km2": 6.19
+      },
+      "commercial/industrial": {
+        "cells": 5718,
+        "km2": 9.15
+      },
+      "institutional/public": {
+        "cells": 3684,
+        "km2": 5.9
+      },
+      "farmland": {
+        "cells": 1579,
+        "km2": 2.53
+      },
+      "forest/scrub": {
+        "cells": 26494,
+        "km2": 42.41
+      },
+      "recreation/beach/sand": {
+        "cells": 1165,
+        "km2": 1.86
+      },
+      "wetland": {
+        "cells": 879,
+        "km2": 1.41
+      }
+    }
+  },
+  "population": {
+    "file": "terrain/population_density.bin",
+    "encoding": "float32-le",
+    "unit": "persons per cell",
+    "classification": "ESTIMATED",
+    "method": "ESTIMATED, NOT census data: per-building popEst = effective footprint area (A up to 3000 m², 0.3 × the part above) × floors × occupancy by building type (persons/m² floor area: residential 0.045, other 0.02, healthcare 0.02, commercial 0.015, education 0.012, institutional 0.01, public 0.006, industrial 0.004, religious 0.003, agricultural 0.0005, utility 0), scaled (k = 1.4367) so the sum over buildings with centroid in regions.core equals targetCoreTotal = 650000 (simulation_config/population.json: Approximate census-informed assumption: the 2011 Census of India population of the Puducherry Urban Agglomeration (Puducherry + Ozhukarai municipalities and adjoining census towns) is commonly quoted as ≈ 657 000; rounded to 650 000 for the built-up area inside regions.core. 2011 figure, not current; not verified against the census tables by this build.); rasterised by footprint centroid into the 40 m canonical grid (871×774, row 0 = north).",
+    "total": 651035.6,
+    "source": "OpenStreetMap building footprints (REAL geometry) + ESTIMATED height/occupancy model + census-informed target total",
+    "stats": {
+      "coreTotal": 650000,
+      "maxCellPersons": 1546.7,
+      "occupiedCells": 8701,
+      "cellAreaM2Approx": 1600.6,
+      "top5Cells": [
+        {
+          "lon": 79.791596,
+          "lat": 11.904729,
+          "persons": 1546.7,
+          "row": 484,
+          "col": 521
+        },
+        {
+          "lon": 79.847807,
+          "lat": 12.021214,
+          "persons": 1330.1,
+          "row": 162,
+          "col": 674
+        },
+        {
+          "lon": 79.824294,
+          "lat": 11.940181,
+          "persons": 1187.9,
+          "row": 386,
+          "col": 610
+        },
+        {
+          "lon": 79.844868,
+          "lat": 12.014341,
+          "persons": 1059.4,
+          "row": 181,
+          "col": 666
+        },
+        {
+          "lon": 79.798576,
+          "lat": 11.950672,
+          "persons": 804.7,
+          "row": 357,
+          "col": 540
+        }
+      ]
+    },
+    "note": "Not a real-time count and not census data at cell level. Unmapped buildings (OSM completeness is partial) hold zero population; their residents are redistributed to mapped footprints by the scale factor."
+  }
+}

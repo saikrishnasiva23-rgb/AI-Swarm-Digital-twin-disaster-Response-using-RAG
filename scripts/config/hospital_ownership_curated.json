@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "owner": "DATA-BUILD-POI (scripts/build-pois.mjs)",
+  "purpose": "Step (3) of the ownership rule of docs/ARCHITECTURE.md section 21.3: a SMALL curated table for well-known institutions whose ownership is public knowledge. Applied only after explicit OSM tags (1) and the documented name rules (2), EXCEPT entries marked \"authority\": \"override\", which are used ONLY where an OSM tag contradicts well-documented public information (the conflict is reported in data-raw/reports/medical_dataset_summary.json -> ownershipConflicts). Every entry carries a basis note. These are public-information classifications, not an official registry: verify against the institutions' own statements / Government of Puducherry and NMC lists before operational use.",
+  "fields": "key, label (institution name used in classificationBasis), required (one of the seven ARCHITECTURE section 4 hospitals), match.osmIds (exact OSM ids, primary first) and/or match.namePatterns (case-insensitive regex on the OSM name/short_name), primaryOsmId (record whose id/position the merged facility keeps), fullName/shortName (display names for the required seven; OSM name is kept as osmName), expected {lat,lon} (ARCHITECTURE section 4 position for QA, tolerance 600 m), ownership (owner's value set), isMedicalCollege, operatorName, authority ('fallback' = step 3 | 'override' = beats a contradicting OSM tag), basis.",
+  "entries": [
+    {
+      "key": "jipmer",
+      "label": "Jawaharlal Institute of Postgraduate Medical Education and Research (JIPMER)",
+      "required": true,
+      "match": {
+        "osmIds": [
+          "r16127659",
+          "n6908065227"
+        ]
+      },
+      "primaryOsmId": "r16127659",
+      "fullName": "Jawaharlal Institute of Postgraduate Medical Education and Research (JIPMER)",
+      "shortName": "JIPMER",
+      "expected": {
+        "lat": 11.9525,
+        "lon": 79.7995
+      },
+      "ownership": "government",
+      "isMedicalCollege": true,
+      "operatorName": "Government of India (Ministry of Health and Family Welfare)",
+      "authority": "fallback",
+      "basis": "JIPMER is an Institute of National Importance of the Government of India under the Ministry of Health and Family Welfare (JIPMER Act, 2008); public information; verify."
+    },
+    {
+      "key": "igggh",
+      "label": "Indira Gandhi Government General Hospital",
+      "required": true,
+      "match": {
+        "osmIds": [
+          "w334271509",
+          "w298331991"
+        ]
+      },
+      "primaryOsmId": "w334271509",
+      "fullName": "Indira Gandhi Government General Hospital",
+      "shortName": "IGGGH",
+      "expected": {
+        "lat": 11.9319,
+        "lon": 79.8325
+      },
+      "ownership": "government",
+      "isMedicalCollege": false,
+      "operatorName": "Government of Puducherry (Directorate of Health and Family Welfare Services)",
+      "authority": "fallback",
+      "basis": "Indira Gandhi Government General Hospital is the Government of Puducherry's general hospital in the town centre; public information; verify."
+    },
+    {
+      "key": "igmcri",
+      "label": "Indira Gandhi Medical College and Research Institute",
+      "required": true,
+      "match": {
+        "osmIds": [
+          "n1397071045"
+        ]
+      },
+      "primaryOsmId": "n1397071045",
+      "fullName": "Indira Gandhi Medical College and Research Institute",
+      "shortName": "IGMCRI",
+      "expected": {
+        "lat": 11.9404,
+        "lon": 79.7962
+      },
+      "ownership": "government",
+      "isMedicalCollege": true,
+      "operatorName": "Government of Puducherry",
+      "authority": "fallback",
+      "basis": "IGMCRI (Kathirkamam) is the Government of Puducherry's medical college and teaching hospital; public information; verify. OSM also tags operator:type=government."
+    },
+    {
+      "key": "rggwch",
+      "label": "Rajiv Gandhi Government Women and Children Hospital",
+      "required": true,
+      "match": {
+        "osmIds": [
+          "w332629251"
+        ]
+      },
+      "primaryOsmId": "w332629251",
+      "fullName": "Rajiv Gandhi Government Women and Children Hospital",
+      "shortName": "RGGWCH",
+      "expected": {
+        "lat": 11.9377,
+        "lon": 79.8069
+      },
+      "ownership": "government",
+      "isMedicalCollege": false,
+      "operatorName": "Government of Puducherry",
+      "authority": "fallback",
+      "basis": "Rajiv Gandhi Government Women and Children Hospital is a Government of Puducherry hospital (name and OSM operator=State Government); public information; verify."
+    },
+    {
+      "key": "pims",
+      "label": "Pondicherry Institute of Medical Sciences",
+      "required": true,
+      "match": {
+        "osmIds": [
+          "w464766467"
+        ]
+      },
+      "primaryOsmId": "w464766467",
+      "fullName": "Pondicherry Institute of Medical Sciences",
+      "shortName": "PIMS",
+      "expected": {
+        "lat": 12.047,
+        "lon": 79.8556
+      },
+      "ownership": "private",
+      "isMedicalCollege": true,
+      "operatorName": "Madras Medical Mission (private)",
+      "authority": "fallback",
+      "basis": "PIMS (Kalapet) is a private medical college and hospital run by the Madras Medical Mission; public information; verify."
+    },
+    {
+      "key": "svmch",
+      "label": "Sri Venkateshwaraa Medical College Hospital and Research Centre",
+      "required": true,
+      "match": {
+        "osmIds": [
+          "n6908083730"
+        ]
+      },
+      "primaryOsmId": "n6908083730",
+      "fullName": "Sri Venkateshwaraa Medical College Hospital and Research Centre",
+      "shortName": "SVMCH",
+      "expected": {
+        "lat": 11.9036,
+        "lon": 79.7006
+      },
+      "ownership": "private",
+      "isMedicalCollege": true,
+      "operatorName": "private (self-financing) medical college",
+      "authority": "override",
+      "basis": "Sri Venkateshwaraa Medical College Hospital and Research Centre (Ariyur) is a private self-financing medical college; public information; verify. The OSM tag operator:type=government on node 6908083730 contradicts this and is overridden (reported)."
+    },
+    {
+      "key": "smvmch",
+      "label": "Sri Manakula Vinayagar Medical College and Hospital",
+      "required": true,
+      "match": {
+        "osmIds": [
+          "n1841354844"
+        ]
+      },
+      "primaryOsmId": "n1841354844",
+      "fullName": "Sri Manakula Vinayagar Medical College and Hospital",
+      "shortName": "SMVMCH",
+      "expected": {
+        "lat": 11.9213,
+        "lon": 79.6282
+      },
+      "ownership": "private",
+      "isMedicalCollege": true,
+      "operatorName": "private (self-financing) medical college",
+      "authority": "override",
+      "basis": "Sri Manakula Vinayagar Medical College and Hospital (Kalitheerthalkuppam; OSM node 'Sri Manakula Vinayagar Hospital', website smvmch.ac.in) is a private self-financing medical college; public information; verify. The OSM tag operator:type=government on node 1841354844 contradicts this and is overridden (reported)."
+    },
+    {
+      "key": "chest",
+      "label": "Government Hospital for Chest Diseases",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "Government Hospital for Chest Diseases"
+        ]
+      },
+      "ownership": "government",
+      "isMedicalCollege": false,
+      "operatorName": "Government of Puducherry",
+      "authority": "fallback",
+      "basis": "Government Hospital for Chest Diseases (Gorimedu) is a Government of Puducherry hospital; public information; verify."
+    },
+    {
+      "key": "mgmcri",
+      "label": "Mahatma Gandhi Medical College and Research Institute",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "Mahatma Gandhi Medical College"
+        ]
+      },
+      "ownership": "private",
+      "isMedicalCollege": true,
+      "operatorName": "Sri Balaji Vidyapeeth (deemed-to-be university, private)",
+      "authority": "fallback",
+      "basis": "Mahatma Gandhi Medical College and Research Institute (Pillaiyarkuppam) is a private medical college, a constituent of Sri Balaji Vidyapeeth; public information; verify."
+    },
+    {
+      "key": "avmc",
+      "label": "Aarupadai Veedu Medical College and Hospital",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "Aarupadai Veedu Medical College"
+        ]
+      },
+      "ownership": "private",
+      "isMedicalCollege": true,
+      "operatorName": "Vinayaka Mission's Research Foundation (deemed-to-be university, private)",
+      "authority": "fallback",
+      "basis": "Aarupadai Veedu Medical College and Hospital (Kirumampakkam) is a private medical college of Vinayaka Mission's Research Foundation; public information; verify. OSM also tags operator:type=private."
+    },
+    {
+      "key": "slims",
+      "label": "Sri Lakshmi Narayana Institute of Medical Sciences",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "Sri Lakshmi ?narayana Institute of Medical Sciences"
+        ]
+      },
+      "ownership": "private",
+      "isMedicalCollege": true,
+      "operatorName": "private (self-financing) medical college",
+      "authority": "fallback",
+      "basis": "Sri Lakshmi Narayana Institute of Medical Sciences (Osudu / Kudapakkam) is a private self-financing medical college; public information; verify."
+    },
+    {
+      "key": "mgpgids",
+      "label": "Mahatma Gandhi Postgraduate Institute of Dental Sciences",
+      "required": false,
+      "match": {
+        "osmIds": [
+          "r8280940"
+        ]
+      },
+      "ownership": "government",
+      "isMedicalCollege": true,
+      "operatorName": "Government of Puducherry",
+      "authority": "fallback",
+      "basis": "OSM 'Mahatma Gandhi Dental College' (Link Road, JIPMER campus side, postcode 605006) is identified as the Mahatma Gandhi Postgraduate Institute of Dental Sciences (Gorimedu), a Government of Puducherry dental college and hospital; identification by name + location; public information; verify."
+    },
+    {
+      "key": "jipmer-rhc",
+      "label": "JIPMER Rural Health Centre",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "^JIPMER Rural Health Cent(re|er)"
+        ]
+      },
+      "ownership": "government",
+      "isMedicalCollege": false,
+      "operatorName": "JIPMER (Government of India)",
+      "authority": "fallback",
+      "basis": "Facility named as JIPMER's rural health centre; JIPMER is a Government of India institute; public information; verify."
+    },
+    {
+      "key": "echs",
+      "label": "ECHS Polyclinic (Ex-Servicemen Contributory Health Scheme)",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "\\bECHS\\b"
+        ]
+      },
+      "ownership": "government",
+      "isMedicalCollege": false,
+      "operatorName": "Ex-Servicemen Contributory Health Scheme (Ministry of Defence, Government of India)",
+      "authority": "fallback",
+      "basis": "ECHS polyclinics are run by the Ex-Servicemen Contributory Health Scheme of the Ministry of Defence, Government of India; public information; verify."
+    },
+    {
+      "key": "aravind",
+      "label": "Aravind Eye Hospital",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "^Aravind Eye Hospital"
+        ]
+      },
+      "ownership": "private",
+      "isMedicalCollege": false,
+      "operatorName": "Aravind Eye Care System (non-government charitable trust)",
+      "authority": "fallback",
+      "basis": "Aravind Eye Hospitals belong to the Aravind Eye Care System, a non-government (charitable trust) hospital network; public information; verify."
+    },
+    {
+      "key": "pims-city",
+      "label": "PIMS city centre",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "^PIMS\\b"
+        ]
+      },
+      "ownership": "private",
+      "isMedicalCollege": false,
+      "operatorName": "Pondicherry Institute of Medical Sciences (private)",
+      "authority": "fallback",
+      "basis": "Facility named as a city centre of PIMS (Pondicherry Institute of Medical Sciences, a private institution of the Madras Medical Mission); public information; verify."
+    },
+    {
+      "key": "pu-health-centre",
+      "label": "Pondicherry University Health Centre",
+      "required": false,
+      "match": {
+        "osmIds": [
+          "w396682392"
+        ]
+      },
+      "ownership": "government",
+      "isMedicalCollege": false,
+      "operatorName": "Pondicherry University (Central University, Government of India)",
+      "authority": "fallback",
+      "basis": "OSM way 396682392 'University Health Center' lies on the Pondicherry University campus (Kalapet); Pondicherry University is a Central University of the Government of India, so its campus health centre is a public institution; public information; verify."
+    },
+    {
+      "key": "vasan-eye",
+      "label": "Vasan Eye Care Hospital",
+      "required": false,
+      "match": {
+        "namePatterns": [
+          "^Vasan Eye Care"
+        ]
+      },
+      "ownership": "private",
+      "isMedicalCollege": false,
+      "operatorName": "Vasan Eye Care (private hospital chain)",
+      "authority": "fallback",
+      "basis": "Vasan Eye Care is a private (company-owned) eye-hospital chain; public information; verify."
+    }
+  ]
+}

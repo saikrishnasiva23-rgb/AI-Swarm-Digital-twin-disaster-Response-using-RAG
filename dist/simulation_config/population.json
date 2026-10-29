@@ -1,0 +1,30 @@
+{
+  "classification": "ESTIMATED",
+  "targetCoreTotal": 650000,
+  "appliesTo": "regions.core of config/region.json (79.74–79.87 E, 11.88–12.06 N): the sum of buildings.popEst over footprints whose centroid lies inside equals targetCoreTotal",
+  "basis": "Approximate census-informed assumption: the 2011 Census of India population of the Puducherry Urban Agglomeration (Puducherry + Ozhukarai municipalities and adjoining census towns) is commonly quoted as ≈ 657 000; rounded to 650 000 for the built-up area inside regions.core. 2011 figure, not current; not verified against the census tables by this build.",
+  "notes": "ESTIMATED population model input — NOT census data at building level and NOT a real-time count. Per-building popEst = footprint area × floors × occupancy-by-type, scaled so the core sum equals targetCoreTotal (see buildings/index.json.populationModel). Change targetCoreTotal and run `node scripts/build-population.mjs` to rescale.",
+  "model": {
+    "occupancyPersonsPerM2FloorArea": {
+      "residential": 0.045,
+      "other": 0.02,
+      "healthcare": 0.02,
+      "commercial": 0.015,
+      "education": 0.012,
+      "institutional": 0.01,
+      "public": 0.006,
+      "industrial": 0.004,
+      "religious": 0.003,
+      "agricultural": 0.0005,
+      "utility": 0
+    },
+    "largeFootprint": {
+      "thresholdM2": 3000,
+      "marginalFactor": 0.3,
+      "rule": "effective area = min(A, 3000) + 0.3 × max(0, A − 3000) m²"
+    },
+    "floors": "tagged building:levels; else max(1, round((height - 1.0 m) / storey height of the type)) — inverts the estimated height model exactly",
+    "rounding": "0.1 person, largest remainder over core buildings (core sum exact)",
+    "raster": "terrain/population_density.bin — Float32 LE persons per 40 m cell, centroid-in-cell accumulation"
+  }
+}

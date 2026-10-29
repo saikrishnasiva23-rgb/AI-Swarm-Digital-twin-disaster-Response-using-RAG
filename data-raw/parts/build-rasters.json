@@ -1,0 +1,93 @@
+{
+ "generatedAt": "2026-10-06T18:45:04.726Z",
+ "script": "scripts/build-rasters.mjs",
+ "datasets": {},
+ "demBlocks": {
+  "surface": {
+   "file": "terrain/surface_mask.bin",
+   "encoding": "uint8",
+   "legend": {
+    "0": "land",
+    "1": "sea",
+    "2": "inland water"
+   },
+   "classification": "REAL",
+   "source": "OpenStreetMap (coastline → sea polygon; water polygons; river/canal centre lines) rasterised on the canonical grid",
+   "method": "cell-centre-in-polygon (scanline). 2 = open-water polygons (all waterBodies kinds except wetland) ∪ cells within 30 m of waterway=river / 20 m of waterway=canal lines; 1 = inside sea.geojson (overrides); 0 = land.",
+   "stats": {
+    "histogram": {
+     "land": 478038,
+     "sea": 168269,
+     "inlandWater": 27847
+    },
+    "seaFraction": 0.2496,
+    "seaKm2": 269.33,
+    "inlandWaterKm2": 44.57,
+    "demAgreement": {
+     "demNegativeCells": 160389,
+     "ofWhichSea": 159636,
+     "seaCellsAbove2m": 983,
+     "landCellsBelowMinus2m": 13
+    },
+    "pointChecks": {
+     "sea 79.90E 11.93N": 1,
+     "JIPMER": 0,
+     "study centre": 0,
+     "inland 79.63E 11.92N": 0,
+     "Ousteri lake 79.75E 11.957N": 2
+    }
+   }
+  },
+  "landcover": {
+   "file": "terrain/landcover.bin",
+   "encoding": "uint8",
+   "legend": {
+    "0": "unmapped/open",
+    "1": "residential",
+    "2": "commercial/industrial",
+    "3": "institutional/public",
+    "4": "farmland",
+    "5": "forest/scrub",
+    "6": "recreation/beach/sand",
+    "7": "wetland"
+   },
+   "classification": "REAL (OSM landuse/natural) – 0 where unmapped",
+   "source": "OpenStreetMap landuse/natural polygons (landuse.geojson) + natural=wetland (waterBodies.geojson)",
+   "method": "cell-centre-in-polygon (scanline), polygons painted largest-first so smaller/more specific ones win; sea cells reset to 0. Mapping: landuse=residential→1, landuse=garages→1, landuse=commercial→2, landuse=retail→2, landuse=industrial→2, landuse=harbour→2, landuse=port→2, landuse=railway→2, landuse=institutional→3, landuse=education→3, landuse=religious→3, landuse=military→3, landuse=cemetery→3, landuse=churchyard→3, landuse=farmland→4, landuse=farmyard→4, landuse=orchard→4, landuse=meadow→4, landuse=plant_nursery→4, landuse=nursery→4, landuse=greenhouse_horticulture→4, landuse=aquaculture→4, landuse=vineyard→4, landuse=allotments→4, landuse=forest→5, natural=wood→5, natural=scrub→5, natural=heath→5, natural=grassland→5, landuse=grass→6, landuse=recreation_ground→6, landuse=village_green→6, landuse=flowerbed→6, natural=beach→6, natural=sand→6, amenity=school→3, amenity=college→3, amenity=university→3, amenity=kindergarten→3, amenity=hospital→3, amenity=townhall→3, amenity=community_centre→3, amenity=place_of_worship→3, amenity=police→3, amenity=fire_station→3, amenity=library→3, amenity=courthouse→3, amenity=prison→3, amenity=marketplace→2, leisure=park→6, leisure=garden→6, leisure=stadium→6, leisure=pitch→6, leisure=sports_centre→6, leisure=playground→6, leisure=golf_course→6, leisure=recreation_ground→6, leisure=track→6, natural=wetland→7; others 0.",
+   "stats": {
+    "unmapped/open": {
+     "cells": 630769,
+     "km2": 1009.59
+    },
+    "residential": {
+     "cells": 3866,
+     "km2": 6.19
+    },
+    "commercial/industrial": {
+     "cells": 5718,
+     "km2": 9.15
+    },
+    "institutional/public": {
+     "cells": 3684,
+     "km2": 5.9
+    },
+    "farmland": {
+     "cells": 1579,
+     "km2": 2.53
+    },
+    "forest/scrub": {
+     "cells": 26494,
+     "km2": 42.41
+    },
+    "recreation/beach/sand": {
+     "cells": 1165,
+     "km2": 1.86
+    },
+    "wetland": {
+     "cells": 879,
+     "km2": 1.41
+    }
+   }
+  }
+ }
+}

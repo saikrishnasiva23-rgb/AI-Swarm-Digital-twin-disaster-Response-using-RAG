@@ -1,0 +1,13 @@
+{
+ "cacheKey": "coastline__all",
+ "label": "coastline__all",
+ "fetchedAt": "2026-10-05T17:01:04.219Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 1.3,
+ "attempts": 1,
+ "elements": 16,
+ "bytes": 55951,
+ "osmBase": "2026-10-05T16:59:01Z",
+ "transform": null,
+ "query": "[out:json][timeout:120];\n(\n  way[natural=coastline](11.65,79.45,12.23,80.07);\n);\nout geom(11.65,79.45,12.23,80.07);"
+}

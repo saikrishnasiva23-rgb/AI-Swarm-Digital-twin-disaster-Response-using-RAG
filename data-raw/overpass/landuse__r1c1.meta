@@ -1,0 +1,13 @@
+{
+ "cacheKey": "landuse__r1c1",
+ "label": "landuse__r1c1",
+ "fetchedAt": "2026-10-05T18:11:07.613Z",
+ "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "seconds": 24,
+ "attempts": 1,
+ "elements": 450,
+ "bytes": 377866,
+ "osmBase": "2026-10-05T18:09:06Z",
+ "transform": null,
+ "query": "[out:json][timeout:240];\n(\n  way[landuse](11.94,79.76,12.08,79.92);\n  relation[landuse](11.94,79.76,12.08,79.92);\n  way[natural~\"^(wood|scrub|grassland|sand|beach|heath)$\"](11.94,79.76,12.08,79.92);\n  relation[natural~\"^(wood|scrub|grassland|sand|beach|heath)$\"](11.94,79.76,12.08,79.92);\n);\nout geom(11.78,79.58,12.1,79.94);"
+}

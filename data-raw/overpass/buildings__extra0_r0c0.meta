@@ -1,0 +1,13 @@
+{
+ "cacheKey": "buildings__extra0_r0c0",
+ "label": "buildings__extra0_r0c0",
+ "fetchedAt": "2026-10-05T17:52:36.860Z",
+ "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "seconds": 17.6,
+ "attempts": 3,
+ "elements": 0,
+ "bytes": 247,
+ "osmBase": "2026-10-05T17:50:51Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  way[building](11.885,79.685,11.9025,79.7025);\n  relation[building](11.885,79.685,11.9025,79.7025);\n);\nout geom;"
+}

@@ -1,0 +1,20 @@
+{
+  "datasets": {
+    "dem": {
+      "file": "terrain/dem.json",
+      "kind": "json",
+      "classification": "REAL",
+      "source": "AWS Open Data Terrain Tiles (Terrarium PNG) z14, https://s3.amazonaws.com/elevation-tiles-prod/terrarium/… — composite DEM (SRTM-derived on land; offshore bathymetry from the same tiles at z10)",
+      "license": "AWS Open Data \"Terrain Tiles\" (Mapzen/Tilezen \"joerd\" composite DEM). Open data; the underlying sources are public-domain or openly licensed with attribution requested. Attribution: credit the Terrain Tiles dataset (AWS Open Data, originally Mapzen/Tilezen) and its component sources — NASA/USGS SRTM (land), USGS GMTED2010, NOAA ETOPO1 and GEBCO (bathymetry); the full source list is the Tilezen attribution page https://github.com/tilezen/joerd/blob/master/docs/attribution.md. The tiles do not expose per-pixel provenance, so which component supplied a given pixel is not recorded here (SRTM is expected on land in this region).",
+      "fetchedAt": "2026-10-05T16:43:44.339Z",
+      "featureCount": 674154,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "Canonical 871x774 grid (~40 m cells, row 0 = north). Elevation metres above mean sea level, little-endian Float32 in terrain/dem.bin; resampled by exact area-averaging of ~18 source pixels per cell (z14 pixel ≈ 9.3 m; underlying SRTM resolution ≈ 30 m). 288 tiles, 0 missing, 0 NODATA cells filled from neighbours. Offshore: the z14 tiles are a flat 0 m over open sea, so 157348 open-sea cells (of 161977) carry the same dataset's z10 GEBCO/ETOPO1 bathymetry (coarse, deepest -68 m in the domain; bathymetry pixels touching the coast are discarded as unreliable and filled from open-sea neighbours). SRTM is a surface model: ≈ ±10–16 m absolute vertical error, canopy/building bias; offshore values are coarse bathymetry (not survey-grade, not for navigation). The surface/landcover/population sub-rasters are merged into dem.json by finalize-data.mjs."
+    }
+  }
+}

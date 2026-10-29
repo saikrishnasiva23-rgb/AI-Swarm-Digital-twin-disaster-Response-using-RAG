@@ -1,0 +1,2157 @@
+{
+ "generatedAt": "2026-10-06T04:27:56.370Z",
+ "source": "OpenStreetMap via Overpass API",
+ "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+ "osmBaseTimestamp": "2026-10-06T04:26:34Z",
+ "filesRelativeTo": "data-raw/ (the directory containing this manifest); data files are data-raw/overpass/<dataset>__<tile>.json",
+ "rawFormatNote": "Overpass JSON written compactly. Ways: nodes[] + geometry[] + bounds; relations: members[] with geometry + bounds; POI datasets (\"geom+center\") additionally carry center{lat,lon} (bbox midpoint). Clipped datasets have null geometry entries outside clipBBox. DEDUPE by type+id across tile files.",
+ "region": {
+  "sim": {
+   "west": 79.6,
+   "south": 11.8,
+   "east": 79.92,
+   "north": 12.08,
+   "note": "Canonical DEM + simulation grid domain. Includes ~5 km of Bay of Bengal so tsunami waves originate offshore. Contains all seven required hospitals."
+  },
+  "core": {
+   "west": 79.74,
+   "south": 11.88,
+   "east": 79.87,
+   "north": 12.06,
+   "note": "Dense urban core: ALL buildings and ALL drivable road classes are loaded here."
+  },
+  "buildingsExtra": [
+   {
+    "name": "Ariyur / Sri Venkateshwaraa MC surroundings",
+    "west": 79.685,
+    "south": 11.885,
+    "east": 79.72,
+    "north": 11.92
+   }
+  ]
+ },
+ "datasets": {
+  "coastline": {
+   "files": [
+    "overpass/coastline__all.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 16,
+    "relations": 0,
+    "total": 16,
+    "uniqueTotal": 16,
+    "uniqueNodes": 0,
+    "uniqueWays": 16,
+    "uniqueRelations": 0
+   },
+   "bbox": [
+    79.45,
+    11.65,
+    80.07,
+    12.23
+   ],
+   "clipBBox": [
+    79.45,
+    11.65,
+    80.07,
+    12.23
+   ],
+   "queries": 1,
+   "waysWithNodesAndGeometry": {
+    "checked": 16,
+    "ok": 16,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "regions.sim expanded by 0.15 deg each side; geometry clipped to the expanded box (outside vertices are null). OSM coastline rule: land on the LEFT of each way direction.",
+   "tiles": [
+    {
+     "key": "coastline__all",
+     "file": "overpass/coastline__all.json",
+     "bbox": [
+      79.45,
+      11.65,
+      80.07,
+      12.23
+     ],
+     "elements": 16,
+     "bytes": 55951,
+     "fetchedAt": "2026-10-05T17:01:04.219Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.3
+    }
+   ]
+  },
+  "hospitals": {
+   "files": [
+    "overpass/hospitals__all.json"
+   ],
+   "format": "geom+center",
+   "elementCounts": {
+    "nodes": 164,
+    "ways": 44,
+    "relations": 2,
+    "total": 210,
+    "uniqueTotal": 210,
+    "uniqueNodes": 164,
+    "uniqueWays": 44,
+    "uniqueRelations": 2
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": null,
+   "queries": 1,
+   "waysWithNodesAndGeometry": {
+    "checked": 44,
+    "ok": 44,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "amenity=hospital|clinic|doctors and healthcare=hospital|clinic|centre|doctor over regions.sim. A by-id supplement file is added ONLY if one of the 7 required hospitals is not matched by those tags.",
+   "tiles": [
+    {
+     "key": "hospitals__all",
+     "file": "overpass/hospitals__all.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 210,
+     "bytes": 85772,
+     "fetchedAt": "2026-10-05T17:02:22.995Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2
+    }
+   ],
+   "extraFiles": []
+  },
+  "boundaries": {
+   "files": [
+    "overpass/boundaries__L4.json",
+    "overpass/boundaries__L5.json",
+    "overpass/boundaries__L6.json",
+    "overpass/boundaries__L7.json",
+    "overpass/boundaries__L8.json",
+    "overpass/boundaries__L9.json",
+    "overpass/boundaries__L10.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 0,
+    "relations": 17,
+    "total": 17,
+    "uniqueTotal": 17,
+    "uniqueNodes": 0,
+    "uniqueWays": 0,
+    "uniqueRelations": 17
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": [
+    79.58,
+    11.78,
+    79.94,
+    12.1
+   ],
+   "queries": 7,
+   "waysWithNodesAndGeometry": {
+    "checked": 0,
+    "ok": 0,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "administrative boundary relations admin_level 4..10 over regions.sim (one query per level); members clipped to clipBBox (outside vertices null).",
+   "tiles": [
+    {
+     "key": "boundaries__L4",
+     "file": "overpass/boundaries__L4.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 2,
+     "bytes": 138200,
+     "fetchedAt": "2026-10-05T17:02:36.434Z",
+     "mirror": "overpass-api.de",
+     "seconds": 5.7
+    },
+    {
+     "key": "boundaries__L5",
+     "file": "overpass/boundaries__L5.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 3,
+     "bytes": 117172,
+     "fetchedAt": "2026-10-05T17:08:19.996Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.5
+    },
+    {
+     "key": "boundaries__L6",
+     "file": "overpass/boundaries__L6.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 11,
+     "bytes": 135652,
+     "fetchedAt": "2026-10-05T17:08:31.724Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.4
+    },
+    {
+     "key": "boundaries__L7",
+     "file": "overpass/boundaries__L7.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 0,
+     "bytes": 247,
+     "fetchedAt": "2026-10-05T17:10:20.340Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 26.2
+    },
+    {
+     "key": "boundaries__L8",
+     "file": "overpass/boundaries__L8.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 0,
+     "bytes": 248,
+     "fetchedAt": "2026-10-05T17:13:19.684Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.8
+    },
+    {
+     "key": "boundaries__L9",
+     "file": "overpass/boundaries__L9.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 1,
+     "bytes": 2490,
+     "fetchedAt": "2026-10-05T17:14:38.266Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.7
+    },
+    {
+     "key": "boundaries__L10",
+     "file": "overpass/boundaries__L10.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.92,
+      12.08
+     ],
+     "elements": 0,
+     "bytes": 248,
+     "fetchedAt": "2026-10-05T17:14:47.239Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.4
+    }
+   ]
+  },
+  "water": {
+   "files": [
+    "overpass/water__r0c0.json",
+    "overpass/water__r0c1.json",
+    "overpass/water__r1c0.json",
+    "overpass/water__r1c1.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 146,
+    "relations": 5,
+    "total": 151,
+    "uniqueTotal": 147,
+    "uniqueNodes": 0,
+    "uniqueWays": 142,
+    "uniqueRelations": 5
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": [
+    79.58,
+    11.78,
+    79.94,
+    12.1
+   ],
+   "queries": 4,
+   "waysWithNodesAndGeometry": {
+    "checked": 146,
+    "ok": 146,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "natural=water, waterway=riverbank, landuse=reservoir, natural=wetland, water=* (ways + relations), 2x2 tiles, geometry clipped to clipBBox. Dedupe by type+id.",
+   "tiles": [
+    {
+     "key": "water__r0c0",
+     "file": "overpass/water__r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 17,
+     "bytes": 34964,
+     "fetchedAt": "2026-10-05T17:15:30.213Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 13.8
+    },
+    {
+     "key": "water__r0c1",
+     "file": "overpass/water__r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 70,
+     "bytes": 90631,
+     "fetchedAt": "2026-10-05T17:16:47.067Z",
+     "mirror": "overpass-api.de",
+     "seconds": 6.6
+    },
+    {
+     "key": "water__r1c0",
+     "file": "overpass/water__r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 11,
+     "bytes": 27157,
+     "fetchedAt": "2026-10-05T17:18:44.011Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 16.5
+    },
+    {
+     "key": "water__r1c1",
+     "file": "overpass/water__r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 53,
+     "bytes": 46901,
+     "fetchedAt": "2026-10-05T17:19:13.754Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 21
+    }
+   ]
+  },
+  "waterways": {
+   "files": [
+    "overpass/waterways__r0c0.json",
+    "overpass/waterways__r0c1.json",
+    "overpass/waterways__r1c0.json",
+    "overpass/waterways__r1c1.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 307,
+    "relations": 0,
+    "total": 307,
+    "uniqueTotal": 290,
+    "uniqueNodes": 0,
+    "uniqueWays": 290,
+    "uniqueRelations": 0
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": null,
+   "queries": 4,
+   "waysWithNodesAndGeometry": {
+    "checked": 307,
+    "ok": 307,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "waterway=river|canal|stream|drain|ditch ways, 2x2 tiles, full (unclipped) geometry. Dedupe by id.",
+   "tiles": [
+    {
+     "key": "waterways__r0c0",
+     "file": "overpass/waterways__r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 26,
+     "bytes": 46321,
+     "fetchedAt": "2026-10-05T17:19:38.969Z",
+     "mirror": "overpass-api.de",
+     "seconds": 0.9
+    },
+    {
+     "key": "waterways__r0c1",
+     "file": "overpass/waterways__r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 171,
+     "bytes": 111502,
+     "fetchedAt": "2026-10-05T17:20:16.666Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.6
+    },
+    {
+     "key": "waterways__r1c0",
+     "file": "overpass/waterways__r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 42,
+     "bytes": 49085,
+     "fetchedAt": "2026-10-05T17:20:45.970Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1
+    },
+    {
+     "key": "waterways__r1c1",
+     "file": "overpass/waterways__r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 68,
+     "bytes": 36909,
+     "fetchedAt": "2026-10-05T17:22:22.495Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 20.3
+    }
+   ]
+  },
+  "places": {
+   "files": [
+    "overpass/places__all.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 299,
+    "ways": 0,
+    "relations": 0,
+    "total": 299,
+    "uniqueTotal": 299,
+    "uniqueNodes": 299,
+    "uniqueWays": 0,
+    "uniqueRelations": 0
+   },
+   "bbox": [
+    79.5,
+    11.7,
+    80.02,
+    12.18
+   ],
+   "clipBBox": null,
+   "queries": 1,
+   "waysWithNodesAndGeometry": {
+    "checked": 0,
+    "ok": 0,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "node[place] over regions.sim expanded by 0.1 deg (nodes: lat/lon + tags).",
+   "tiles": [
+    {
+     "key": "places__all",
+     "file": "overpass/places__all.json",
+     "bbox": [
+      79.5,
+      11.7,
+      80.02,
+      12.18
+     ],
+     "elements": 299,
+     "bytes": 52986,
+     "fetchedAt": "2026-10-05T17:22:49.166Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 18.7
+    }
+   ]
+  },
+  "roads_core": {
+   "files": [
+    "overpass/roads_core__r0c0.json",
+    "overpass/roads_core__r0c1.json",
+    "overpass/roads_core__r0c2.json",
+    "overpass/roads_core__r1c0.json",
+    "overpass/roads_core__r1c1.json",
+    "overpass/roads_core__r1c2.json",
+    "overpass/roads_core__r2c0.json",
+    "overpass/roads_core__r2c1.json",
+    "overpass/roads_core__r2c2.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 10632,
+    "relations": 0,
+    "total": 10632,
+    "uniqueTotal": 10306,
+    "uniqueNodes": 0,
+    "uniqueWays": 10306,
+    "uniqueRelations": 0
+   },
+   "bbox": [
+    79.74,
+    11.88,
+    79.87,
+    12.06
+   ],
+   "clipBBox": null,
+   "queries": 9,
+   "waysWithNodesAndGeometry": {
+    "checked": 10632,
+    "ok": 10632,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "all drivable highway classes (region.json roads.coreHighways) over regions.core, 3x3 tiles; ways crossing tile borders are repeated (dedupe by id). Nothing excluded here - build scripts filter.",
+   "tiles": [
+    {
+     "key": "roads_core__r0c0",
+     "file": "overpass/roads_core__r0c0.json",
+     "bbox": [
+      79.74,
+      11.88,
+      79.783333,
+      11.94
+     ],
+     "elements": 2093,
+     "bytes": 1123593,
+     "fetchedAt": "2026-10-05T17:23:15.470Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.3
+    },
+    {
+     "key": "roads_core__r0c1",
+     "file": "overpass/roads_core__r0c1.json",
+     "bbox": [
+      79.783333,
+      11.88,
+      79.826667,
+      11.94
+     ],
+     "elements": 3450,
+     "bytes": 1640700,
+     "fetchedAt": "2026-10-05T17:23:25.895Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.2
+    },
+    {
+     "key": "roads_core__r0c2",
+     "file": "overpass/roads_core__r0c2.json",
+     "bbox": [
+      79.826667,
+      11.88,
+      79.87,
+      11.94
+     ],
+     "elements": 255,
+     "bytes": 169055,
+     "fetchedAt": "2026-10-05T17:24:23.704Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.1
+    },
+    {
+     "key": "roads_core__r1c0",
+     "file": "overpass/roads_core__r1c0.json",
+     "bbox": [
+      79.74,
+      11.94,
+      79.783333,
+      12
+     ],
+     "elements": 643,
+     "bytes": 463358,
+     "fetchedAt": "2026-10-05T17:25:09.708Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 23.9
+    },
+    {
+     "key": "roads_core__r1c1",
+     "file": "overpass/roads_core__r1c1.json",
+     "bbox": [
+      79.783333,
+      11.94,
+      79.826667,
+      12
+     ],
+     "elements": 2364,
+     "bytes": 1209020,
+     "fetchedAt": "2026-10-05T17:25:57.063Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 30.2
+    },
+    {
+     "key": "roads_core__r1c2",
+     "file": "overpass/roads_core__r1c2.json",
+     "bbox": [
+      79.826667,
+      11.94,
+      79.87,
+      12
+     ],
+     "elements": 1007,
+     "bytes": 458142,
+     "fetchedAt": "2026-10-05T17:26:23.475Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.7
+    },
+    {
+     "key": "roads_core__r2c0",
+     "file": "overpass/roads_core__r2c0.json",
+     "bbox": [
+      79.74,
+      12,
+      79.783333,
+      12.06
+     ],
+     "elements": 208,
+     "bytes": 187936,
+     "fetchedAt": "2026-10-05T17:26:39.813Z",
+     "mirror": "overpass-api.de",
+     "seconds": 8.6
+    },
+    {
+     "key": "roads_core__r2c1",
+     "file": "overpass/roads_core__r2c1.json",
+     "bbox": [
+      79.783333,
+      12,
+      79.826667,
+      12.06
+     ],
+     "elements": 251,
+     "bytes": 166998,
+     "fetchedAt": "2026-10-05T17:29:40.558Z",
+     "mirror": "overpass-api.de",
+     "seconds": 6
+    },
+    {
+     "key": "roads_core__r2c2",
+     "file": "overpass/roads_core__r2c2.json",
+     "bbox": [
+      79.826667,
+      12,
+      79.87,
+      12.06
+     ],
+     "elements": 361,
+     "bytes": 186490,
+     "fetchedAt": "2026-10-05T17:29:50.125Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.6
+    }
+   ]
+  },
+  "roads_sim_major": {
+   "files": [
+    "overpass/roads_sim_major__r0c0.json",
+    "overpass/roads_sim_major__r0c1.json",
+    "overpass/roads_sim_major__r1c0.json",
+    "overpass/roads_sim_major__r1c1.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 1032,
+    "relations": 0,
+    "total": 1032,
+    "uniqueTotal": 984,
+    "uniqueNodes": 0,
+    "uniqueWays": 984,
+    "uniqueRelations": 0
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": null,
+   "queries": 4,
+   "waysWithNodesAndGeometry": {
+    "checked": 1032,
+    "ok": 1032,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "major classes (region.json roads.simHighways) over regions.sim, 2x2 tiles (dedupe by id).",
+   "tiles": [
+    {
+     "key": "roads_sim_major__r0c0",
+     "file": "overpass/roads_sim_major__r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 286,
+     "bytes": 392857,
+     "fetchedAt": "2026-10-05T17:31:02.196Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.6
+    },
+    {
+     "key": "roads_sim_major__r0c1",
+     "file": "overpass/roads_sim_major__r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 353,
+     "bytes": 305848,
+     "fetchedAt": "2026-10-05T17:32:22.846Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.3
+    },
+    {
+     "key": "roads_sim_major__r1c0",
+     "file": "overpass/roads_sim_major__r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 97,
+     "bytes": 214688,
+     "fetchedAt": "2026-10-05T17:33:16.612Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 14.3
+    },
+    {
+     "key": "roads_sim_major__r1c1",
+     "file": "overpass/roads_sim_major__r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 296,
+     "bytes": 301073,
+     "fetchedAt": "2026-10-05T17:34:25.989Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 19.3
+    }
+   ]
+  },
+  "buildings": {
+   "files": [
+    "overpass/buildings__core_r0c0.json",
+    "overpass/buildings__core_r0c1.json",
+    "overpass/buildings__core_r0c2.json",
+    "overpass/buildings__core_r0c3.json",
+    "overpass/buildings__core_r0c4.json",
+    "overpass/buildings__core_r1c0.json",
+    "overpass/buildings__core_r1c1.json",
+    "overpass/buildings__core_r1c2.json",
+    "overpass/buildings__core_r1c3.json",
+    "overpass/buildings__core_r1c4.json",
+    "overpass/buildings__core_r2c0.json",
+    "overpass/buildings__core_r2c1.json",
+    "overpass/buildings__core_r2c2.json",
+    "overpass/buildings__core_r2c3.json",
+    "overpass/buildings__core_r2c4.json",
+    "overpass/buildings__core_r3c0.json",
+    "overpass/buildings__core_r3c1.json",
+    "overpass/buildings__core_r3c2.json",
+    "overpass/buildings__core_r3c3.json",
+    "overpass/buildings__core_r3c4.json",
+    "overpass/buildings__core_r4c0.json",
+    "overpass/buildings__core_r4c1.json",
+    "overpass/buildings__core_r4c2.json",
+    "overpass/buildings__core_r4c3.json",
+    "overpass/buildings__core_r4c4.json",
+    "overpass/buildings__core_r5c0.json",
+    "overpass/buildings__core_r5c1.json",
+    "overpass/buildings__core_r5c2.json",
+    "overpass/buildings__core_r5c3.json",
+    "overpass/buildings__core_r5c4.json",
+    "overpass/buildings__extra0_r0c0.json",
+    "overpass/buildings__extra0_r0c1.json",
+    "overpass/buildings__extra0_r1c0.json",
+    "overpass/buildings__extra0_r1c1.json",
+    "overpass/buildings__halo_smvmch.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 35198,
+    "relations": 46,
+    "total": 35244,
+    "uniqueTotal": 34895,
+    "uniqueNodes": 0,
+    "uniqueWays": 34852,
+    "uniqueRelations": 43
+   },
+   "bbox": [
+    79.74,
+    11.88,
+    79.87,
+    12.06
+   ],
+   "clipBBox": null,
+   "queries": 35,
+   "waysWithNodesAndGeometry": {
+    "checked": 35198,
+    "ok": 35198,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "way[building] + relation[building] over regions.core and every regions.buildingsExtra box in <=0.03 deg tiles, plus +-0.0045 deg halos around required hospitals not already covered by core/extra (see haloBoxes). Dedupe by type+id.",
+   "tiles": [
+    {
+     "key": "buildings__core_r0c0",
+     "file": "overpass/buildings__core_r0c0.json",
+     "bbox": [
+      79.74,
+      11.88,
+      79.766,
+      11.91
+     ],
+     "elements": 50,
+     "bytes": 22591,
+     "fetchedAt": "2026-10-05T17:34:52.469Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.3
+    },
+    {
+     "key": "buildings__core_r0c1",
+     "file": "overpass/buildings__core_r0c1.json",
+     "bbox": [
+      79.766,
+      11.88,
+      79.792,
+      11.91
+     ],
+     "elements": 1162,
+     "bytes": 492742,
+     "fetchedAt": "2026-10-05T17:35:44.182Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 21.6
+    },
+    {
+     "key": "buildings__core_r0c2",
+     "file": "overpass/buildings__core_r0c2.json",
+     "bbox": [
+      79.792,
+      11.88,
+      79.818,
+      11.91
+     ],
+     "elements": 3595,
+     "bytes": 1559276,
+     "fetchedAt": "2026-10-05T17:36:16.561Z",
+     "mirror": "overpass-api.de",
+     "seconds": 12.5
+    },
+    {
+     "key": "buildings__core_r0c3",
+     "file": "overpass/buildings__core_r0c3.json",
+     "bbox": [
+      79.818,
+      11.88,
+      79.844,
+      11.91
+     ],
+     "elements": 52,
+     "bytes": 22782,
+     "fetchedAt": "2026-10-05T17:36:25.229Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.2
+    },
+    {
+     "key": "buildings__core_r0c4",
+     "file": "overpass/buildings__core_r0c4.json",
+     "bbox": [
+      79.844,
+      11.88,
+      79.87,
+      11.91
+     ],
+     "elements": 0,
+     "bytes": 248,
+     "fetchedAt": "2026-10-05T17:37:24.839Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.5
+    },
+    {
+     "key": "buildings__core_r1c0",
+     "file": "overpass/buildings__core_r1c0.json",
+     "bbox": [
+      79.74,
+      11.91,
+      79.766,
+      11.94
+     ],
+     "elements": 15,
+     "bytes": 8738,
+     "fetchedAt": "2026-10-05T17:38:02.699Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 13.8
+    },
+    {
+     "key": "buildings__core_r1c1",
+     "file": "overpass/buildings__core_r1c1.json",
+     "bbox": [
+      79.766,
+      11.91,
+      79.792,
+      11.94
+     ],
+     "elements": 187,
+     "bytes": 88630,
+     "fetchedAt": "2026-10-05T17:39:55.702Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 19
+    },
+    {
+     "key": "buildings__core_r1c2",
+     "file": "overpass/buildings__core_r1c2.json",
+     "bbox": [
+      79.792,
+      11.91,
+      79.818,
+      11.94
+     ],
+     "elements": 11948,
+     "bytes": 5299592,
+     "fetchedAt": "2026-10-05T17:41:15.624Z",
+     "mirror": "overpass-api.de",
+     "seconds": 11.3
+    },
+    {
+     "key": "buildings__core_r1c3",
+     "file": "overpass/buildings__core_r1c3.json",
+     "bbox": [
+      79.818,
+      11.91,
+      79.844,
+      11.94
+     ],
+     "elements": 9541,
+     "bytes": 4314662,
+     "fetchedAt": "2026-10-05T17:41:36.419Z",
+     "mirror": "overpass-api.de",
+     "seconds": 9.4
+    },
+    {
+     "key": "buildings__core_r1c4",
+     "file": "overpass/buildings__core_r1c4.json",
+     "bbox": [
+      79.844,
+      11.91,
+      79.87,
+      11.94
+     ],
+     "elements": 0,
+     "bytes": 248,
+     "fetchedAt": "2026-10-05T17:41:47.794Z",
+     "mirror": "overpass-api.de",
+     "seconds": 4.1
+    },
+    {
+     "key": "buildings__core_r2c0",
+     "file": "overpass/buildings__core_r2c0.json",
+     "bbox": [
+      79.74,
+      11.94,
+      79.766,
+      11.97
+     ],
+     "elements": 0,
+     "bytes": 248,
+     "fetchedAt": "2026-10-05T17:41:59.355Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.6
+    },
+    {
+     "key": "buildings__core_r2c1",
+     "file": "overpass/buildings__core_r2c1.json",
+     "bbox": [
+      79.766,
+      11.94,
+      79.792,
+      11.97
+     ],
+     "elements": 85,
+     "bytes": 40468,
+     "fetchedAt": "2026-10-05T17:42:17.277Z",
+     "mirror": "overpass-api.de",
+     "seconds": 9
+    },
+    {
+     "key": "buildings__core_r2c2",
+     "file": "overpass/buildings__core_r2c2.json",
+     "bbox": [
+      79.792,
+      11.94,
+      79.818,
+      11.97
+     ],
+     "elements": 876,
+     "bytes": 694147,
+     "fetchedAt": "2026-10-05T17:42:39.200Z",
+     "mirror": "overpass-api.de",
+     "seconds": 12.5
+    },
+    {
+     "key": "buildings__core_r2c3",
+     "file": "overpass/buildings__core_r2c3.json",
+     "bbox": [
+      79.818,
+      11.94,
+      79.844,
+      11.97
+     ],
+     "elements": 5992,
+     "bytes": 2602968,
+     "fetchedAt": "2026-10-05T17:42:53.740Z",
+     "mirror": "overpass-api.de",
+     "seconds": 6.2
+    },
+    {
+     "key": "buildings__core_r2c4",
+     "file": "overpass/buildings__core_r2c4.json",
+     "bbox": [
+      79.844,
+      11.94,
+      79.87,
+      11.97
+     ],
+     "elements": 0,
+     "bytes": 247,
+     "fetchedAt": "2026-10-05T17:43:38.072Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 14.3
+    },
+    {
+     "key": "buildings__core_r3c0",
+     "file": "overpass/buildings__core_r3c0.json",
+     "bbox": [
+      79.74,
+      11.97,
+      79.766,
+      12
+     ],
+     "elements": 1,
+     "bytes": 744,
+     "fetchedAt": "2026-10-05T17:44:12.574Z",
+     "mirror": "overpass-api.de",
+     "seconds": 4.3
+    },
+    {
+     "key": "buildings__core_r3c1",
+     "file": "overpass/buildings__core_r3c1.json",
+     "bbox": [
+      79.766,
+      11.97,
+      79.792,
+      12
+     ],
+     "elements": 144,
+     "bytes": 70582,
+     "fetchedAt": "2026-10-05T17:44:22.279Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.4
+    },
+    {
+     "key": "buildings__core_r3c2",
+     "file": "overpass/buildings__core_r3c2.json",
+     "bbox": [
+      79.792,
+      11.97,
+      79.818,
+      12
+     ],
+     "elements": 156,
+     "bytes": 75829,
+     "fetchedAt": "2026-10-05T17:44:35.226Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.9
+    },
+    {
+     "key": "buildings__core_r3c3",
+     "file": "overpass/buildings__core_r3c3.json",
+     "bbox": [
+      79.818,
+      11.97,
+      79.844,
+      12
+     ],
+     "elements": 102,
+     "bytes": 52160,
+     "fetchedAt": "2026-10-05T17:44:45.401Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.4
+    },
+    {
+     "key": "buildings__core_r3c4",
+     "file": "overpass/buildings__core_r3c4.json",
+     "bbox": [
+      79.844,
+      11.97,
+      79.87,
+      12
+     ],
+     "elements": 15,
+     "bytes": 7397,
+     "fetchedAt": "2026-10-05T17:44:56.004Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.4
+    },
+    {
+     "key": "buildings__core_r4c0",
+     "file": "overpass/buildings__core_r4c0.json",
+     "bbox": [
+      79.74,
+      12,
+      79.766,
+      12.03
+     ],
+     "elements": 10,
+     "bytes": 6576,
+     "fetchedAt": "2026-10-05T17:45:12.583Z",
+     "mirror": "overpass-api.de",
+     "seconds": 8.4
+    },
+    {
+     "key": "buildings__core_r4c1",
+     "file": "overpass/buildings__core_r4c1.json",
+     "bbox": [
+      79.766,
+      12,
+      79.792,
+      12.03
+     ],
+     "elements": 109,
+     "bytes": 52221,
+     "fetchedAt": "2026-10-05T17:46:07.900Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 18.3
+    },
+    {
+     "key": "buildings__core_r4c2",
+     "file": "overpass/buildings__core_r4c2.json",
+     "bbox": [
+      79.792,
+      12,
+      79.818,
+      12.03
+     ],
+     "elements": 217,
+     "bytes": 133567,
+     "fetchedAt": "2026-10-05T17:47:42.166Z",
+     "mirror": "overpass-api.de",
+     "seconds": 18.1
+    },
+    {
+     "key": "buildings__core_r4c3",
+     "file": "overpass/buildings__core_r4c3.json",
+     "bbox": [
+      79.818,
+      12,
+      79.844,
+      12.03
+     ],
+     "elements": 28,
+     "bytes": 15124,
+     "fetchedAt": "2026-10-05T17:48:22.759Z",
+     "mirror": "overpass-api.de",
+     "seconds": 9.9
+    },
+    {
+     "key": "buildings__core_r4c4",
+     "file": "overpass/buildings__core_r4c4.json",
+     "bbox": [
+      79.844,
+      12,
+      79.87,
+      12.03
+     ],
+     "elements": 327,
+     "bytes": 219125,
+     "fetchedAt": "2026-10-05T17:48:45.738Z",
+     "mirror": "overpass-api.de",
+     "seconds": 14.9
+    },
+    {
+     "key": "buildings__core_r5c0",
+     "file": "overpass/buildings__core_r5c0.json",
+     "bbox": [
+      79.74,
+      12.03,
+      79.766,
+      12.06
+     ],
+     "elements": 0,
+     "bytes": 248,
+     "fetchedAt": "2026-10-05T17:48:54.899Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.5
+    },
+    {
+     "key": "buildings__core_r5c1",
+     "file": "overpass/buildings__core_r5c1.json",
+     "bbox": [
+      79.766,
+      12.03,
+      79.792,
+      12.06
+     ],
+     "elements": 4,
+     "bytes": 2079,
+     "fetchedAt": "2026-10-05T17:49:41.750Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 23.7
+    },
+    {
+     "key": "buildings__core_r5c2",
+     "file": "overpass/buildings__core_r5c2.json",
+     "bbox": [
+      79.792,
+      12.03,
+      79.818,
+      12.06
+     ],
+     "elements": 0,
+     "bytes": 247,
+     "fetchedAt": "2026-10-05T17:50:20.222Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 20.8
+    },
+    {
+     "key": "buildings__core_r5c3",
+     "file": "overpass/buildings__core_r5c3.json",
+     "bbox": [
+      79.818,
+      12.03,
+      79.844,
+      12.06
+     ],
+     "elements": 17,
+     "bytes": 7690,
+     "fetchedAt": "2026-10-05T17:50:49.916Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 12.6
+    },
+    {
+     "key": "buildings__core_r5c4",
+     "file": "overpass/buildings__core_r5c4.json",
+     "bbox": [
+      79.844,
+      12.03,
+      79.87,
+      12.06
+     ],
+     "elements": 604,
+     "bytes": 267121,
+     "fetchedAt": "2026-10-05T17:51:31.513Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 24.5
+    },
+    {
+     "key": "buildings__extra0_r0c0",
+     "file": "overpass/buildings__extra0_r0c0.json",
+     "bbox": [
+      79.685,
+      11.885,
+      79.7025,
+      11.9025
+     ],
+     "elements": 0,
+     "bytes": 247,
+     "fetchedAt": "2026-10-05T17:52:36.860Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 17.6
+    },
+    {
+     "key": "buildings__extra0_r0c1",
+     "file": "overpass/buildings__extra0_r0c1.json",
+     "bbox": [
+      79.7025,
+      11.885,
+      79.72,
+      11.9025
+     ],
+     "elements": 1,
+     "bytes": 897,
+     "fetchedAt": "2026-10-05T17:53:34.771Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 41.2
+    },
+    {
+     "key": "buildings__extra0_r1c0",
+     "file": "overpass/buildings__extra0_r1c0.json",
+     "bbox": [
+      79.685,
+      11.9025,
+      79.7025,
+      11.92
+     ],
+     "elements": 2,
+     "bytes": 2175,
+     "fetchedAt": "2026-10-05T17:54:06.778Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 14.9
+    },
+    {
+     "key": "buildings__extra0_r1c1",
+     "file": "overpass/buildings__extra0_r1c1.json",
+     "bbox": [
+      79.7025,
+      11.9025,
+      79.72,
+      11.92
+     ],
+     "elements": 1,
+     "bytes": 650,
+     "fetchedAt": "2026-10-05T17:55:16.716Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.2
+    },
+    {
+     "key": "buildings__halo_smvmch",
+     "file": "overpass/buildings__halo_smvmch.json",
+     "bbox": [
+      79.6237,
+      11.9168,
+      79.6327,
+      11.9258
+     ],
+     "elements": 3,
+     "bytes": 3201,
+     "fetchedAt": "2026-10-05T17:55:53.947Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 13.5
+    }
+   ],
+   "haloBoxes": [
+    {
+     "curatedKey": "jipmer",
+     "bbox": [
+      79.795,
+      11.948,
+      79.804,
+      11.957
+     ],
+     "coveredBy": "core",
+     "file": null
+    },
+    {
+     "curatedKey": "igggh",
+     "bbox": [
+      79.828,
+      11.9274,
+      79.837,
+      11.9364
+     ],
+     "coveredBy": "core",
+     "file": null
+    },
+    {
+     "curatedKey": "igmcri",
+     "bbox": [
+      79.7917,
+      11.9359,
+      79.8007,
+      11.9449
+     ],
+     "coveredBy": "core",
+     "file": null
+    },
+    {
+     "curatedKey": "rggwch",
+     "bbox": [
+      79.8024,
+      11.9332,
+      79.8114,
+      11.9422
+     ],
+     "coveredBy": "core",
+     "file": null
+    },
+    {
+     "curatedKey": "pims",
+     "bbox": [
+      79.8511,
+      12.0425,
+      79.8601,
+      12.0515
+     ],
+     "coveredBy": "core",
+     "file": null
+    },
+    {
+     "curatedKey": "svmch",
+     "bbox": [
+      79.6961,
+      11.8991,
+      79.7051,
+      11.9081
+     ],
+     "coveredBy": "extra",
+     "file": null
+    },
+    {
+     "curatedKey": "smvmch",
+     "bbox": [
+      79.6237,
+      11.9168,
+      79.6327,
+      11.9258
+     ],
+     "coveredBy": null,
+     "file": "overpass/buildings__halo_smvmch.json"
+    }
+   ]
+  },
+  "shelters": {
+   "files": [
+    "overpass/shelters__r0c0.json",
+    "overpass/shelters__r0c1.json",
+    "overpass/shelters__r1c0.json",
+    "overpass/shelters__r1c1.json"
+   ],
+   "format": "geom+center",
+   "elementCounts": {
+    "nodes": 281,
+    "ways": 299,
+    "relations": 2,
+    "total": 582,
+    "uniqueTotal": 581,
+    "uniqueNodes": 281,
+    "uniqueWays": 298,
+    "uniqueRelations": 2
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": null,
+   "queries": 4,
+   "waysWithNodesAndGeometry": {
+    "checked": 299,
+    "ok": 299,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "shelter candidates over regions.sim (2x2 tiles; dedupe by type+id).",
+   "tiles": [
+    {
+     "key": "shelters__r0c0",
+     "file": "overpass/shelters__r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 35,
+     "bytes": 16756,
+     "fetchedAt": "2026-10-05T17:58:54.679Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.3
+    },
+    {
+     "key": "shelters__r0c1",
+     "file": "overpass/shelters__r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 266,
+     "bytes": 129955,
+     "fetchedAt": "2026-10-05T17:59:08.542Z",
+     "mirror": "overpass-api.de",
+     "seconds": 5.9
+    },
+    {
+     "key": "shelters__r1c0",
+     "file": "overpass/shelters__r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 4,
+     "bytes": 1425,
+     "fetchedAt": "2026-10-05T17:59:20.667Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.2
+    },
+    {
+     "key": "shelters__r1c1",
+     "file": "overpass/shelters__r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 277,
+     "bytes": 136064,
+     "fetchedAt": "2026-10-05T17:59:30.991Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.6
+    }
+   ]
+  },
+  "facilities": {
+   "files": [
+    "overpass/facilities__r0c0.json",
+    "overpass/facilities__r0c1.json",
+    "overpass/facilities__r1c0.json",
+    "overpass/facilities__r1c1.json"
+   ],
+   "format": "geom+center",
+   "elementCounts": {
+    "nodes": 173,
+    "ways": 145,
+    "relations": 4,
+    "total": 322,
+    "uniqueTotal": 320,
+    "uniqueNodes": 173,
+    "uniqueWays": 143,
+    "uniqueRelations": 4
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": null,
+   "queries": 4,
+   "waysWithNodesAndGeometry": {
+    "checked": 145,
+    "ok": 145,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "emergency/critical/transport facilities over regions.sim (2x2 tiles; dedupe by type+id). man_made=tower only when named; lighthouse/water_works/wastewater_plant/water_tower are kept unnamed too (superset - build script filters).",
+   "tiles": [
+    {
+     "key": "facilities__r0c0",
+     "file": "overpass/facilities__r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 27,
+     "bytes": 10140,
+     "fetchedAt": "2026-10-05T17:59:57.119Z",
+     "mirror": "overpass-api.de",
+     "seconds": 11.4
+    },
+    {
+     "key": "facilities__r0c1",
+     "file": "overpass/facilities__r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 144,
+     "bytes": 64379,
+     "fetchedAt": "2026-10-05T18:01:01.140Z",
+     "mirror": "overpass-api.de",
+     "seconds": 6.1
+    },
+    {
+     "key": "facilities__r1c0",
+     "file": "overpass/facilities__r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 5,
+     "bytes": 3482,
+     "fetchedAt": "2026-10-05T18:01:13.407Z",
+     "mirror": "overpass-api.de",
+     "seconds": 3.7
+    },
+    {
+     "key": "facilities__r1c1",
+     "file": "overpass/facilities__r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 146,
+     "bytes": 73190,
+     "fetchedAt": "2026-10-05T18:01:30.038Z",
+     "mirror": "overpass-api.de",
+     "seconds": 7.7
+    }
+   ]
+  },
+  "landmarks": {
+   "files": [
+    "overpass/landmarks__r0c0.json",
+    "overpass/landmarks__r0c1.json",
+    "overpass/landmarks__r1c0.json",
+    "overpass/landmarks__r1c1.json",
+    "overpass/landmarks__named_supplement_r0c0.json",
+    "overpass/landmarks__named_supplement_r0c1.json",
+    "overpass/landmarks__named_supplement_r1c0.json",
+    "overpass/landmarks__named_supplement_r1c1.json"
+   ],
+   "format": "geom+center",
+   "elementCounts": {
+    "nodes": 204,
+    "ways": 196,
+    "relations": 2,
+    "total": 402,
+    "uniqueTotal": 376,
+    "uniqueNodes": 192,
+    "uniqueWays": 182,
+    "uniqueRelations": 2
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": null,
+   "queries": 8,
+   "waysWithNodesAndGeometry": {
+    "checked": 196,
+    "ok": 196,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "tourism/historic/beach/park/garden/notable worship+market over regions.sim (2x2 tiles) plus one by-name supplement query (landmarks__named_supplement_r*c*, 2x2 tiles) so the landmarks listed in ARCHITECTURE 5.5 (Raj Nivas, Aurobindo Ashram, Matrimandir, ...) are present if OSM has them. Dedupe by type+id.",
+   "tiles": [
+    {
+     "key": "landmarks__r0c0",
+     "file": "overpass/landmarks__r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 7,
+     "bytes": 2244,
+     "fetchedAt": "2026-10-06T04:23:43.900Z",
+     "mirror": "overpass-api.de",
+     "seconds": 10.9
+    },
+    {
+     "key": "landmarks__r0c1",
+     "file": "overpass/landmarks__r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 97,
+     "bytes": 55337,
+     "fetchedAt": "2026-10-06T04:23:54.333Z",
+     "mirror": "overpass-api.de",
+     "seconds": 2.4
+    },
+    {
+     "key": "landmarks__r1c0",
+     "file": "overpass/landmarks__r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 3,
+     "bytes": 1228,
+     "fetchedAt": "2026-10-06T04:24:59.065Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 18.6
+    },
+    {
+     "key": "landmarks__r1c1",
+     "file": "overpass/landmarks__r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 86,
+     "bytes": 46456,
+     "fetchedAt": "2026-10-06T04:25:30.643Z",
+     "mirror": "overpass-api.de",
+     "seconds": 8.9
+    },
+    {
+     "key": "landmarks__named_supplement_r0c0",
+     "file": "overpass/landmarks__named_supplement_r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 8,
+     "bytes": 6226,
+     "fetchedAt": "2026-10-06T04:25:39.785Z",
+     "mirror": "overpass-api.de",
+     "seconds": 1.1
+    },
+    {
+     "key": "landmarks__named_supplement_r0c1",
+     "file": "overpass/landmarks__named_supplement_r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 105,
+     "bytes": 65955,
+     "fetchedAt": "2026-10-06T04:26:30.741Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 14.9
+    },
+    {
+     "key": "landmarks__named_supplement_r1c0",
+     "file": "overpass/landmarks__named_supplement_r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 0,
+     "bytes": 247,
+     "fetchedAt": "2026-10-06T04:27:03.561Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 22.3
+    },
+    {
+     "key": "landmarks__named_supplement_r1c1",
+     "file": "overpass/landmarks__named_supplement_r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 96,
+     "bytes": 65864,
+     "fetchedAt": "2026-10-06T04:27:39.330Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 18.1
+    }
+   ],
+   "extraFiles": [
+    "overpass/landmarks__named_supplement_r0c0.json",
+    "overpass/landmarks__named_supplement_r0c1.json",
+    "overpass/landmarks__named_supplement_r1c0.json",
+    "overpass/landmarks__named_supplement_r1c1.json"
+   ]
+  },
+  "landuse": {
+   "files": [
+    "overpass/landuse__r0c0.json",
+    "overpass/landuse__r0c1.json",
+    "overpass/landuse__r1c0.json",
+    "overpass/landuse__r1c1.json"
+   ],
+   "format": "geom",
+   "elementCounts": {
+    "nodes": 0,
+    "ways": 3482,
+    "relations": 4,
+    "total": 3486,
+    "uniqueTotal": 3462,
+    "uniqueNodes": 0,
+    "uniqueWays": 3458,
+    "uniqueRelations": 4
+   },
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "clipBBox": [
+    79.58,
+    11.78,
+    79.94,
+    12.1
+   ],
+   "queries": 4,
+   "waysWithNodesAndGeometry": {
+    "checked": 3482,
+    "ok": 3482,
+    "allNullGeometry": 0
+   },
+   "dedupeKey": "type+id (elements crossing tile borders are repeated across files)",
+   "notes": "landuse=* and natural=wood|scrub|grassland|sand|beach|heath (ways + relations), 2x2 tiles, geometry clipped to clipBBox. Dedupe by type+id.",
+   "tiles": [
+    {
+     "key": "landuse__r0c0",
+     "file": "overpass/landuse__r0c0.json",
+     "bbox": [
+      79.6,
+      11.8,
+      79.76,
+      11.94
+     ],
+     "elements": 31,
+     "bytes": 22895,
+     "fetchedAt": "2026-10-05T18:09:01.614Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 15.6
+    },
+    {
+     "key": "landuse__r0c1",
+     "file": "overpass/landuse__r0c1.json",
+     "bbox": [
+      79.76,
+      11.8,
+      79.92,
+      11.94
+     ],
+     "elements": 2996,
+     "bytes": 2034637,
+     "fetchedAt": "2026-10-05T18:09:49.890Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 29.1
+    },
+    {
+     "key": "landuse__r1c0",
+     "file": "overpass/landuse__r1c0.json",
+     "bbox": [
+      79.6,
+      11.94,
+      79.76,
+      12.08
+     ],
+     "elements": 9,
+     "bytes": 25222,
+     "fetchedAt": "2026-10-05T18:10:26.187Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 21
+    },
+    {
+     "key": "landuse__r1c1",
+     "file": "overpass/landuse__r1c1.json",
+     "bbox": [
+      79.76,
+      11.94,
+      79.92,
+      12.08
+     ],
+     "elements": 450,
+     "bytes": 377988,
+     "fetchedAt": "2026-10-05T18:11:07.613Z",
+     "mirror": "maps.mail.ru",
+     "seconds": 24
+    }
+   ]
+  }
+ },
+ "complete": true,
+ "missing": [],
+ "validation": {
+  "buildingWaysUniqueAll": 34852,
+  "buildingWaysUniqueInCore": 34843,
+  "buildingRelationsUnique": 43,
+  "roadsCoreWaysUnique": 10306,
+  "roadsSimMajorWaysUnique": 984,
+  "coastlineWaysUnique": 16,
+  "hospitalElementsUnique": 210,
+  "requiredHospitals": [
+   {
+    "curatedKey": "jipmer",
+    "expected": [
+     "r16127659",
+     "n6908065227"
+    ],
+    "anyOf": true,
+    "found": [
+     {
+      "ref": "r16127659",
+      "via": "tag-query"
+     },
+     {
+      "ref": "n6908065227",
+      "via": "tag-query"
+     }
+    ],
+    "present": true
+   },
+   {
+    "curatedKey": "igggh",
+    "expected": [
+     "w334271509"
+    ],
+    "anyOf": false,
+    "found": [
+     {
+      "ref": "w334271509",
+      "via": "tag-query"
+     }
+    ],
+    "present": true
+   },
+   {
+    "curatedKey": "igmcri",
+    "expected": [
+     "n1397071045"
+    ],
+    "anyOf": false,
+    "found": [
+     {
+      "ref": "n1397071045",
+      "via": "tag-query"
+     }
+    ],
+    "present": true
+   },
+   {
+    "curatedKey": "rggwch",
+    "expected": [
+     "w332629251"
+    ],
+    "anyOf": false,
+    "found": [
+     {
+      "ref": "w332629251",
+      "via": "tag-query"
+     }
+    ],
+    "present": true
+   },
+   {
+    "curatedKey": "pims",
+    "expected": [
+     "w464766467"
+    ],
+    "anyOf": false,
+    "found": [
+     {
+      "ref": "w464766467",
+      "via": "tag-query"
+     }
+    ],
+    "present": true
+   },
+   {
+    "curatedKey": "svmch",
+    "expected": [
+     "n6908083730"
+    ],
+    "anyOf": false,
+    "found": [
+     {
+      "ref": "n6908083730",
+      "via": "tag-query"
+     }
+    ],
+    "present": true
+   },
+   {
+    "curatedKey": "smvmch",
+    "expected": [
+     "n1841354844"
+    ],
+    "anyOf": false,
+    "found": [
+     {
+      "ref": "n1841354844",
+      "via": "tag-query"
+     }
+    ],
+    "present": true
+   }
+  ],
+  "requiredLandmarkNamesFound": {
+   "Raj Nivas (OSM: \"Palais du Governeur\" / Governor's Residence)": [
+    "w332496380 Palais du Governeur"
+   ],
+   "Aurobindo Ashram": [
+    "n11687545428 Sri Aurobindo Ashram",
+    "n2153339079 Papiers faits à la main de Sri Aurobindo",
+    "n325414536 India Post - Sri Aurobindo Ashram"
+   ],
+   "Matrimandir": [
+    "n1669890518 Matrimandir viewpoint",
+    "n11687545468 Matrimandir Viewpoint",
+    "w45781323 Matrimandir"
+   ],
+   "Auroville": [
+    "n11675869570 Bus stop to auroville 8am 12.15pm, 6.10pm",
+    "w45781289 Auroville Visitors Centre",
+    "w245450900 Auroville Beach"
+   ],
+   "Manakula Vinayagar Temple": [
+    "n7016742495 Manakula Vinayagar Temple",
+    "w333937093 Sri Manakula Vinayagar Temple",
+    "n1841352775 Sri Manakula Vinayakar Medical College"
+   ],
+   "Sacred Heart": [
+    "n7016742496 தூய இருதய ஆண்டவர் பசிலிக்கா",
+    "n5665907966 St Mary's Sacred Heart Hr Sr",
+    "w285876085 Basilica of the Sacred Heart of Jesus"
+   ],
+   "Gandhi statue/memorial": [
+    "n3159385621 Indira Gandhi Statue",
+    "n5628001037 Mahatma Gandhi",
+    "n1463845943 Rajiv Gandhi Statue"
+   ],
+   "Bharathi Park": [
+    "n5267562519 Bharathi Park",
+    "n5357405177 Bharathiyar memorial and research centre",
+    "n5477830086 Bharathiyar Memorial"
+   ],
+   "Botanical Garden": [
+    "w156782317 Botanical Gardern",
+    "w390547309 Botanical Garden Auroville",
+    "n5304512014 Botanical Garden Aquarium"
+   ],
+   "Paradise Beach": [
+    "w326909927 Paradise Beach",
+    "n1837778480 French Paradise Bakery",
+    "n3319377609 Paradise Beach"
+   ],
+   "Chunnambar": [
+    "n4414178989 Chunnambar Backwaters",
+    "n6295659886 Chunnambar Boat boarding",
+    "n6295659886 Chunnambar Boat boarding"
+   ],
+   "Rock Beach / Promenade": [
+    "n10657324566 Promenade",
+    "w48992371 Goubert Market (Grand Bazaar)",
+    "n10657324566 Promenade"
+   ],
+   "Lighthouse": [
+    "n7350171785 புதுச்சேரி பழைய கலங்கரை விளக்கம்",
+    "w140339749 புதுச்சேரி கலங்கரை விளக்கம்",
+    "w328528187 Light house"
+   ]
+  },
+  "checks": {
+   "buildingsInCore_ge_30000": true,
+   "roadsCore_ge_9000": true,
+   "coastline_ge_3": true,
+   "hospitals_ge_100": true,
+   "allRequiredHospitalsPresent": true
+  },
+  "passed": true
+ },
+ "totals": {
+  "dataFiles": 86,
+  "bytes": 27057351,
+  "megabytes": 25.8
+ },
+ "mirrors": [
+  {
+   "url": "https://overpass-api.de/api/interpreter",
+   "ok": 0,
+   "fail": 0,
+   "dead": false,
+   "lastError": null
+  },
+  {
+   "url": "https://overpass.private.coffee/api/interpreter",
+   "ok": 0,
+   "fail": 0,
+   "dead": false,
+   "lastError": null
+  },
+  {
+   "url": "https://overpass.kumi.systems/api/interpreter",
+   "ok": 0,
+   "fail": 0,
+   "dead": false,
+   "lastError": null
+  },
+  {
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "ok": 0,
+   "fail": 0,
+   "dead": false,
+   "lastError": null
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+  "builtAt": "2026-10-05T16:56:44.697Z",
+  "grid": {
+    "cols": 871,
+    "rows": 774
+  },
+  "zoom": 14,
+  "tiles": {
+    "count": 288,
+    "cached": 288,
+    "downloaded": 0,
+    "missing": 0
+  },
+  "mosaic": {
+    "nodataPixels": 0
+  },
+  "resample": {
+    "noValidCells": 0,
+    "partialCells": 0,
+    "filled": 0,
+    "meanSourcePixels": 18.4401036660607
+  },
+  "openSeaCells": 161977,
+  "bathymetry": {
+    "seaCells": 161977,
+    "deepened": 157348,
+    "keptZero": 4629,
+    "filledFromNeighbours": 1730,
+    "minDepthM": -67.81855010986328,
+    "meanDepthDeepenedM": -13.879233028567656,
+    "trustedPixels": 21331,
+    "untrustedPixelsInside": 52397
+  },
+  "stats": {
+    "min": -67.819,
+    "max": 69.939,
+    "mean": 13.261
+  },
+  "plausibility": {
+    "checkpoints": [
+      {
+        "label": 1,
+        "name": "JIPMER",
+        "lat": 11.9512,
+        "lon": 79.8009,
+        "elevM": 30.95,
+        "col": 546,
+        "row": 356
+      },
+      {
+        "label": 2,
+        "name": "Beach / promenade",
+        "lat": 11.934,
+        "lon": 79.8365,
+        "elevM": 4.22,
+        "col": 643,
+        "row": 403
+      },
+      {
+        "label": 3,
+        "name": "Bharathi Park",
+        "lat": 11.9361,
+        "lon": 79.83,
+        "elevM": 10.55,
+        "col": 626,
+        "row": 397
+      },
+      {
+        "label": 4,
+        "name": "Oussudu Lake (brief coords)",
+        "lat": 12.0207,
+        "lon": 79.7905,
+        "elevM": 33.85,
+        "col": 518,
+        "row": 163
+      },
+      {
+        "label": 5,
+        "name": "Auroville plateau",
+        "lat": 12.005,
+        "lon": 79.81,
+        "elevM": 54.44,
+        "col": 571,
+        "row": 207
+      },
+      {
+        "label": 6,
+        "name": "Ariyankuppam river mouth",
+        "lat": 11.87,
+        "lon": 79.82,
+        "elevM": 1.3,
+        "col": 598,
+        "row": 580
+      },
+      {
+        "label": 7,
+        "name": "Offshore (Bay of Bengal)",
+        "lat": 11.93,
+        "lon": 79.9,
+        "elevM": -11.37,
+        "col": 816,
+        "row": 414
+      },
+      {
+        "label": 8,
+        "name": "Far-west inland",
+        "lat": 11.92,
+        "lon": 79.63,
+        "elevM": 27.53,
+        "col": 81,
+        "row": 442
+      },
+      {
+        "label": 9,
+        "name": "Flat lake patch W of JIPMER (Oussudu/Ousteri?)",
+        "lat": 11.9528,
+        "lon": 79.7457,
+        "elevM": 12,
+        "col": 396,
+        "row": 351
+      },
+      {
+        "label": 10,
+        "name": "Flat lake patch SW (Bahour?)",
+        "lat": 11.8247,
+        "lon": 79.7394,
+        "elevM": 10,
+        "col": 379,
+        "row": 705
+      }
+    ],
+    "landCells": 509781,
+    "seaConnectedWaterCells": 164373,
+    "landFractionBelow5m": 0.0416,
+    "landFractionBelow10m": 0.1516,
+    "landCellsBelow0m": 645
+  }
+}

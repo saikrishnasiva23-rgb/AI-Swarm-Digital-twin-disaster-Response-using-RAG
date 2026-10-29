@@ -1,0 +1,13 @@
+{
+ "cacheKey": "roads_sim_major__r0c1",
+ "label": "roads_sim_major__r0c1",
+ "fetchedAt": "2026-10-05T17:32:22.846Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 1.3,
+ "attempts": 3,
+ "elements": 353,
+ "bytes": 302102,
+ "osmBase": "2026-10-05T17:30:35Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  way[highway~\"^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"](11.8,79.76,11.94,79.92);\n);\nout geom;"
+}

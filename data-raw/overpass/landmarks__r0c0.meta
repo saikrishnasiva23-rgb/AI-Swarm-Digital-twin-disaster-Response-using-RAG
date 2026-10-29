@@ -1,0 +1,13 @@
+{
+ "cacheKey": "landmarks__r0c0",
+ "label": "landmarks__r0c0",
+ "fetchedAt": "2026-10-06T04:23:43.900Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 10.9,
+ "attempts": 1,
+ "elements": 7,
+ "bytes": 2204,
+ "osmBase": "2026-10-06T04:22:36Z",
+ "transform": "addCenterFromBounds",
+ "query": "[out:json][timeout:240];\n(\n  nwr[tourism~\"^(attraction|museum|viewpoint|gallery|zoo|theme_park)$\"](11.8,79.6,11.94,79.76);\n  nwr[historic](11.8,79.6,11.94,79.76);\n  nwr[natural=beach](11.8,79.6,11.94,79.76);\n  nwr[leisure~\"^(park|garden)$\"][name](11.8,79.6,11.94,79.76);\n  nwr[amenity=place_of_worship][name][wikidata](11.8,79.6,11.94,79.76);\n  nwr[amenity=place_of_worship][name][wikipedia](11.8,79.6,11.94,79.76);\n  nwr[amenity=marketplace][name](11.8,79.6,11.94,79.76);\n);\nout geom;"
+}

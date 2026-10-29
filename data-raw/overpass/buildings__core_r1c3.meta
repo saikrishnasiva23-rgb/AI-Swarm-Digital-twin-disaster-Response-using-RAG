@@ -1,0 +1,13 @@
+{
+ "cacheKey": "buildings__core_r1c3",
+ "label": "buildings__core_r1c3",
+ "fetchedAt": "2026-10-05T17:41:36.419Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 9.4,
+ "attempts": 1,
+ "elements": 9541,
+ "bytes": 4313814,
+ "osmBase": "2026-10-05T17:39:35Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  way[building](11.91,79.818,11.94,79.844);\n  relation[building](11.91,79.818,11.94,79.844);\n);\nout geom;"
+}

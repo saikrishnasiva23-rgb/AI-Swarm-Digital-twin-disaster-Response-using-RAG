@@ -1,0 +1,331 @@
+{
+ "generatedAt": "2026-10-06T18:45:01.865Z",
+ "script": "scripts/build-geography.mjs",
+ "datasets": {
+  "coastline": {
+   "file": "coastline.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "geometry": "REAL",
+    "id": "REAL",
+    "name": "REAL",
+    "osmWayIds": "REAL",
+    "lengthM": "REAL-derived",
+    "closed": "REAL-derived",
+    "orientation": "REAL-derived"
+   },
+   "fieldNotes": {
+    "lengthM": "geodesic length of the clipped REAL line",
+    "orientation": "OSM rule land-left, verified with the DEM (mean elevation left 8.6 m vs right -0.3 m)"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T17:01:04.219Z",
+   "osmBase": "2026-10-06T04:26:34Z",
+   "featureCount": 1,
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "notes": "natural=coastline ways (16) merged by node id into 1 line(s), clipped to regions.sim (1 piece(s), 34.5 km). Oriented with land on the LEFT (OSM rule), verified against the DEM."
+  },
+  "sea": {
+   "file": "sea.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "geometry": "REAL-derived",
+    "id": "REAL",
+    "name": "REAL",
+    "areaKm2": "REAL-derived",
+    "method": "REAL"
+   },
+   "fieldNotes": {
+    "geometry": "derived from the REAL OSM coastline closed along the simulation bbox edges (bbox edges are a modelling boundary, not a shoreline)"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T17:01:04.219Z",
+   "osmBase": "2026-10-06T04:26:34Z",
+   "featureCount": 1,
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "notes": "Sea = area to the right of the land-left coastline inside regions.sim (269.3 km²). Point tests: Bay of Bengal (79.90E 11.93N) → sea; JIPMER → land; study centre → land; inland west (79.63E 11.92N) → land."
+  },
+  "waterBodies": {
+   "file": "waterBodies.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "geometry": "REAL",
+    "id": "REAL",
+    "osmId": "REAL",
+    "kind": "REAL",
+    "kindSource": "REAL",
+    "name": "REAL",
+    "permanent": "REAL",
+    "areaM2": "REAL-derived",
+    "osmTag": "REAL"
+   },
+   "fieldNotes": {
+    "kind": "from OSM tags; kindSource \"osm:name\" = tank/canal inferred from the name, \"inferred:area\" = untagged natural=water classed lake (≥ 2 ha) or pond (ESTIMATED for those features)",
+    "permanent": "false when intermittent=yes, seasonal≠no or a stormwater basin",
+    "areaM2": "planar area of the clipped REAL polygon"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T17:19:13.754Z",
+   "osmBase": "2026-10-06T04:26:34Z",
+   "featureCount": 147,
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "notes": "OSM water polygons (natural=water, landuse=reservoir, natural=wetland, waterway=riverbank, water=*) incl. multipolygon relations, clipped to regions.sim, simplified 1.0 m. Kinds: {\"wetland\":6,\"lake\":15,\"reservoir\":16,\"tank\":4,\"river\":9,\"pond\":95,\"lagoon\":1,\"canal\":1}."
+  },
+  "waterways": {
+   "file": "waterways.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "geometry": "REAL",
+    "id": "REAL",
+    "osmId": "REAL",
+    "kind": "REAL",
+    "osmWaterway": "REAL",
+    "name": "REAL",
+    "tidal": "REAL",
+    "intermittent": "REAL",
+    "lengthM": "REAL-derived"
+   },
+   "fieldNotes": {
+    "kind": "OSM waterway (ditch normalised to drain)",
+    "tidal": "OSM tidal tag; null = not tagged (unknown)",
+    "lengthM": "geodesic length of the clipped REAL line"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T17:22:22.495Z",
+   "osmBase": "2026-10-06T04:26:34Z",
+   "featureCount": 291,
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "notes": "waterway=river|canal|stream|drain|ditch ways clipped to regions.sim (pieces split at the bbox), simplified 1.0 m; 245 km."
+  },
+  "boundaries": {
+   "file": "boundaries.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "geometry": "REAL",
+    "id": "REAL",
+    "adminLevel": "REAL",
+    "name": "REAL",
+    "nameEn": "REAL",
+    "osmId": "REAL",
+    "wikidata": "REAL",
+    "part": "REAL-derived",
+    "enclave": "REAL-derived",
+    "areaKm2": "REAL-derived"
+   },
+   "fieldNotes": {
+    "part": "\"line\" = boundary line clipped to regions.sim; \"area\" = assembled polygon (only for relations whose raw geometry is ≥ 98 % complete) clipped to regions.sim",
+    "enclave": "non-largest outer ring of a multi-ring relation (detached part / enclave)"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T17:14:47.239Z",
+   "osmBase": "2026-10-06T04:26:34Z",
+   "featureCount": 139,
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "notes": "boundary=administrative relations (admin levels present: 4, 5, 6, 9; 4 = state/UT, 5 = district, 6 = taluk, 9 = village). Lines simplified 2 m."
+  },
+  "landuse": {
+   "file": "landuse.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "geometry": "REAL",
+    "id": "REAL",
+    "osmId": "REAL",
+    "class": "REAL",
+    "osm": "REAL",
+    "name": "REAL",
+    "areaM2": "REAL-derived"
+   },
+   "fieldNotes": {
+    "class": "normalised from the OSM tag kept verbatim in \"osm\" (wood/scrub/heath → forest, beach/grass/recreation_ground/village_green → recreation, education/religious → institutional, harbour → industrial, meadow/orchard/farmyard/nursery/aquaculture → farmland, grassland/sand/construction/… → other; amenity=school|college|university|kindergarten|hospital|townhall|community_centre|place_of_worship|police|fire_station|library|courthouse|prison → institutional, amenity=marketplace → retail, leisure=park|garden|stadium|pitch|sports_centre|playground|golf_course|recreation_ground|track → recreation)",
+    "areaM2": "planar area of the clipped REAL polygon"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-06T04:27:39.330Z",
+   "osmBase": "2026-10-06T04:26:34Z",
+   "featureCount": 3791,
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "notes": "OSM landuse=* and natural=wood|scrub|grassland|sand|beach|heath polygons (ways + multipolygon relations), plus 345 area-mapped amenity/leisure grounds that carry no landuse tag (schools, colleges, hospital campuses, places of worship, parks, stadiums… taken from the shelters/landmarks/hospitals/facilities fetches; closed ways / complete multipolygons only), clipped to regions.sim, Douglas–Peucker 1.5 m; landuse=reservoir/basin excluded (they are water bodies)."
+  },
+  "urbanExtent": {
+   "file": "urbanExtent.geojson",
+   "kind": "geojson",
+   "classification": "ESTIMATED",
+   "fieldClassification": {
+    "geometry": "ESTIMATED",
+    "id": "ESTIMATED",
+    "name": "ESTIMATED",
+    "places": "REAL",
+    "areaKm2": "ESTIMATED",
+    "classification": "ESTIMATED"
+   },
+   "fieldNotes": {
+    "geometry": "derived on the 40 m canonical grid from OSM built-up landuse polygons, OSM building-footprint density and OSM residential-street density (see method)",
+    "name": "highest-rank OSM place node (city > town > suburb > village …) inside the polygon",
+    "places": "names of OSM place nodes inside (REAL)"
+   },
+   "method": "mask = cells inside OSM landuse residential|commercial|retail|industrial|institutional|education|religious|garages ∪ cells whose 3×3 (120 m) neighbourhood has ≥ 10 % OSM building-footprint coverage ∪ cells whose 5×5 (200 m) neighbourhood has ≥ 10 km/km² of OSM highway=residential|living_street; morphological closing 80 m; holes < 0.25 km² filled; blobs < 0.1 km² dropped; d3-contour at 0.5; Douglas–Peucker 10 m.",
+   "source": "OpenStreetMap via Overpass API (landuse, buildings, residential streets, place nodes) — derived",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T18:11:07.613Z",
+   "featureCount": 45,
+   "bbox": [
+    79.6,
+    11.8,
+    79.92,
+    12.08
+   ],
+   "notes": "ESTIMATED built-up extent (OSM has no urban-area polygons here). Building footprints and residential streets were fetched only for regions.core (+ buildingsExtra for footprints), so outside them the extent relies on OSM landuse alone and is likely UNDER-estimated there."
+  }
+ },
+ "report": {
+  "coastline": {
+   "rawWays": 16,
+   "mergedLines": 1,
+   "pieces": 1,
+   "lengthKm": 34.53,
+   "demCheck": {
+    "samples": 159,
+    "meanLeft": 8.62478490771732,
+    "meanRight": -0.27232333101378087,
+    "leftHigherShare": 0.9748427672955975,
+    "landLeft": true
+   },
+   "reversed": false
+  },
+  "sea": {
+   "areaKm2": 269.33,
+   "pointTests": [
+    "Bay of Bengal (79.90E 11.93N): sea",
+    "JIPMER: land",
+    "study centre: land",
+    "inland west (79.63E 11.92N): land"
+   ]
+  },
+  "waterBodies": {
+   "features": 147,
+   "kinds": {
+    "wetland": 6,
+    "lake": 15,
+    "reservoir": 16,
+    "tank": 4,
+    "river": 9,
+    "pond": 95,
+    "lagoon": 1,
+    "canal": 1
+   },
+   "totalKm2": 40.499,
+   "reclosedAtClipBox": 2
+  },
+  "waterways": {
+   "features": 291,
+   "kinds": {
+    "stream": 28,
+    "drain": 179,
+    "river": 38,
+    "canal": 46
+   },
+   "lengthKm": 245.2
+  },
+  "boundaries": {
+   "features": 139,
+   "relations": 17,
+   "linesByLevel": {
+    "4": 2,
+    "5": 3,
+    "6": 11,
+    "9": 1
+   },
+   "areaFeatures": 40
+  },
+  "landuse": {
+   "features": 3791,
+   "classes": {
+    "residential": 141,
+    "forest": 2789,
+    "retail": 47,
+    "recreation": 116,
+    "industrial": 66,
+    "farmland": 101,
+    "institutional": 320,
+    "other": 125,
+    "commercial": 78,
+    "cemetery": 8
+   },
+   "fromAmenityLeisureAreas": {
+    "amenity=hospital": 37,
+    "amenity=place_of_worship": 172,
+    "amenity=marketplace": 7,
+    "amenity=college": 15,
+    "leisure=park": 23,
+    "amenity=townhall": 2,
+    "leisure=stadium": 3,
+    "amenity=community_centre": 27,
+    "amenity=school": 35,
+    "amenity=library": 2,
+    "amenity=university": 2,
+    "amenity=police": 6,
+    "leisure=garden": 3,
+    "leisure=sports_centre": 9,
+    "leisure=pitch": 1,
+    "amenity=fire_station": 1
+   }
+  },
+  "urbanExtent": {
+   "features": 45,
+   "totalKm2": 71.19,
+   "cellsFromLanduse": 9836,
+   "extraCellsFromBuildings": 8932,
+   "extraCellsFromStreets": 21548,
+   "buildingsUsed": 34852,
+   "largest": [
+    "Puducherry built-up area 50.651 km²",
+    "Sedarapet built-up area 2.979 km²",
+    "Built-up area 2.629 km²",
+    "Uruvaiyar built-up area 1.955 km²",
+    "Tiruchitrambalam built-up area 1.59 km²"
+   ]
+  }
+ }
+}

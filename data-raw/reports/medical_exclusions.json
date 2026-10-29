@@ -1,0 +1,351 @@
+{
+ "generatedAt": "2026-10-06T18:52:00.215Z",
+ "generatedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)",
+ "note": "Every raw OSM element of the hospitals dataset (amenity=hospital|clinic|doctors, healthcare=hospital|clinic|centre|doctor inside regions.sim) that is NOT in hospitals.geojson — neither as a facility nor merged into one (osmIdsMerged) — with the reason. Emergency-ward entrances (from the raw facilities dataset) are listed separately: they are attached to their parent hospital as emergencyEntrances.",
+ "rawElements": 210,
+ "excludedCount": 24,
+ "reasons": {
+  "veterinary": "veterinary / animal-health facility (not human health)",
+  "pharmacy": "pharmacy / chemist (retail, not a care facility)",
+  "spa_wellness_beauty": "spa / massage / wellness / beauty business (not a medical facility)",
+  "hearing_aid_optical_shop": "hearing-aid or optical shop (retail)",
+  "diagnostic_only": "laboratory / diagnostic-only unit without patient care",
+  "not_a_medical_facility": "not a medical facility (Anganwadi child-care / nutrition centre of the ICDS scheme)",
+  "unnamed_unidentifiable": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+  "emergency_ward_entrance": "emergency-ward entrance (an entrance, not a facility) — attached to its parent hospital as emergencyEntrances"
+ },
+ "exclusions": [
+  {
+   "osmId": "n5235066576",
+   "name": "Pet clinic",
+   "lat": 11.942446,
+   "lon": 79.808586,
+   "reasonCode": "veterinary",
+   "reason": "veterinary / animal-health facility (not human health)",
+   "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic"
+   }
+  },
+  {
+   "osmId": "n5314520977",
+   "name": "Aruna labs",
+   "lat": 11.920805,
+   "lon": 79.815081,
+   "reasonCode": "diagnostic_only",
+   "reason": "laboratory / diagnostic-only unit without patient care",
+   "tags": {
+    "healthcare": "centre"
+   }
+  },
+  {
+   "osmId": "n5353072320",
+   "name": "Aruna Clinical lab and x-ray",
+   "lat": 11.952524,
+   "lon": 79.809688,
+   "reasonCode": "diagnostic_only",
+   "reason": "laboratory / diagnostic-only unit without patient care",
+   "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "healthcare:speciality": "diagnostic;radiology"
+   }
+  },
+  {
+   "osmId": "n5574993092",
+   "name": "Anganvadi centre",
+   "lat": 11.934515,
+   "lon": 79.822323,
+   "reasonCode": "not_a_medical_facility",
+   "reason": "not a medical facility (Anganwadi child-care / nutrition centre of the ICDS scheme)",
+   "tags": {
+    "healthcare": "centre",
+    "description": "anganvadi centre for women and children"
+   }
+  },
+  {
+   "osmId": "n7927783881",
+   "name": "Relax Body Spa",
+   "lat": 11.926755,
+   "lon": 79.826698,
+   "reasonCode": "spa_wellness_beauty",
+   "reason": "spa / massage / wellness / beauty business (not a medical facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general;traditional_chinese_medicine;chiropractic"
+   }
+  },
+  {
+   "osmId": "n8446094019",
+   "name": "கால்நடை சிறு மருந்தகம் புதிய கட்டிடம்",
+   "lat": 12.03221,
+   "lon": 79.866301,
+   "reasonCode": "veterinary",
+   "reason": "veterinary / animal-health facility (not human health)",
+   "tags": {
+    "amenity": "hospital"
+   }
+  },
+  {
+   "osmId": "n5292943860",
+   "name": null,
+   "lat": 11.941165,
+   "lon": 79.828238,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor"
+   }
+  },
+  {
+   "osmId": "n5299080639",
+   "name": null,
+   "lat": 11.920566,
+   "lon": 79.814841,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor"
+   }
+  },
+  {
+   "osmId": "n5300882147",
+   "name": null,
+   "lat": 11.937408,
+   "lon": 79.818694,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor"
+   }
+  },
+  {
+   "osmId": "n5304516155",
+   "name": null,
+   "lat": 11.930154,
+   "lon": 79.825177,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor"
+   }
+  },
+  {
+   "osmId": "n5305118624",
+   "name": null,
+   "lat": 11.929263,
+   "lon": 79.829886,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor"
+   }
+  },
+  {
+   "osmId": "w765727719",
+   "name": null,
+   "lat": 11.907101,
+   "lon": 79.790379,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192472560",
+   "name": null,
+   "lat": 11.928129,
+   "lon": 79.824546,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192524503",
+   "name": null,
+   "lat": 11.937337,
+   "lon": 79.819151,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192547934",
+   "name": null,
+   "lat": 11.928675,
+   "lon": 79.82602,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192553140",
+   "name": null,
+   "lat": 11.935331,
+   "lon": 79.834796,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192556686",
+   "name": null,
+   "lat": 11.934571,
+   "lon": 79.820857,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "psychiatry",
+    "building": "yes"
+   }
+  },
+  {
+   "osmId": "w1192568826",
+   "name": null,
+   "lat": 11.905134,
+   "lon": 79.80908,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192576681",
+   "name": null,
+   "lat": 11.914356,
+   "lon": 79.801892,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192576683",
+   "name": null,
+   "lat": 11.914186,
+   "lon": 79.801896,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192582611",
+   "name": null,
+   "lat": 11.933913,
+   "lon": 79.825135,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192605925",
+   "name": null,
+   "lat": 11.932614,
+   "lon": 79.826584,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1192802892",
+   "name": null,
+   "lat": 11.940707,
+   "lon": 79.828777,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  },
+  {
+   "osmId": "w1193544314",
+   "name": null,
+   "lat": 11.913947,
+   "lon": 79.801262,
+   "reasonCode": "unnamed_unidentifiable",
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)",
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital"
+   }
+  }
+ ],
+ "attachedEmergencyEntrances": [
+  {
+   "osmId": "n8811542666",
+   "name": null,
+   "lat": 11.831693,
+   "lon": 79.782747,
+   "reasonCode": "emergency_ward_entrance",
+   "reason": "emergency-ward entrance (an entrance, not a facility) — attached to its parent hospital as emergencyEntrances",
+   "attachedTo": "H-w645719826",
+   "sourceDataset": "facilities"
+  },
+  {
+   "osmId": "n6482182714",
+   "name": null,
+   "lat": 11.954386,
+   "lon": 79.798902,
+   "reasonCode": "emergency_ward_entrance",
+   "reason": "emergency-ward entrance (an entrance, not a facility) — attached to its parent hospital as emergencyEntrances",
+   "attachedTo": "H-r16127659",
+   "sourceDataset": "facilities"
+  },
+  {
+   "osmId": "n11421106416",
+   "name": "Women and Children Emergency",
+   "lat": 11.953136,
+   "lon": 79.798946,
+   "reasonCode": "emergency_ward_entrance",
+   "reason": "emergency-ward entrance (an entrance, not a facility) — attached to its parent hospital as emergencyEntrances",
+   "attachedTo": "H-r16127659",
+   "sourceDataset": "facilities"
+  },
+  {
+   "osmId": "n14130892151",
+   "name": "Transfusion Medicine Emergency",
+   "lat": 11.95408,
+   "lon": 79.797663,
+   "reasonCode": "emergency_ward_entrance",
+   "reason": "emergency-ward entrance (an entrance, not a facility) — attached to its parent hospital as emergencyEntrances",
+   "attachedTo": "H-r16127659",
+   "sourceDataset": "facilities"
+  }
+ ]
+}

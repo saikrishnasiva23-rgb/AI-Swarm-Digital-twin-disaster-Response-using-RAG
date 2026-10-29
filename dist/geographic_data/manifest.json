@@ -1,0 +1,1155 @@
+{
+  "version": 1,
+  "generatedAt": "2026-10-06T19:30:48.864Z",
+  "generatedBy": "scripts/finalize-data.mjs",
+  "region": {
+    "name": "Puducherry",
+    "center": {
+      "lon": 79.8083,
+      "lat": 11.9416
+    },
+    "sim": {
+      "west": 79.6,
+      "south": 11.8,
+      "east": 79.92,
+      "north": 12.08,
+      "note": "Canonical DEM + simulation grid domain. Includes ~5 km of Bay of Bengal so tsunami waves originate offshore. Contains all seven required hospitals."
+    },
+    "core": {
+      "west": 79.74,
+      "south": 11.88,
+      "east": 79.87,
+      "north": 12.06,
+      "note": "Dense urban core: ALL buildings and ALL drivable road classes are loaded here."
+    },
+    "buildingsExtra": [
+      {
+        "name": "Ariyur / Sri Venkateshwaraa MC surroundings",
+        "west": 79.685,
+        "south": 11.885,
+        "east": 79.72,
+        "north": 11.92
+      }
+    ],
+    "regional": {
+      "west": 79,
+      "south": 10.6,
+      "east": 81.6,
+      "north": 13.2,
+      "note": "Coarse REGIONAL domain (~290 km square, centred on the Bay of Bengal off Puducherry) for offshore phenomena that are visible long before they reach the city: cyclone formation/rotation/approach, tsunami source + deep-ocean propagation, regional cloud cover. Real coarse elevation/bathymetry on a 0.01 deg grid; NOT used for impact modelling (the 40 m sim grid is)."
+    },
+    "grid": {
+      "cellMeters": 40,
+      "regionalCellDeg": 0.01
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "license": "Open Database License (ODbL) 1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "appliesTo": "every dataset whose source is OpenStreetMap (roads, roadgraph, intersections, buildings, hospitals, shelters, facilities, landmarks, coastline, sea, waterBodies, waterways, boundaries, landuse, urbanExtent, emergency_facilities) and the surface/landcover/population rasters derived from them",
+      "note": "These baked files are Derivative Databases of OpenStreetMap: redistribute them under ODbL 1.0 and keep this attribution visible wherever the data or maps made from it are shown."
+    },
+    {
+      "text": "Terrain: AWS Open Data Terrain Tiles (Mapzen/Tilezen joerd composite) — NASA/USGS SRTM (land), USGS GMTED2010, NOAA ETOPO1 and GEBCO (bathymetry)",
+      "license": "Open data; attribution requested by the component sources",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "appliesTo": "dem (terrain/dem.bin) and the roadgraph node elevations / facility elevM values sampled from it"
+    }
+  ],
+  "licenses": {
+    "ODbL-1.0": {
+      "datasets": [
+        "roads",
+        "roadgraph",
+        "intersections",
+        "buildings",
+        "hospitals",
+        "shelters",
+        "facilities",
+        "landmarks",
+        "coastline",
+        "sea",
+        "waterBodies",
+        "waterways",
+        "boundaries",
+        "landuse",
+        "urbanExtent",
+        "emergency_facilities"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    "AWS-Terrain-Tiles": {
+      "datasets": [
+        "dem"
+      ],
+      "url": "https://registry.opendata.aws/terrain-tiles/"
+    }
+  },
+  "classificationLegend": {
+    "REAL": "measured / mapped real-world data (OpenStreetMap, SRTM-derived DEM)",
+    "REAL-derived": "computed purely from REAL geometry (lengths, areas, centroids, spatial joins)",
+    "ESTIMATED": "modelled from real inputs by a documented rule (heights, population, capacities, speeds)",
+    "SIMULATED": "produced by a scenario/simulation at run time",
+    "CONFIGURED": "chosen configuration values (seeds, curated keys, illustrative capacities)"
+  },
+  "datasets": {
+    "roads": {
+      "file": "roads.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "wayId": "REAL",
+        "name": "REAL",
+        "ref": "REAL",
+        "highway": "REAL",
+        "roadClass": "REAL",
+        "tier": "REAL",
+        "oneway": "REAL",
+        "bridge": "REAL",
+        "tunnel": "REAL",
+        "layer": "REAL",
+        "lanes": "REAL",
+        "maxspeedKph": "REAL",
+        "surface": "REAL",
+        "speedKph": "ESTIMATED",
+        "lengthM": "REAL-derived",
+        "fromNode": "REAL",
+        "toNode": "REAL",
+        "coastal": "REAL-derived",
+        "corridor": "ESTIMATED"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:34:25.989Z",
+      "featureCount": 24423,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "Drivable OSM roads split into graph edges (feature i == roadgraph edge i, ordered by tier). 10584 OSM ways (core: all drivable classes in regions.core; elsewhere in regions.sim: motorway…tertiary incl. links), trimmed to regions.sim at real nodes; 19 disconnected fragments with < 5 edges dropped (23 edges). 2327 km total.",
+      "fieldNotes": {
+        "roadClass": "normalised from highway (residential/unclassified/living_street → local, *_link → parent class)",
+        "tier": "1 motorway/trunk, 2 primary, 3 secondary, 4 tertiary, 5 local/service",
+        "oneway": "normalised: oneway=yes|true|1, junction=roundabout|circular, highway=motorway → 1; oneway=-1 ways reversed at build time; reversible/alternating → 0",
+        "speedKph": "ESTIMATED: tagged maxspeed if parsable, else class default motorway 80, trunk 60, primary 50, secondary 40, tertiary 35, local 25, service 15 km/h",
+        "lengthM": "REAL-derived: haversine length of the REAL OSM geometry",
+        "coastal": "REAL-derived: any vertex within 400 m of the OSM coastline",
+        "corridor": "ESTIMATED: label grouped from OSM ref/name for tier ≤ 3 (\"East Coast Road (ECR)\" for ECR-named roads/refs, else normalised ref e.g. \"NH 32\", else name)",
+        "lanes": "REAL when tagged, null otherwise",
+        "maxspeedKph": "REAL when tagged (km/h), null otherwise",
+        "surface": "REAL when tagged, null otherwise"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "stats": {
+        "nodes": 18464,
+        "edges": 24423,
+        "intersections": 13354,
+        "weakComponents": 4,
+        "largestComponentEdges": 24396,
+        "droppedComponents": 19,
+        "droppedEdges": 23,
+        "droppedSample": [
+          {
+            "edges": 1,
+            "lengthM": 3921,
+            "ways": [
+              557970251
+            ],
+            "names": [],
+            "highways": [
+              "tertiary"
+            ]
+          },
+          {
+            "edges": 1,
+            "lengthM": 3154,
+            "ways": [
+              819098173
+            ],
+            "names": [],
+            "highways": [
+              "tertiary"
+            ]
+          },
+          {
+            "edges": 3,
+            "lengthM": 83,
+            "ways": [
+              358342301,
+              358342309
+            ],
+            "names": [],
+            "highways": [
+              "residential"
+            ]
+          },
+          {
+            "edges": 1,
+            "lengthM": 81,
+            "ways": [
+              394254477
+            ],
+            "names": [],
+            "highways": [
+              "living_street"
+            ]
+          },
+          {
+            "edges": 1,
+            "lengthM": 94,
+            "ways": [
+              592004952
+            ],
+            "names": [],
+            "highways": [
+              "residential"
+            ]
+          },
+          {
+            "edges": 1,
+            "lengthM": 101,
+            "ways": [
+              647819402
+            ],
+            "names": [],
+            "highways": [
+              "unclassified"
+            ]
+          },
+          {
+            "edges": 1,
+            "lengthM": 247,
+            "ways": [
+              757757852
+            ],
+            "names": [],
+            "highways": [
+              "residential"
+            ]
+          },
+          {
+            "edges": 3,
+            "lengthM": 290,
+            "ways": [
+              757757854,
+              820864527
+            ],
+            "names": [],
+            "highways": [
+              "residential"
+            ]
+          },
+          {
+            "edges": 1,
+            "lengthM": 904,
+            "ways": [
+              767794750
+            ],
+            "names": [],
+            "highways": [
+              "unclassified"
+            ]
+          },
+          {
+            "edges": 1,
+            "lengthM": 100,
+            "ways": [
+              819714966
+            ],
+            "names": [],
+            "highways": [
+              "residential"
+            ]
+          }
+        ],
+        "strongComponents": 46,
+        "largestSccNodeShare": 0.9964,
+        "twoWayEdgeShare": 0.9348,
+        "totalKm": 2326.6,
+        "kmByTier": {
+          "1": 172.6,
+          "2": 70.4,
+          "3": 152.1,
+          "4": 400.6,
+          "5": 1531.8
+        },
+        "kmByClass": {
+          "trunk": 172.6,
+          "primary": 70.4,
+          "secondary": 152.1,
+          "tertiary": 400.6,
+          "local": 1407.3,
+          "service": 124.4
+        },
+        "bridges": 256,
+        "coastalEdges": 1580,
+        "corridors": 39,
+        "topCorridors": [
+          "NH 32 94.0 km",
+          "NH 332 41.7 km",
+          "East Coast Road (ECR) 33.4 km",
+          "RC-19 18.2 km",
+          "SH 250 16.8 km",
+          "SH 136 16.3 km",
+          "RC-21 15.3 km",
+          "RC-4 14.1 km",
+          "SH 203 14.0 km",
+          "RC-18 13.2 km",
+          "MDR 1212 13.2 km",
+          "RC-22 10.3 km"
+        ],
+        "keptWays": 10584,
+        "excluded": {
+          "motor_vehicle=private": 3,
+          "access=private": 33,
+          "motor_vehicle=no": 31,
+          "service=driveway": 7,
+          "vehicle=no": 2,
+          "service=parking_aisle": 6,
+          "service=drive-through": 1,
+          "motorcar=no": 12,
+          "access=no": 2,
+          "outside regions.sim": 4
+        },
+        "reversedWays": 2,
+        "routingSmokeTest": {
+          "fromNode": "8809611655",
+          "toNode": "1054177152",
+          "snapM": [
+            48,
+            57
+          ],
+          "pathM": 5778,
+          "straightM": 3952,
+          "ratio": 1.462,
+          "edges": 96
+        }
+      },
+      "bytes": 12405717,
+      "producedBy": "scripts/build-roads.mjs"
+    },
+    "roadgraph": {
+      "file": "roadgraph.json",
+      "kind": "json",
+      "classification": "REAL",
+      "fieldClassification": {
+        "nodes.id": "REAL",
+        "nodes.lon": "REAL",
+        "nodes.lat": "REAL",
+        "nodes.elev": "ESTIMATED",
+        "edges.id": "REAL",
+        "edges.from": "REAL",
+        "edges.to": "REAL",
+        "edges.lengthM": "REAL-derived",
+        "edges.speedKph": "ESTIMATED",
+        "edges.tier": "REAL",
+        "edges.oneway": "REAL",
+        "edges.bridge": "REAL"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:34:25.989Z",
+      "featureCount": 24423,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "18464 nodes / 24423 edges; 4 weakly connected component(s) kept (all ≥ 5 edges, largest 24396 edges); largest strongly connected component (oneway respected) holds 99.6 % of nodes; 93.5 % of edges two-way.",
+      "fieldNotes": {
+        "nodes.elev": "bilinear sample of the SRTM-derived DEM (±10–16 m, surface model) at the node",
+        "edges.speedKph": "ESTIMATED: tagged maxspeed if parsable, else class default motorway 80, trunk 60, primary 50, secondary 40, tertiary 35, local 25, service 15 km/h"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "stats": {
+        "nodes": 18464,
+        "edges": 24423,
+        "weakComponents": 4,
+        "componentEdgeSizes": [
+          24396,
+          16,
+          6,
+          5
+        ],
+        "strongComponents": 46,
+        "largestSccNodeShare": 0.9964,
+        "routingSmokeTest": {
+          "fromNode": "8809611655",
+          "toNode": "1054177152",
+          "snapM": [
+            48,
+            57
+          ],
+          "pathM": 5778,
+          "straightM": 3952,
+          "ratio": 1.462,
+          "edges": 96
+        }
+      },
+      "bytes": 1681625,
+      "producedBy": "scripts/build-roads.mjs"
+    },
+    "intersections": {
+      "file": "intersections.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "degree": "REAL-derived",
+        "signals": "REAL",
+        "nodeIdx": "REAL-derived",
+        "name": "REAL-derived",
+        "maxTier": "REAL-derived",
+        "tiers": "REAL-derived",
+        "elev": "ESTIMATED"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:34:25.989Z",
+      "featureCount": 13354,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "Road-graph nodes with degree ≥ 3 (13354). Traffic-signal tags not available in the raw data (signals=false means unknown).",
+      "fieldNotes": {
+        "degree": "number of graph-edge ends at the node (≥ 3)",
+        "signals": "always false: OSM node tags (highway=traffic_signals) were not part of the raw fetch, so signal presence is UNKNOWN, not absent",
+        "name": "distinct names of incident roads (most important first, up to 3, \" / \" separated)",
+        "maxTier": "most important incident road tier = numerically SMALLEST tier (1 = motorway/trunk); \"tiers\" lists all incident tiers",
+        "elev": "bilinear DEM sample"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "bytes": 3143800,
+      "producedBy": "scripts/build-roads.mjs"
+    },
+    "buildings": {
+      "file": "buildings/index.json",
+      "kind": "chunked-geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "type": "REAL|ESTIMATED",
+        "typeSource": "REAL",
+        "osmBuilding": "REAL",
+        "name": "REAL",
+        "levels": "REAL",
+        "height": "REAL|ESTIMATED",
+        "heightSource": "REAL",
+        "areaM2": "REAL-derived",
+        "centroid": "REAL-derived",
+        "orientationDeg": "REAL-derived",
+        "popEst": "ESTIMATED",
+        "facilityId": "REAL-derived"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-06T04:26:34Z",
+      "featureCount": 34890,
+      "bbox": [
+        79.626425,
+        11.8802,
+        79.870035,
+        12.060052
+      ],
+      "notes": "34890 REAL OSM footprints in 183 chunks of 0.01° (outer ring only, DP 0.25 m, ≤ 40 vertices). 5.89% have REAL height/levels tags; the rest use the documented ESTIMATED height model. popEst ESTIMATED (core total 650000 = configured target).",
+      "fieldClassificationRule": {
+        "type": {
+          "by": "typeSource",
+          "REAL": [
+            "osm:building",
+            "osm:amenity"
+          ],
+          "ESTIMATED": [
+            "inferred"
+          ]
+        },
+        "height": {
+          "by": "heightSource",
+          "REAL": [
+            "osm:height",
+            "osm:levels"
+          ],
+          "ESTIMATED": [
+            "estimated"
+          ]
+        }
+      },
+      "fieldNotes": {
+        "type": "REAL when typeSource is osm:building (building=* value) or osm:amenity (amenity/shop/office/healthcare/religion/… tags of the element, or the OSM facility it is the footprint of); ESTIMATED when typeSource is inferred (OSM landuse at the centroid, footprint size, or the facility site it lies in)",
+        "height": "REAL when heightSource is osm:height (tagged height) or osm:levels (tagged levels × 3.2 m + roof); ESTIMATED when heightSource is estimated (deterministic model, buildings/index.json.heightModel)",
+        "levels": "REAL OSM building:levels; null when untagged (estimated floors are NOT written here)",
+        "popEst": "ESTIMATED persons (area × floors × occupancy by type, scaled to simulation_config/population.json targetCoreTotal); NOT census data",
+        "areaM2": "REAL-derived: area of the stored (simplified) REAL footprint ring",
+        "centroid": "REAL-derived: area centroid of the stored ring",
+        "orientationDeg": "REAL-derived: long-axis azimuth (minimum-area rectangle), degrees clockwise from north in [0,180)",
+        "facilityId": "REAL-derived: same OSM id as the facility, the facility node inside the footprint, or the footprint centroid inside the facility footprint/site (spatial join of REAL geometries)"
+      },
+      "bytes": 16825608,
+      "producedBy": "scripts/build-buildings.mjs"
+    },
+    "hospitals": {
+      "file": "hospitals.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "category": "ESTIMATED",
+        "facilityType": "ESTIMATED",
+        "ownership": "ESTIMATED",
+        "isMedicalCollege": "ESTIMATED",
+        "colorClass": "ESTIMATED",
+        "specialties": "ESTIMATED",
+        "area": "ESTIMATED",
+        "footprintKind": "ESTIMATED",
+        "shortName": "CONFIGURED",
+        "tier": "CONFIGURED",
+        "curatedKey": "CONFIGURED",
+        "operatorCurated": "CONFIGURED",
+        "classificationBasis": "ESTIMATED",
+        "dedupNote": "ESTIMATED",
+        "osmIdsMerged": "ESTIMATED"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:02:22.995Z",
+      "featureCount": 153,
+      "bbox": [
+        79.60342,
+        11.801759,
+        79.863715,
+        12.047021
+      ],
+      "notes": "COMPLETE medical-facility dataset of the verified source (OSM) inside regions.sim (ARCHITECTURE §21.2): every human-health facility (hospitals of any size/ownership/speciality, medical-college hospitals, PHC/CHC/sub-centres, ESI, named clinics and doctors as category medical_facility); non-facilities/non-human-health objects excluded (data-raw/reports/medical_exclusions.json), duplicates merged (osmIdsMerged, dedupNote). Ownership/colorClass by the §21.3 rule (classificationBasis per feature; curated table scripts/config/hospital_ownership_curated.json — public information, verify). region and status derive from REAL OSM geometry/tags; area = nearest OSM place name. footprintKind \"site\" = campus/site outline (draw as outline, do not extrude as one building); footprintSource names the OSM element. NO capacity data here — see simulation_config/hospital_state.json (7 required hospitals only; others NO DATA). \"Hospitals from verified available dataset — OpenStreetMap (ODbL); may not include every facility.\"",
+      "fieldClassificationAll": {
+        "geometry": "REAL",
+        "name": "REAL",
+        "osmName": "REAL",
+        "nameLocal": "REAL",
+        "address": "REAL",
+        "phone": "REAL",
+        "website": "REAL",
+        "operator": "REAL",
+        "operatorType": "REAL",
+        "emergency": "REAL",
+        "osmBeds": "REAL",
+        "healthcareSpeciality": "REAL",
+        "emergencyEntrances": "REAL",
+        "wikidata": "REAL",
+        "footprint": "REAL",
+        "footprintAreaM2": "REAL",
+        "latitude": "REAL",
+        "longitude": "REAL",
+        "region": "REAL",
+        "status": "REAL",
+        "emergencyAccess": "REAL",
+        "category": "ESTIMATED",
+        "facilityType": "ESTIMATED",
+        "ownership": "ESTIMATED",
+        "isMedicalCollege": "ESTIMATED",
+        "colorClass": "ESTIMATED",
+        "specialties": "ESTIMATED",
+        "area": "ESTIMATED",
+        "footprintKind": "ESTIMATED",
+        "shortName": "CONFIGURED",
+        "tier": "CONFIGURED",
+        "curatedKey": "CONFIGURED",
+        "operatorCurated": "CONFIGURED",
+        "classificationBasis": "ESTIMATED",
+        "dedupNote": "ESTIMATED",
+        "osmIdsMerged": "ESTIMATED"
+      },
+      "bytes": 216296,
+      "producedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)"
+    },
+    "shelters": {
+      "file": "shelters.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "capacityEst": "ESTIMATED",
+        "capacityBasis": "ESTIMATED",
+        "elevM": "ESTIMATED",
+        "builtAreaM2": "ESTIMATED",
+        "floors": "ESTIMATED",
+        "footprintKind": "ESTIMATED",
+        "area": "ESTIMATED",
+        "selectionScore": "ESTIMATED",
+        "designation": "CONFIGURED",
+        "displayName": "CONFIGURED"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:59:30.991Z",
+      "featureCount": 98,
+      "bbox": [
+        79.610742,
+        11.807074,
+        79.858166,
+        12.047355
+      ],
+      "notes": "Shelter CANDIDATES: real OSM buildings/sites suitable as emergency shelters (schools, colleges, community centres, town halls, stadiums, government buildings, large places of worship) plus every OSM amenity=shelter / assembly point; NOT officially designated cyclone/flood shelters (designation \"candidate\" unless OSM tags it). capacityEst ESTIMATED from footprint area (capacityBasis per feature, 2.5–4 m²/person, ≤ 5 000); elevM from the SRTM-derived DEM. All on dry land (DEM > 0.5 m, outside OSM water polygons).",
+      "fieldClassificationAll": {
+        "geometry": "REAL",
+        "name": "REAL",
+        "kind": "REAL",
+        "osmTags": "REAL",
+        "footprint": "REAL",
+        "footprintAreaM2": "REAL",
+        "address": "REAL",
+        "osmCapacity": "REAL",
+        "region": "REAL",
+        "latitude": "REAL",
+        "longitude": "REAL",
+        "capacityEst": "ESTIMATED",
+        "capacityBasis": "ESTIMATED",
+        "elevM": "ESTIMATED",
+        "builtAreaM2": "ESTIMATED",
+        "floors": "ESTIMATED",
+        "footprintKind": "ESTIMATED",
+        "area": "ESTIMATED",
+        "selectionScore": "ESTIMATED",
+        "designation": "CONFIGURED",
+        "displayName": "CONFIGURED"
+      },
+      "bytes": 144710,
+      "producedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)"
+    },
+    "facilities": {
+      "file": "facilities.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "elevM": "ESTIMATED",
+        "area": "ESTIMATED",
+        "osmIdsMerged": "ESTIMATED",
+        "displayName": "CONFIGURED"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T18:01:30.038Z",
+      "featureCount": 162,
+      "bbox": [
+        79.605949,
+        11.804663,
+        79.865622,
+        12.031848
+      ],
+      "notes": "Emergency & public facilities from OSM (fire, police, disaster management incl. OSM lifeguard posts, government offices incl. town halls and Raj Nivas — the raw OSM building \"Palais du Governeur\" — airport, railway/bus stations, port, helipads, lighthouse, power substations, water works). Named or significant only; Anganwadi child-care centres and private halls tagged amenity=townhall are not offices. name = OSM name (REAL); displayName = readable name (segment of a \";\"-joined OSM name, common name of a seat building, or \"<kind> (unnamed in OSM) — <place>\"). Hospitals are in hospitals.geojson; fuel stations and water towers are not included in this build.",
+      "fieldClassificationAll": {
+        "geometry": "REAL",
+        "name": "REAL",
+        "kind": "REAL",
+        "subKind": "REAL",
+        "operator": "REAL",
+        "osmTags": "REAL",
+        "footprint": "REAL",
+        "footprintAreaM2": "REAL",
+        "address": "REAL",
+        "region": "REAL",
+        "latitude": "REAL",
+        "longitude": "REAL",
+        "elevM": "ESTIMATED",
+        "area": "ESTIMATED",
+        "osmIdsMerged": "ESTIMATED",
+        "displayName": "CONFIGURED"
+      },
+      "bytes": 146200,
+      "producedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)"
+    },
+    "landmarks": {
+      "file": "landmarks.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "kind": "ESTIMATED",
+        "elevM": "ESTIMATED",
+        "area": "ESTIMATED",
+        "osmIdsMerged": "ESTIMATED",
+        "dedupNote": "ESTIMATED",
+        "mustHaveKeys": "CONFIGURED"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-06T04:27:39.330Z",
+      "featureCount": 142,
+      "bbox": [
+        79.627078,
+        11.807015,
+        79.878734,
+        12.051901
+      ],
+      "notes": "Named landmarks from OSM (monuments, temples, churches, mosques, museums, beaches, parks, heritage, viewpoints, markets, notable institutions); bus stops, paths, shops, benches and graves without notability excluded; several OSM objects of one landmark merged (osmIdsMerged, dedupNote). mustHaveKeys marks the ARCHITECTURE §5.5 must-have landmarks; Raj Nivas comes from the raw OSM building \"Palais du Governeur\" (name:en \"Governor's Residence\") with a display name from the must-have list (nameNote).",
+      "fieldClassificationAll": {
+        "geometry": "REAL",
+        "name": "REAL",
+        "osmName": "REAL",
+        "wikidata": "REAL",
+        "wikipedia": "REAL",
+        "osmTags": "REAL",
+        "footprint": "REAL",
+        "footprintAreaM2": "REAL",
+        "address": "REAL",
+        "region": "REAL",
+        "latitude": "REAL",
+        "longitude": "REAL",
+        "kind": "ESTIMATED",
+        "elevM": "ESTIMATED",
+        "area": "ESTIMATED",
+        "osmIdsMerged": "ESTIMATED",
+        "dedupNote": "ESTIMATED",
+        "mustHaveKeys": "CONFIGURED"
+      },
+      "bytes": 134053,
+      "producedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)"
+    },
+    "coastline": {
+      "file": "coastline.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "name": "REAL",
+        "osmWayIds": "REAL",
+        "lengthM": "REAL-derived",
+        "closed": "REAL-derived",
+        "orientation": "REAL-derived"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:01:04.219Z",
+      "featureCount": 1,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "natural=coastline ways (16) merged by node id into 1 line(s), clipped to regions.sim (1 piece(s), 34.5 km). Oriented with land on the LEFT (OSM rule), verified against the DEM.",
+      "fieldNotes": {
+        "lengthM": "geodesic length of the clipped REAL line",
+        "orientation": "OSM rule land-left, verified with the DEM (mean elevation left 8.6 m vs right -0.3 m)"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "bytes": 12907,
+      "producedBy": "scripts/build-geography.mjs"
+    },
+    "sea": {
+      "file": "sea.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL-derived",
+        "id": "REAL",
+        "name": "REAL",
+        "areaKm2": "REAL-derived",
+        "method": "REAL"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:01:04.219Z",
+      "featureCount": 1,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "Sea = area to the right of the land-left coastline inside regions.sim (269.3 km²). Point tests: Bay of Bengal (79.90E 11.93N) → sea; JIPMER → land; study centre → land; inland west (79.63E 11.92N) → land.",
+      "fieldNotes": {
+        "geometry": "derived from the REAL OSM coastline closed along the simulation bbox edges (bbox edges are a modelling boundary, not a shoreline)"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "bytes": 12839,
+      "producedBy": "scripts/build-geography.mjs"
+    },
+    "waterBodies": {
+      "file": "waterBodies.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "osmId": "REAL",
+        "kind": "REAL",
+        "kindSource": "REAL",
+        "name": "REAL",
+        "permanent": "REAL",
+        "areaM2": "REAL-derived",
+        "osmTag": "REAL"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:19:13.754Z",
+      "featureCount": 147,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "OSM water polygons (natural=water, landuse=reservoir, natural=wetland, waterway=riverbank, water=*) incl. multipolygon relations, clipped to regions.sim, simplified 1.0 m. Kinds: {\"wetland\":6,\"lake\":15,\"reservoir\":16,\"tank\":4,\"river\":9,\"pond\":95,\"lagoon\":1,\"canal\":1}.",
+      "fieldNotes": {
+        "kind": "from OSM tags; kindSource \"osm:name\" = tank/canal inferred from the name, \"inferred:area\" = untagged natural=water classed lake (≥ 2 ha) or pond (ESTIMATED for those features)",
+        "permanent": "false when intermittent=yes, seasonal≠no or a stormwater basin",
+        "areaM2": "planar area of the clipped REAL polygon"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "bytes": 99009,
+      "producedBy": "scripts/build-geography.mjs"
+    },
+    "waterways": {
+      "file": "waterways.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "osmId": "REAL",
+        "kind": "REAL",
+        "osmWaterway": "REAL",
+        "name": "REAL",
+        "tidal": "REAL",
+        "intermittent": "REAL",
+        "lengthM": "REAL-derived"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:22:22.495Z",
+      "featureCount": 291,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "waterway=river|canal|stream|drain|ditch ways clipped to regions.sim (pieces split at the bbox), simplified 1.0 m; 245 km.",
+      "fieldNotes": {
+        "kind": "OSM waterway (ditch normalised to drain)",
+        "tidal": "OSM tidal tag; null = not tagged (unknown)",
+        "lengthM": "geodesic length of the clipped REAL line"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "bytes": 122335,
+      "producedBy": "scripts/build-geography.mjs"
+    },
+    "boundaries": {
+      "file": "boundaries.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "adminLevel": "REAL",
+        "name": "REAL",
+        "nameEn": "REAL",
+        "osmId": "REAL",
+        "wikidata": "REAL",
+        "part": "REAL-derived",
+        "enclave": "REAL-derived",
+        "areaKm2": "REAL-derived"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T17:14:47.239Z",
+      "featureCount": 139,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "boundary=administrative relations (admin levels present: 4, 5, 6, 9; 4 = state/UT, 5 = district, 6 = taluk, 9 = village). Lines simplified 2 m.",
+      "fieldNotes": {
+        "part": "\"line\" = boundary line clipped to regions.sim; \"area\" = assembled polygon (only for relations whose raw geometry is ≥ 98 % complete) clipped to regions.sim",
+        "enclave": "non-largest outer ring of a multi-ring relation (detached part / enclave)"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "bytes": 265847,
+      "producedBy": "scripts/build-geography.mjs"
+    },
+    "landuse": {
+      "file": "landuse.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "osmId": "REAL",
+        "class": "REAL",
+        "osm": "REAL",
+        "name": "REAL",
+        "areaM2": "REAL-derived"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-06T04:27:39.330Z",
+      "featureCount": 3791,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "OSM landuse=* and natural=wood|scrub|grassland|sand|beach|heath polygons (ways + multipolygon relations), plus 345 area-mapped amenity/leisure grounds that carry no landuse tag (schools, colleges, hospital campuses, places of worship, parks, stadiums… taken from the shelters/landmarks/hospitals/facilities fetches; closed ways / complete multipolygons only), clipped to regions.sim, Douglas–Peucker 1.5 m; landuse=reservoir/basin excluded (they are water bodies).",
+      "fieldNotes": {
+        "class": "normalised from the OSM tag kept verbatim in \"osm\" (wood/scrub/heath → forest, beach/grass/recreation_ground/village_green → recreation, education/religious → institutional, harbour → industrial, meadow/orchard/farmyard/nursery/aquaculture → farmland, grassland/sand/construction/… → other; amenity=school|college|university|kindergarten|hospital|townhall|community_centre|place_of_worship|police|fire_station|library|courthouse|prison → institutional, amenity=marketplace → retail, leisure=park|garden|stadium|pitch|sports_centre|playground|golf_course|recreation_ground|track → recreation)",
+        "areaM2": "planar area of the clipped REAL polygon"
+      },
+      "osmBase": "2026-10-06T04:26:34Z",
+      "bytes": 1546796,
+      "producedBy": "scripts/build-geography.mjs"
+    },
+    "urbanExtent": {
+      "file": "urbanExtent.geojson",
+      "kind": "geojson",
+      "classification": "ESTIMATED",
+      "fieldClassification": {
+        "geometry": "ESTIMATED",
+        "id": "ESTIMATED",
+        "name": "ESTIMATED",
+        "places": "REAL",
+        "areaKm2": "ESTIMATED",
+        "classification": "ESTIMATED"
+      },
+      "source": "OpenStreetMap via Overpass API (landuse, buildings, residential streets, place nodes) — derived",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T18:11:07.613Z",
+      "featureCount": 45,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "ESTIMATED built-up extent (OSM has no urban-area polygons here). Building footprints and residential streets were fetched only for regions.core (+ buildingsExtra for footprints), so outside them the extent relies on OSM landuse alone and is likely UNDER-estimated there.",
+      "fieldNotes": {
+        "geometry": "derived on the 40 m canonical grid from OSM built-up landuse polygons, OSM building-footprint density and OSM residential-street density (see method)",
+        "name": "highest-rank OSM place node (city > town > suburb > village …) inside the polygon",
+        "places": "names of OSM place nodes inside (REAL)"
+      },
+      "method": "mask = cells inside OSM landuse residential|commercial|retail|industrial|institutional|education|religious|garages ∪ cells whose 3×3 (120 m) neighbourhood has ≥ 10 % OSM building-footprint coverage ∪ cells whose 5×5 (200 m) neighbourhood has ≥ 10 km/km² of OSM highway=residential|living_street; morphological closing 80 m; holes < 0.25 km² filled; blobs < 0.1 km² dropped; d3-contour at 0.5; Douglas–Peucker 10 m.",
+      "bytes": 68584,
+      "producedBy": "scripts/build-geography.mjs"
+    },
+    "dem": {
+      "file": "terrain/dem.json",
+      "kind": "json",
+      "classification": "REAL",
+      "fieldClassification": {
+        "elevation": "REAL",
+        "surface": "REAL",
+        "landcover": "REAL",
+        "population": "ESTIMATED"
+      },
+      "source": "AWS Open Data Terrain Tiles (Terrarium PNG) z14, https://s3.amazonaws.com/elevation-tiles-prod/terrarium/… — composite DEM (SRTM-derived on land; offshore bathymetry from the same tiles at z10)",
+      "license": "AWS Open Data \"Terrain Tiles\" (Mapzen/Tilezen \"joerd\" composite DEM). Open data; the underlying sources are public-domain or openly licensed with attribution requested. Attribution: credit the Terrain Tiles dataset (AWS Open Data, originally Mapzen/Tilezen) and its component sources — NASA/USGS SRTM (land), USGS GMTED2010, NOAA ETOPO1 and GEBCO (bathymetry); the full source list is the Tilezen attribution page https://github.com/tilezen/joerd/blob/master/docs/attribution.md. The tiles do not expose per-pixel provenance, so which component supplied a given pixel is not recorded here (SRTM is expected on land in this region).",
+      "fetchedAt": "2026-10-05T16:43:44.339Z",
+      "featureCount": 674154,
+      "bbox": [
+        79.6,
+        11.8,
+        79.92,
+        12.08
+      ],
+      "notes": "Canonical 871x774 grid (~40 m cells, row 0 = north). Elevation metres above mean sea level, little-endian Float32 in terrain/dem.bin; resampled by exact area-averaging of ~18 source pixels per cell (z14 pixel ≈ 9.3 m; underlying SRTM resolution ≈ 30 m). 288 tiles, 0 missing, 0 NODATA cells filled from neighbours. Offshore: the z14 tiles are a flat 0 m over open sea, so 157348 open-sea cells (of 161977) carry the same dataset's z10 GEBCO/ETOPO1 bathymetry (coarse, deepest -68 m in the domain; bathymetry pixels touching the coast are discarded as unreliable and filled from open-sea neighbours). SRTM is a surface model: ≈ ±10–16 m absolute vertical error, canopy/building bias; offshore values are coarse bathymetry (not survey-grade, not for navigation). The surface/landcover/population sub-rasters are merged into dem.json by finalize-data.mjs.",
+      "fieldNotes": {
+        "population": "ESTIMATED persons per cell, NOT census data (see dem.json population.method)",
+        "landcover": "REAL (OSM landuse/natural) – 0 where unmapped"
+      },
+      "subRasters": {
+        "elevation": {
+          "file": "terrain/dem.bin",
+          "encoding": "float32-le",
+          "classification": "REAL",
+          "unit": "m"
+        },
+        "surface": {
+          "file": "terrain/surface_mask.bin",
+          "encoding": "uint8",
+          "classification": "REAL"
+        },
+        "landcover": {
+          "file": "terrain/landcover.bin",
+          "encoding": "uint8",
+          "classification": "REAL (OSM landuse/natural) – 0 where unmapped"
+        },
+        "population": {
+          "file": "terrain/population_density.bin",
+          "encoding": "float32-le",
+          "classification": "ESTIMATED",
+          "unit": "persons per cell"
+        }
+      },
+      "bytes": 6750064,
+      "producedBy": "scripts/build-dem.mjs"
+    },
+    "emergency_facilities": {
+      "file": "emergency_facilities.geojson",
+      "kind": "geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "category": "ESTIMATED",
+        "type": "ESTIMATED",
+        "ownership": "ESTIMATED",
+        "area": "ESTIMATED",
+        "capacity": "ESTIMATED",
+        "capacityBasis": "ESTIMATED",
+        "featured": "CONFIGURED",
+        "description": "CONFIGURED",
+        "locationPrecision": "REAL-derived"
+      },
+      "source": "OpenStreetMap via Overpass API — assembled from hospitals.geojson, facilities.geojson, shelters.geojson and raw OSM objects by scripts/build-emergency-facilities.mjs",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-05T18:01:30.038Z",
+      "featureCount": 277,
+      "bbox": [
+        79.60342,
+        11.801759,
+        79.864001,
+        12.047355
+      ],
+      "notes": "Puducherry disaster-response facilities (four categories) · regions.sim (Puducherry urban region + surrounding response area); Karaikal, Mahe and Yanam are not covered · Facilities from verified available data — may not include every facility. Colours come only from src/config/facilityCategories.js. · counts {\"hospital\":153,\"fire\":2,\"rescue\":28,\"shelter\":94,\"total\":277}",
+      "fieldClassificationAll": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "name": "REAL",
+        "latitude": "REAL",
+        "longitude": "REAL",
+        "address": "REAL",
+        "status": "REAL",
+        "region": "REAL",
+        "source": "REAL",
+        "sources": "REAL",
+        "osmIds": "REAL",
+        "category": "ESTIMATED",
+        "type": "ESTIMATED",
+        "ownership": "ESTIMATED",
+        "area": "ESTIMATED",
+        "capacity": "ESTIMATED",
+        "capacityBasis": "ESTIMATED",
+        "featured": "CONFIGURED",
+        "description": "CONFIGURED",
+        "locationPrecision": "REAL-derived"
+      },
+      "fieldNotes": {
+        "classificationBasis": "described by scripts/finalize-data.mjs (the producing script writes no fragment); each class mirrors the class build-pois.mjs declared for the same source field (category/facilityType/ownership/area ESTIMATED, tier/curatedKey CONFIGURED, capacityEst ESTIMATED)",
+        "category": "four-category mapping (hospital|fire|rescue|shelter) of OSM tags by the documented rules of build-emergency-facilities.mjs",
+        "capacity": "shelters: ESTIMATED from the OSM footprint (capacityBasis); null for every other facility (NO DATA)",
+        "description": "template text written by the build, not a source statement"
+      },
+      "generatedAt": "2026-10-06T16:21:35.708Z",
+      "bytes": 241205,
+      "producedBy": "scripts/build-emergency-facilities.mjs",
+      "describedBy": "scripts/finalize-data.mjs (no fragment)"
+    }
+  },
+  "simulationConfig": {
+    "hospital_state": {
+      "file": "simulation_config/hospital_state.json",
+      "classification": "CONFIGURED",
+      "fieldClassification": {
+        "capacityBeds": "CONFIGURED",
+        "icuBeds": "CONFIGURED",
+        "baselineOccupancyPct": "CONFIGURED",
+        "generatorHours": "CONFIGURED",
+        "emergencyStatus": "CONFIGURED"
+      },
+      "entries": 7,
+      "notes": "Illustrative values, not official. Approximate public bed figures for the seven required hospitals only; ICU share, baseline occupancy and generator hours are illustrative seeds chosen by a deterministic hash. Replace with official data.",
+      "producedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)"
+    },
+    "population": {
+      "file": "simulation_config/population.json",
+      "classification": "ESTIMATED",
+      "targetCoreTotal": 650000,
+      "notes": "Approximate census-informed assumption: the 2011 Census of India population of the Puducherry Urban Agglomeration (Puducherry + Ozhukarai municipalities and adjoining census towns) is commonly quoted as ≈ 657 000; rounded to 650 000 for the built-up area inside regions.core. 2011 figure, not current; not verified against the census tables by this build.",
+      "producedBy": "scripts/build-buildings.mjs / build-population.mjs"
+    }
+  },
+  "pipeline": {
+    "fragments": [
+      {
+        "file": "data-raw/parts/build-buildings.json",
+        "script": "scripts/build-buildings.mjs",
+        "generatedAt": "2026-10-06T19:16:56.330Z",
+        "datasets": [
+          "buildings"
+        ],
+        "demBlocks": [
+          "population"
+        ]
+      },
+      {
+        "file": "data-raw/parts/build-dem.json",
+        "script": "scripts/build-dem.mjs",
+        "generatedAt": null,
+        "datasets": [
+          "dem"
+        ],
+        "demBlocks": []
+      },
+      {
+        "file": "data-raw/parts/build-geography.json",
+        "script": "scripts/build-geography.mjs",
+        "generatedAt": "2026-10-06T18:45:01.865Z",
+        "datasets": [
+          "coastline",
+          "sea",
+          "waterBodies",
+          "waterways",
+          "boundaries",
+          "landuse",
+          "urbanExtent"
+        ],
+        "demBlocks": []
+      },
+      {
+        "file": "data-raw/parts/build-pois.json",
+        "script": "scripts/build-pois.mjs (DATA-BUILD-POI)",
+        "generatedAt": "2026-10-06T18:52:00.215Z",
+        "datasets": [
+          "hospitals",
+          "shelters",
+          "facilities",
+          "landmarks"
+        ],
+        "demBlocks": []
+      },
+      {
+        "file": "data-raw/parts/build-rasters.json",
+        "script": "scripts/build-rasters.mjs",
+        "generatedAt": "2026-10-06T18:45:04.726Z",
+        "datasets": [],
+        "demBlocks": [
+          "surface",
+          "landcover"
+        ]
+      },
+      {
+        "file": "data-raw/parts/build-roads.json",
+        "script": "scripts/build-roads.mjs",
+        "generatedAt": "2026-10-06T18:45:03.749Z",
+        "datasets": [
+          "roads",
+          "roadgraph",
+          "intersections"
+        ],
+        "demBlocks": []
+      }
+    ],
+    "order": "fetch-osm → build-dem → build-geography → (build-roads ‖ build-rasters → build-pois) → (build-buildings → build-population ‖ build-emergency-facilities) → finalize-data → verify-data"
+  }
+}

@@ -1,0 +1,1810 @@
+{
+ "generatedAt": "2026-10-06T18:52:00.215Z",
+ "generatedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)",
+ "source": {
+  "dataset": "hospitals",
+  "description": "amenity=hospital|clinic|doctors and healthcare=hospital|clinic|centre|doctor over regions.sim. A by-id supplement file is added ONLY if one of the 7 required hospitals is not matched by those tags.",
+  "fetchedAt": "2026-10-05T17:02:22.995Z",
+  "osmBase": "2026-10-06T04:26:34Z",
+  "license": "ODbL 1.0 (© OpenStreetMap contributors)"
+ },
+ "coverage": {
+  "area": "regions.sim",
+  "bbox": {
+   "west": 79.6,
+   "south": 11.8,
+   "east": 79.92,
+   "north": 12.08,
+   "note": "Canonical DEM + simulation grid domain. Includes ~5 km of Bay of Bengal so tsunami waves originate offshore. Contains all seven required hospitals."
+  },
+  "regionRule": "region = 'Puducherry (UT)' inside OSM Puducherry admin relations r107001 / r5335580 (point-in-polygon), else 'Tamil Nadu — surrounding response area'"
+ },
+ "accounting": {
+  "rawElements": 210,
+  "features": 153,
+  "mergedIntoOtherFeatures": 33,
+  "excluded": 24,
+  "balanced": true,
+  "unaccounted": [],
+  "doubled": []
+ },
+ "counts": {
+  "byColorClass": {
+   "government": 78,
+   "other": 60,
+   "private": 9,
+   "medicalCollege": 6
+  },
+  "byOwnership": {
+   "government": 78,
+   "unknown": 60,
+   "private": 15
+  },
+  "byFacilityType": {
+   "phc": 37,
+   "clinic": 33,
+   "sub_centre": 24,
+   "general_hospital": 20,
+   "medical_college_hospital": 8,
+   "doctors": 7,
+   "nursing_home": 5,
+   "other": 5,
+   "women_children_hospital": 3,
+   "esi": 3,
+   "eye_hospital": 2,
+   "chc": 2,
+   "specialty_hospital": 2,
+   "maternity_home": 1,
+   "dental_hospital": 1
+  },
+  "byCategory": {
+   "medical_facility": 108,
+   "hospital": 45
+  },
+  "byRegion": {
+   "Puducherry (UT)": 138,
+   "Tamil Nadu — surrounding response area": 15
+  },
+  "byTier": {
+   "local": 108,
+   "secondary": 38,
+   "major": 7
+  },
+  "medicalColleges": 9,
+  "withFootprint": 86,
+  "emergencyOpen": 9
+ },
+ "required": [
+  {
+   "key": "jipmer",
+   "id": "H-r16127659",
+   "name": "Jawaharlal Institute of Postgraduate Medical Education and Research (JIPMER)",
+   "shortName": "JIPMER",
+   "lat": 11.951095,
+   "lon": 79.80011,
+   "expected": {
+    "lat": 11.9525,
+    "lon": 79.7995
+   },
+   "distanceM": 170,
+   "colorClass": "government",
+   "ownership": "government",
+   "osmIdsMerged": [
+    "r16127659",
+    "n6908065227"
+   ],
+   "locationSource": "osm-relation-centroid"
+  },
+  {
+   "key": "igggh",
+   "id": "H-w334271509",
+   "name": "Indira Gandhi Government General Hospital",
+   "shortName": "IGGGH",
+   "lat": 11.93192,
+   "lon": 79.832501,
+   "expected": {
+    "lat": 11.9319,
+    "lon": 79.8325
+   },
+   "distanceM": 2,
+   "colorClass": "government",
+   "ownership": "government",
+   "osmIdsMerged": [
+    "w334271509",
+    "w298331991"
+   ],
+   "locationSource": "osm-way-centroid"
+  },
+  {
+   "key": "igmcri",
+   "id": "H-n1397071045",
+   "name": "Indira Gandhi Medical College and Research Institute",
+   "shortName": "IGMCRI",
+   "lat": 11.940401,
+   "lon": 79.796224,
+   "expected": {
+    "lat": 11.9404,
+    "lon": 79.7962
+   },
+   "distanceM": 3,
+   "colorClass": "government",
+   "ownership": "government",
+   "osmIdsMerged": [
+    "n1397071045"
+   ],
+   "locationSource": "osm-node"
+  },
+  {
+   "key": "rggwch",
+   "id": "H-w332629251",
+   "name": "Rajiv Gandhi Government Women and Children Hospital",
+   "shortName": "RGGWCH",
+   "lat": 11.93767,
+   "lon": 79.806975,
+   "expected": {
+    "lat": 11.9377,
+    "lon": 79.8069
+   },
+   "distanceM": 9,
+   "colorClass": "government",
+   "ownership": "government",
+   "osmIdsMerged": [
+    "w332629251"
+   ],
+   "locationSource": "osm-way-centroid"
+  },
+  {
+   "key": "pims",
+   "id": "H-w464766467",
+   "name": "Pondicherry Institute of Medical Sciences",
+   "shortName": "PIMS",
+   "lat": 12.047021,
+   "lon": 79.855653,
+   "expected": {
+    "lat": 12.047,
+    "lon": 79.8556
+   },
+   "distanceM": 6,
+   "colorClass": "medicalCollege",
+   "ownership": "private",
+   "osmIdsMerged": [
+    "w464766467"
+   ],
+   "locationSource": "osm-way-centroid"
+  },
+  {
+   "key": "svmch",
+   "id": "H-n6908083730",
+   "name": "Sri Venkateshwaraa Medical College Hospital and Research Centre",
+   "shortName": "SVMCH",
+   "lat": 11.903603,
+   "lon": 79.700559,
+   "expected": {
+    "lat": 11.9036,
+    "lon": 79.7006
+   },
+   "distanceM": 4,
+   "colorClass": "medicalCollege",
+   "ownership": "private",
+   "osmIdsMerged": [
+    "n6908083730"
+   ],
+   "locationSource": "osm-node"
+  },
+  {
+   "key": "smvmch",
+   "id": "H-n1841354844",
+   "name": "Sri Manakula Vinayagar Medical College and Hospital",
+   "shortName": "SMVMCH",
+   "lat": 11.921261,
+   "lon": 79.628209,
+   "expected": {
+    "lat": 11.9213,
+    "lon": 79.6282
+   },
+   "distanceM": 4,
+   "colorClass": "medicalCollege",
+   "ownership": "private",
+   "osmIdsMerged": [
+    "n1841354844"
+   ],
+   "locationSource": "osm-node"
+  }
+ ],
+ "ownershipRule": "ARCHITECTURE §21.3: (1) explicit OSM operator:type / operator tags → (2) documented name rules (scripts/lib/poi-hospitals.mjs NAME_RULES) → (3) curated table scripts/config/hospital_ownership_curated.json (entries marked \"override\" beat a contradicting OSM tag; listed under ownershipConflicts) → (4) unknown. colorClass: government/public_sector → government (BLUE); else medical college → medicalCollege (CYAN); else private → private (PURPLE); else other (WHITE).",
+ "ownershipBasisCounts": {
+  "osm tag": 11,
+  "curated table": 12,
+  "unclassified": 60,
+  "name rule": 70
+ },
+ "classifiedByNameRuleOrCurated": [
+  {
+   "id": "H-w464766467",
+   "name": "Pondicherry Institute of Medical Sciences",
+   "ownership": "private",
+   "colorClass": "medicalCollege",
+   "basis": "curated: Pondicherry Institute of Medical Sciences (public information; verify)"
+  },
+  {
+   "id": "H-n6908083730",
+   "name": "Sri Venkateshwaraa Medical College Hospital and Research Centre",
+   "ownership": "private",
+   "colorClass": "medicalCollege",
+   "basis": "curated: Sri Venkateshwaraa Medical College Hospital and Research Centre (public information; verify) — overrides osm:operator:type=government (record n6908083730)"
+  },
+  {
+   "id": "H-n1841354844",
+   "name": "Sri Manakula Vinayagar Medical College and Hospital",
+   "ownership": "private",
+   "colorClass": "medicalCollege",
+   "basis": "curated: Sri Manakula Vinayagar Medical College and Hospital (public information; verify) — overrides osm:operator:type=government (record n1841354844)"
+  },
+  {
+   "id": "H-w592770878",
+   "name": "Aravind Eye Hospital",
+   "ownership": "private",
+   "colorClass": "private",
+   "basis": "curated: Aravind Eye Hospital (public information; verify)"
+  },
+  {
+   "id": "H-n7111517875",
+   "name": "CHC, Karikalampakkam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Community Health Centre / CHC\""
+  },
+  {
+   "id": "H-n7111517866",
+   "name": "CHC, Mannadipet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Community Health Centre / CHC\""
+  },
+  {
+   "id": "H-n7629062778",
+   "name": "ESI Hospital",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"ESI / Employees' State Insurance\""
+  },
+  {
+   "id": "H-n7111517878",
+   "name": "Government Hospital Villianur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Government / Govt\""
+  },
+  {
+   "id": "H-n7262595395",
+   "name": "Government Hospital, Vanur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Government / Govt\""
+  },
+  {
+   "id": "H-r8280940",
+   "name": "Mahatma Gandhi Dental College",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "curated: Mahatma Gandhi Postgraduate Institute of Dental Sciences (public information; verify)"
+  },
+  {
+   "id": "H-n5250702702",
+   "name": "Mahatma Gandhi Medical College and Hospital",
+   "ownership": "private",
+   "colorClass": "medicalCollege",
+   "basis": "curated: Mahatma Gandhi Medical College and Research Institute (public information; verify)"
+  },
+  {
+   "id": "H-n5361839701",
+   "name": "PIMS city centre",
+   "ownership": "private",
+   "colorClass": "private",
+   "basis": "curated: PIMS city centre (public information; verify)"
+  },
+  {
+   "id": "H-n6908100811",
+   "name": "Puducherry City Hospitals Pvt Ltd.",
+   "ownership": "private",
+   "colorClass": "private",
+   "basis": "name rule: \"Pvt Ltd / Private Limited\""
+  },
+  {
+   "id": "H-n7076759799",
+   "name": "Sri Lakshminarayana Institute of Medical Sciences",
+   "ownership": "private",
+   "colorClass": "medicalCollege",
+   "basis": "curated: Sri Lakshmi Narayana Institute of Medical Sciences (public information; verify)"
+  },
+  {
+   "id": "H-w568646586",
+   "name": "Vasan Eye Care Hospital, Puducherry",
+   "ownership": "private",
+   "colorClass": "private",
+   "basis": "curated: Vasan Eye Care Hospital (public information; verify)"
+  },
+  {
+   "id": "H-n5361839695",
+   "name": "ECHS Polyclinic",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "curated: ECHS Polyclinic (Ex-Servicemen Contributory Health Scheme) (public information; verify)"
+  },
+  {
+   "id": "H-n7629062773",
+   "name": "ESI Dispensary",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"ESI / Employees' State Insurance\""
+  },
+  {
+   "id": "H-n7629062776",
+   "name": "ESI Dispensary",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"ESI / Employees' State Insurance\""
+  },
+  {
+   "id": "H-n4735226899",
+   "name": "gouvernement health center",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Government / Govt\""
+  },
+  {
+   "id": "H-n3596879689",
+   "name": "Government Primary Health Centre, Lawspet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Government / Govt\""
+  },
+  {
+   "id": "H-n5641888510",
+   "name": "Govt Sub Centre",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Government / Govt\""
+  },
+  {
+   "id": "H-w757755841",
+   "name": "JIPMER Rural Health Centre",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "curated: JIPMER Rural Health Centre (public information; verify)"
+  },
+  {
+   "id": "H-n7262595413",
+   "name": "P.S.Palayam PHC",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517848",
+   "name": "PHC, Abishegapakkam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517858",
+   "name": "PHC, Ariyankuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517851",
+   "name": "PHC, Ariyur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517861",
+   "name": "PHC, Gorimedu",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517853",
+   "name": "PHC, Kalapet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7262595438",
+   "name": "PHC, Kandamangalam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517873",
+   "name": "PHC, Karaiyamputhur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517854",
+   "name": "PHC, Katterikuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517846",
+   "name": "PHC, Kirumampakkam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7262595347",
+   "name": "PHC, Kondur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517877",
+   "name": "PHC, Kosapalayam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7262595459",
+   "name": "PHC, Kottaikuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7262595351",
+   "name": "PHC, Madalapattu",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517870",
+   "name": "PHC, Maducarai",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n3517284156",
+   "name": "PHC, Mettupalayam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517843",
+   "name": "PHC, Mudaliarpet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517872",
+   "name": "PHC, Murungapakkam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517864",
+   "name": "PHC, Muthialpet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517860",
+   "name": "PHC, Nettapakkam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517845",
+   "name": "PHC, Sedarapet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517874",
+   "name": "PHC, Sorapet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517847",
+   "name": "PHC, Thavalakuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517869",
+   "name": "PHC, Thirukanur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7262595393",
+   "name": "Ponbur PHC",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-w261920647",
+   "name": "Primary health care, Thirubhuvanai",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-w545097158",
+   "name": "Primary Health Center - Reddiarpalayam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7111517879",
+   "name": "Primary Health Centre, Bahour",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n8204133192",
+   "name": "Primary Health Centre, Nallavadu",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n8204079115",
+   "name": "Primary Health Centre, Pillaichavady",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n8204038876",
+   "name": "Primary Health Centre, Poraiyur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n8204027877",
+   "name": "Primary Health Centre, Suthukeny",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7262595384",
+   "name": "Rampakkam PHC",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n7151467062",
+   "name": "Sub Centre Health ,Murugapakkam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n7151467067",
+   "name": "Sub Centre, Kurumbapet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204085651",
+   "name": "SubCentre, Andiarpalayam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204112513",
+   "name": "SubCentre, Aranganoor",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204062640",
+   "name": "SubCentre, Kalitheerthalkuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204066548",
+   "name": "SubCentre, Kizhur",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204105212",
+   "name": "SubCentre, Korkadu",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204161093",
+   "name": "SubCentre, Lingareddypalayam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204102936",
+   "name": "SubCentre, Manalipet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204113226",
+   "name": "SubCentre, Manapet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204051286",
+   "name": "SubCentre, Manaveli",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204090350",
+   "name": "SubCentre, Mel Satha Mangalam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204051291",
+   "name": "SubCentre, Nathamedu",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204150749",
+   "name": "SubCentre, Nonankuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204107132",
+   "name": "SubCentre, Panayadikuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204143834",
+   "name": "SubCentre, Pinnachikuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204088358",
+   "name": "SubCentre, Sandhai Pudukuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204118218",
+   "name": "SubCentre, Sellipet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204100956",
+   "name": "SubCentre, Sooramangalam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204138783",
+   "name": "SubCentre, Sorapet",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204074221",
+   "name": "SubCentre, Thimmanayakan Palayam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204176884",
+   "name": "SubCentre, Uruvaiyar",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n8204155675",
+   "name": "SubCentre, Veerampattinam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Health Sub-Centre / Sub Centre\""
+  },
+  {
+   "id": "H-n7262595375",
+   "name": "Thookanampakkam PHC",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-w396682392",
+   "name": "University Health Center",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "curated: Pondicherry University Health Centre (public information; verify)"
+  },
+  {
+   "id": "H-n7111517852",
+   "name": "UPHC, Odiansalai",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Primary Health Centre / PHC\""
+  },
+  {
+   "id": "H-n6280375035",
+   "name": "Urban Health Centre, Kurchikuppam",
+   "ownership": "government",
+   "colorClass": "government",
+   "basis": "name rule: \"Urban Health Centre\""
+  }
+ ],
+ "ownershipConflicts": [
+  {
+   "id": "H-n1841354844",
+   "osmTag": "osm:operator:type=government (record n1841354844)",
+   "curated": "private",
+   "key": "smvmch",
+   "basis": "Sri Manakula Vinayagar Medical College and Hospital (Kalitheerthalkuppam; OSM node 'Sri Manakula Vinayagar Hospital', website smvmch.ac.in) is a private self-financing medical college; public information; verify. The OSM tag operator:type=government on node 1841354844 contradicts this and is overridden (reported)."
+  },
+  {
+   "id": "H-n6908083730",
+   "osmTag": "osm:operator:type=government (record n6908083730)",
+   "curated": "private",
+   "key": "svmch",
+   "basis": "Sri Venkateshwaraa Medical College Hospital and Research Centre (Ariyur) is a private self-financing medical college; public information; verify. The OSM tag operator:type=government on node 6908083730 contradicts this and is overridden (reported)."
+  }
+ ],
+ "mergedGroups": [
+  {
+   "id": "H-n7262595459",
+   "name": "PHC, Kottaikuppam",
+   "members": [
+    {
+     "osmId": "n7262595459",
+     "name": "PHC, Kottaikuppam",
+     "lat": 11.97111,
+     "lon": 79.841556,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n2376643531",
+     "name": "Health Center",
+     "lat": 11.971037,
+     "lon": 79.841721,
+     "distanceFromPrimaryM": 20
+    }
+   ],
+   "links": [
+    {
+     "a": "n2376643531",
+     "b": "n7262595459",
+     "reason": "generic name contained in the other name, within 100 m",
+     "distM": 20
+    }
+   ]
+  },
+  {
+   "id": "H-n3406731009",
+   "name": "Hôpital Saint-Joseph",
+   "members": [
+    {
+     "osmId": "n3406731009",
+     "name": "Hôpital Saint-Joseph",
+     "lat": 11.930098,
+     "lon": 79.833949,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6907567985",
+     "name": "St. Josephs Hospital, Puducherry",
+     "lat": 11.930435,
+     "lon": 79.834309,
+     "distanceFromPrimaryM": 54
+    }
+   ],
+   "links": [
+    {
+     "a": "n3406731009",
+     "b": "n6907567985",
+     "reason": "same normalised name within 250 m",
+     "distM": 54
+    }
+   ]
+  },
+  {
+   "id": "H-n3408643724",
+   "name": "Docteur G. Rajaraman",
+   "members": [
+    {
+     "osmId": "n3408643724",
+     "name": "Docteur G. Rajaraman",
+     "lat": 11.929694,
+     "lon": 79.826764,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w1192565026",
+     "name": null,
+     "lat": 11.929614,
+     "lon": 79.826746,
+     "distanceFromPrimaryM": 9
+    }
+   ],
+   "links": [
+    {
+     "a": "n3408643724",
+     "b": "w1192565026",
+     "reason": "unnamed outline containing the named facility point",
+     "distM": 0
+    }
+   ]
+  },
+  {
+   "id": "H-n3517284156",
+   "name": "PHC, Mettupalayam",
+   "members": [
+    {
+     "osmId": "n3517284156",
+     "name": "PHC, Mettupalayam",
+     "lat": 11.939772,
+     "lon": 79.78799,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460569",
+     "name": "Mettupalayam Primary Health Center (PHC)",
+     "lat": 11.939654,
+     "lon": 79.78544,
+     "distanceFromPrimaryM": 278
+    }
+   ],
+   "links": [
+    {
+     "a": "n3517284156",
+     "b": "n6237460569",
+     "reason": "same government PHC of the same place (one per place); records 278 m apart",
+     "distM": 278
+    }
+   ]
+  },
+  {
+   "id": "H-n3596879689",
+   "name": "Government Primary Health Centre, Lawspet",
+   "members": [
+    {
+     "osmId": "n3596879689",
+     "name": "Government Primary Health Centre, Lawspet",
+     "lat": 11.954546,
+     "lon": 79.818702,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460571",
+     "name": "lawspet phc",
+     "lat": 11.955803,
+     "lon": 79.816346,
+     "distanceFromPrimaryM": 292
+    }
+   ],
+   "links": [
+    {
+     "a": "n3596879689",
+     "b": "n6237460571",
+     "reason": "same distinctive name within 500 m",
+     "distM": 292
+    }
+   ]
+  },
+  {
+   "id": "H-n5267713813",
+   "name": "Homeo Niketan",
+   "members": [
+    {
+     "osmId": "n5267713813",
+     "name": "Homeo Niketan",
+     "lat": 11.936679,
+     "lon": 79.835501,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w1192560561",
+     "name": null,
+     "lat": 11.936677,
+     "lon": 79.835614,
+     "distanceFromPrimaryM": 12
+    }
+   ],
+   "links": [
+    {
+     "a": "n5267713813",
+     "b": "w1192560561",
+     "reason": "unnamed outline within 25 m of the named facility point",
+     "distM": 1
+    }
+   ]
+  },
+  {
+   "id": "H-n5328610025",
+   "name": "Arokya Clinic",
+   "members": [
+    {
+     "osmId": "n5328610025",
+     "name": "Arokya Clinic",
+     "lat": 11.950631,
+     "lon": 79.80976,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n12187521139",
+     "name": "Arokya Clinic (Dr Kiruthika)",
+     "lat": 11.950142,
+     "lon": 79.809751,
+     "distanceFromPrimaryM": 54
+    }
+   ],
+   "links": [
+    {
+     "a": "n5328610025",
+     "b": "n12187521139",
+     "reason": "same normalised name within 250 m",
+     "distM": 54
+    }
+   ]
+  },
+  {
+   "id": "H-n5477481091",
+   "name": "Rosema Dental Clinic",
+   "members": [
+    {
+     "osmId": "n5477481091",
+     "name": "Rosema Dental Clinic",
+     "lat": 11.929721,
+     "lon": 79.826602,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w1192565027",
+     "name": null,
+     "lat": 11.92963,
+     "lon": 79.826623,
+     "distanceFromPrimaryM": 10
+    }
+   ],
+   "links": [
+    {
+     "a": "n5477481091",
+     "b": "w1192565027",
+     "reason": "unnamed outline containing the named facility point",
+     "distM": 0
+    }
+   ]
+  },
+  {
+   "id": "H-n5647992744",
+   "name": "East Coast Hospital",
+   "members": [
+    {
+     "osmId": "n5647992744",
+     "name": "East Coast Hospital",
+     "lat": 11.929846,
+     "lon": 79.826606,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w1192563114",
+     "name": null,
+     "lat": 11.929958,
+     "lon": 79.826583,
+     "distanceFromPrimaryM": 13
+    }
+   ],
+   "links": [
+    {
+     "a": "n5647992744",
+     "b": "w1192563114",
+     "reason": "unnamed outline within 25 m of the named facility point",
+     "distM": 6
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517875",
+   "name": "CHC, Karikalampakkam",
+   "members": [
+    {
+     "osmId": "n7111517875",
+     "name": "CHC, Karikalampakkam",
+     "lat": 11.865233,
+     "lon": 79.74837,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237441233",
+     "name": "karikalampakkam chc",
+     "lat": 11.865198,
+     "lon": 79.746129,
+     "distanceFromPrimaryM": 244
+    },
+    {
+     "osmId": "n7160176976",
+     "name": "Community Health Centre",
+     "lat": 11.864901,
+     "lon": 79.74841,
+     "distanceFromPrimaryM": 37
+    },
+    {
+     "osmId": "n7160276493",
+     "name": "Community health Centre",
+     "lat": 11.864881,
+     "lon": 79.748404,
+     "distanceFromPrimaryM": 39
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237441233",
+     "b": "n7111517875",
+     "reason": "same normalised name within 250 m",
+     "distM": 244
+    },
+    {
+     "a": "n7111517875",
+     "b": "n7160176976",
+     "reason": "generic name contained in the other name, within 100 m",
+     "distM": 37
+    },
+    {
+     "a": "n7111517875",
+     "b": "n7160276493",
+     "reason": "generic name contained in the other name, within 100 m",
+     "distM": 39
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517864",
+   "name": "PHC, Muthialpet",
+   "members": [
+    {
+     "osmId": "n7111517864",
+     "name": "PHC, Muthialpet",
+     "lat": 11.95263,
+     "lon": 79.831536,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460566",
+     "name": "muthialpet phc",
+     "lat": 11.954458,
+     "lon": 79.830768,
+     "distanceFromPrimaryM": 220
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237460566",
+     "b": "n7111517864",
+     "reason": "same normalised name within 250 m",
+     "distM": 220
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517872",
+   "name": "PHC, Murungapakkam",
+   "members": [
+    {
+     "osmId": "n7111517872",
+     "name": "PHC, Murungapakkam",
+     "lat": 11.906565,
+     "lon": 79.804442,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460567",
+     "name": "murugapakkam phc",
+     "lat": 11.901081,
+     "lon": 79.796087,
+     "distanceFromPrimaryM": 1095
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237460567",
+     "b": "n7111517872",
+     "reason": "same government PHC of the same place (one per place); records 1095 m apart",
+     "distM": 1095
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517843",
+   "name": "PHC, Mudaliarpet",
+   "members": [
+    {
+     "osmId": "n7111517843",
+     "name": "PHC, Mudaliarpet",
+     "lat": 11.919781,
+     "lon": 79.809873,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460568",
+     "name": "mudaliarpet phc",
+     "lat": 11.91877,
+     "lon": 79.809138,
+     "distanceFromPrimaryM": 138
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237460568",
+     "b": "n7111517843",
+     "reason": "same normalised name within 250 m",
+     "distM": 138
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517854",
+   "name": "PHC, Katterikuppam",
+   "members": [
+    {
+     "osmId": "n7111517854",
+     "name": "PHC, Katterikuppam",
+     "lat": 12.001076,
+     "lon": 79.704383,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460572",
+     "name": "katterikuppam phc",
+     "lat": 12.000948,
+     "lon": 79.66935,
+     "distanceFromPrimaryM": 3810
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237460572",
+     "b": "n7111517854",
+     "reason": "same government PHC of the same place (one per place); records 3810 m apart",
+     "distM": 3810
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517853",
+   "name": "PHC, Kalapet",
+   "members": [
+    {
+     "osmId": "n7111517853",
+     "name": "PHC, Kalapet",
+     "lat": 12.030758,
+     "lon": 79.863715,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460573",
+     "name": "kalapet phc",
+     "lat": 12.040065,
+     "lon": 79.727596,
+     "distanceFromPrimaryM": 14839
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237460573",
+     "b": "n7111517853",
+     "reason": "same government PHC of the same place (one per place); records 14839 m apart",
+     "distM": 14839
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517879",
+   "name": "Primary Health Centre, Bahour",
+   "members": [
+    {
+     "osmId": "n7111517879",
+     "name": "Primary Health Centre, Bahour",
+     "lat": 11.806314,
+     "lon": 79.742146,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460574",
+     "name": "bahour phc",
+     "lat": 11.806416,
+     "lon": 79.724669,
+     "distanceFromPrimaryM": 1902
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237460574",
+     "b": "n7111517879",
+     "reason": "same government PHC of the same place (one per place); records 1902 m apart",
+     "distM": 1902
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517858",
+   "name": "PHC, Ariyankuppam",
+   "members": [
+    {
+     "osmId": "n7111517858",
+     "name": "PHC, Ariyankuppam",
+     "lat": 11.895367,
+     "lon": 79.805153,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237460575",
+     "name": "ariyankuppam phc",
+     "lat": 11.906703,
+     "lon": 79.791551,
+     "distanceFromPrimaryM": 1944
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237460575",
+     "b": "n7111517858",
+     "reason": "same government PHC of the same place (one per place); records 1944 m apart",
+     "distM": 1944
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517877",
+   "name": "PHC, Kosapalayam",
+   "members": [
+    {
+     "osmId": "n7111517877",
+     "name": "PHC, Kosapalayam",
+     "lat": 11.939314,
+     "lon": 79.814574,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237476450",
+     "name": "kosapalayam phc",
+     "lat": 11.939299,
+     "lon": 79.812354,
+     "distanceFromPrimaryM": 242
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237476450",
+     "b": "n7111517877",
+     "reason": "same normalised name within 250 m",
+     "distM": 242
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517852",
+   "name": "UPHC, Odiansalai",
+   "members": [
+    {
+     "osmId": "n7111517852",
+     "name": "UPHC, Odiansalai",
+     "lat": 11.930059,
+     "lon": 79.82358,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237476451",
+     "name": "odiansalai phc",
+     "lat": 11.930016,
+     "lon": 79.821611,
+     "distanceFromPrimaryM": 214
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237476451",
+     "b": "n7111517852",
+     "reason": "same normalised name within 250 m",
+     "distM": 214
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517847",
+   "name": "PHC, Thavalakuppam",
+   "members": [
+    {
+     "osmId": "n7111517847",
+     "name": "PHC, Thavalakuppam",
+     "lat": 11.8676,
+     "lon": 79.793409,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237476454",
+     "name": "thavalakuppam phc",
+     "lat": 11.867565,
+     "lon": 79.791161,
+     "distanceFromPrimaryM": 245
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237476454",
+     "b": "n7111517847",
+     "reason": "same normalised name within 250 m",
+     "distM": 245
+    }
+   ]
+  },
+  {
+   "id": "H-w545097158",
+   "name": "Primary Health Center - Reddiarpalayam",
+   "members": [
+    {
+     "osmId": "w545097158",
+     "name": "Primary Health Center - Reddiarpalayam",
+     "lat": 11.930614,
+     "lon": 79.794881,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237476455",
+     "name": "reddiyarpalayam phc",
+     "lat": 11.954622,
+     "lon": 79.76308,
+     "distanceFromPrimaryM": 4370
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237476455",
+     "b": "w545097158",
+     "reason": "same government PHC of the same place (one per place); records 4344 m apart",
+     "distM": 4344
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517861",
+   "name": "PHC, Gorimedu",
+   "members": [
+    {
+     "osmId": "n7111517861",
+     "name": "PHC, Gorimedu",
+     "lat": 11.950915,
+     "lon": 79.794409,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237479463",
+     "name": "gorimedu phc",
+     "lat": 11.95076,
+     "lon": 79.792473,
+     "distanceFromPrimaryM": 211
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237479463",
+     "b": "n7111517861",
+     "reason": "same normalised name within 250 m",
+     "distM": 211
+    }
+   ]
+  },
+  {
+   "id": "H-n7111517848",
+   "name": "PHC, Abishegapakkam",
+   "members": [
+    {
+     "osmId": "n7111517848",
+     "name": "PHC, Abishegapakkam",
+     "lat": 11.859974,
+     "lon": 79.78082,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6237488013",
+     "name": "abishekapakkam phc",
+     "lat": 11.865638,
+     "lon": 79.621147,
+     "distanceFromPrimaryM": 17387
+    }
+   ],
+   "links": [
+    {
+     "a": "n6237488013",
+     "b": "n7111517848",
+     "reason": "same government PHC of the same place (one per place); records 17387 m apart",
+     "distM": 17387
+    }
+   ]
+  },
+  {
+   "id": "H-n6907555254",
+   "name": "Dr. T L Vasudevans Ent Surgical Clinic",
+   "members": [
+    {
+     "osmId": "n6907555254",
+     "name": "Dr. T L Vasudevans Ent Surgical Clinic",
+     "lat": 11.930153,
+     "lon": 79.82583,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w1192561299",
+     "name": null,
+     "lat": 11.930179,
+     "lon": 79.825616,
+     "distanceFromPrimaryM": 23
+    },
+    {
+     "osmId": "w737754786",
+     "name": null,
+     "lat": 11.93014,
+     "lon": 79.825827,
+     "distanceFromPrimaryM": 1
+    }
+   ],
+   "links": [
+    {
+     "a": "n6907555254",
+     "b": "w737754786",
+     "reason": "unnamed outline containing the named facility point",
+     "distM": 0
+    },
+    {
+     "a": "n6907555254",
+     "b": "w1192561299",
+     "reason": "unnamed outline within 25 m of the named facility point",
+     "distM": 14
+    }
+   ]
+  },
+  {
+   "id": "H-r16127659",
+   "name": "Jawaharlal Institute of Post Graduate Medical Education and Research",
+   "members": [
+    {
+     "osmId": "r16127659",
+     "name": "Jawaharlal Institute of Post Graduate Medical Education and Research",
+     "lat": 11.951095,
+     "lon": 79.80011,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6908065227",
+     "name": "JIPMER Hospital",
+     "lat": 11.954133,
+     "lon": 79.797895,
+     "distanceFromPrimaryM": 415
+    }
+   ],
+   "links": [
+    {
+     "a": "n6908065227",
+     "b": "r16127659",
+     "reason": "same name; node inside footprint",
+     "distM": 0
+    }
+   ]
+  },
+  {
+   "id": "H-n7232510174",
+   "name": "CERTH India",
+   "members": [
+    {
+     "osmId": "n7232510174",
+     "name": "CERTH India",
+     "lat": 11.91926,
+     "lon": 79.82999,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6908065228",
+     "name": "Certh India Hospital",
+     "lat": 11.92245,
+     "lon": 79.830834,
+     "distanceFromPrimaryM": 366
+    }
+   ],
+   "links": [
+    {
+     "a": "n6908065228",
+     "b": "n7232510174",
+     "reason": "same distinctive name within 500 m",
+     "distM": 366
+    }
+   ]
+  },
+  {
+   "id": "H-n6908083755",
+   "name": "Sri Arunachalam Hospital",
+   "members": [
+    {
+     "osmId": "n6908083755",
+     "name": "Sri Arunachalam Hospital",
+     "lat": 11.930458,
+     "lon": 79.824897,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w1192558684",
+     "name": null,
+     "lat": 11.930461,
+     "lon": 79.824968,
+     "distanceFromPrimaryM": 8
+    }
+   ],
+   "links": [
+    {
+     "a": "n6908083755",
+     "b": "w1192558684",
+     "reason": "unnamed outline containing the named facility point",
+     "distM": 0
+    }
+   ]
+  },
+  {
+   "id": "H-w645719826",
+   "name": "Aarupadai Veedu Medical College & Hospital",
+   "members": [
+    {
+     "osmId": "w645719826",
+     "name": "Aarupadai Veedu Medical College & Hospital",
+     "lat": 11.830541,
+     "lon": 79.780674,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "n6908094347",
+     "name": "Aarupadai Veedu Medical College and Hospital",
+     "lat": 11.831514,
+     "lon": 79.782369,
+     "distanceFromPrimaryM": 214
+    }
+   ],
+   "links": [
+    {
+     "a": "n6908094347",
+     "b": "w645719826",
+     "reason": "same name; node inside footprint",
+     "distM": 0
+    }
+   ]
+  },
+  {
+   "id": "H-n7629062777",
+   "name": "AUM Hospital",
+   "members": [
+    {
+     "osmId": "n7629062777",
+     "name": "AUM Hospital",
+     "lat": 11.953176,
+     "lon": 79.836677,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w1192829601",
+     "name": null,
+     "lat": 11.953122,
+     "lon": 79.836736,
+     "distanceFromPrimaryM": 9
+    }
+   ],
+   "links": [
+    {
+     "a": "n7629062777",
+     "b": "w1192829601",
+     "reason": "unnamed outline within 25 m of the named facility point",
+     "distM": 2
+    }
+   ]
+  },
+  {
+   "id": "H-w334271509",
+   "name": "Government General Hospital",
+   "members": [
+    {
+     "osmId": "w334271509",
+     "name": "Government General Hospital",
+     "lat": 11.93192,
+     "lon": 79.832501,
+     "distanceFromPrimaryM": 0
+    },
+    {
+     "osmId": "w298331991",
+     "name": "General Hospital",
+     "lat": 11.932123,
+     "lon": 79.832722,
+     "distanceFromPrimaryM": 33
+    }
+   ],
+   "links": [
+    {
+     "a": "w298331991",
+     "b": "w334271509",
+     "reason": "generic name contained in the other name, within 100 m",
+     "distM": 0
+    }
+   ]
+  }
+ ],
+ "forcedCuratedMerges": [],
+ "containedButSeparate": [],
+ "sameNameKeptSeparate": [
+  {
+   "ids": [
+    "H-w464766467",
+    "H-n7076759799"
+   ],
+   "names": [
+    "Pondicherry Institute of Medical Sciences",
+    "Sri Lakshminarayana Institute of Medical Sciences"
+   ],
+   "areas": [
+    "Ganapathichettikulam",
+    "Koodapakkam"
+   ],
+   "distanceM": 17796,
+   "match": "distinct",
+   "note": "same/similar name at different sites (beyond the dedup radius, no shared footprint) — kept as separate facilities"
+  },
+  {
+   "ids": [
+    "H-n5647992744",
+    "H-n2981578233"
+   ],
+   "names": [
+    "East Coast Hospital",
+    "East Coast Hospitals"
+   ],
+   "areas": [
+    "Odiansalai",
+    "Moolakulam"
+   ],
+   "distanceM": 5132,
+   "match": "equal",
+   "note": "same/similar name at different sites (beyond the dedup radius, no shared footprint) — kept as separate facilities"
+  },
+  {
+   "ids": [
+    "H-n7629062773",
+    "H-n7629062776"
+   ],
+   "names": [
+    "ESI Dispensary",
+    "ESI Dispensary"
+   ],
+   "areas": [
+    "Villianur",
+    "Odiansalai"
+   ],
+   "distanceM": 7633,
+   "match": "equal",
+   "note": "same/similar name at different sites (beyond the dedup radius, no shared footprint) — kept as separate facilities"
+  },
+  {
+   "ids": [
+    "H-n5324000227",
+    "H-n7210896665"
+   ],
+   "names": [
+    "Siva clinic",
+    "Siva clinic"
+   ],
+   "areas": [
+    "Grand Bazaar",
+    "Moolakulam"
+   ],
+   "distanceM": 6397,
+   "match": "equal",
+   "note": "same/similar name at different sites (beyond the dedup radius, no shared footprint) — kept as separate facilities"
+  }
+ ],
+ "exclusionsByReason": {
+  "veterinary": {
+   "count": 2,
+   "reason": "veterinary / animal-health facility (not human health)"
+  },
+  "diagnostic_only": {
+   "count": 2,
+   "reason": "laboratory / diagnostic-only unit without patient care"
+  },
+  "not_a_medical_facility": {
+   "count": 1,
+   "reason": "not a medical facility (Anganwadi child-care / nutrition centre of the ICDS scheme)"
+  },
+  "spa_wellness_beauty": {
+   "count": 1,
+   "reason": "spa / massage / wellness / beauty business (not a medical facility)"
+  },
+  "unnamed_unidentifiable": {
+   "count": 18,
+   "reason": "unnamed object that cannot be identified (no name / short_name and not attachable to a named facility)"
+  }
+ },
+ "emergencyEntrances": [
+  {
+   "osmId": "n8811542666",
+   "name": null,
+   "attachedTo": "H-w645719826"
+  },
+  {
+   "osmId": "n6482182714",
+   "name": null,
+   "attachedTo": "H-r16127659"
+  },
+  {
+   "osmId": "n11421106416",
+   "name": "Women and Children Emergency",
+   "attachedTo": "H-r16127659"
+  },
+  {
+   "osmId": "n14130892151",
+   "name": "Transfusion Medicine Emergency",
+   "attachedTo": "H-r16127659"
+  }
+ ]
+}

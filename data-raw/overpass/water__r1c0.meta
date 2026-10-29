@@ -1,0 +1,13 @@
+{
+ "cacheKey": "water__r1c0",
+ "label": "water__r1c0",
+ "fetchedAt": "2026-10-05T17:18:44.011Z",
+ "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "seconds": 16.5,
+ "attempts": 4,
+ "elements": 11,
+ "bytes": 27111,
+ "osmBase": "2026-10-05T17:17:21Z",
+ "transform": null,
+ "query": "[out:json][timeout:240];\n(\n  way[natural=water](11.94,79.6,12.08,79.76);\n  relation[natural=water](11.94,79.6,12.08,79.76);\n  way[waterway=riverbank](11.94,79.6,12.08,79.76);\n  relation[waterway=riverbank](11.94,79.6,12.08,79.76);\n  way[landuse=reservoir](11.94,79.6,12.08,79.76);\n  relation[landuse=reservoir](11.94,79.6,12.08,79.76);\n  way[natural=wetland](11.94,79.6,12.08,79.76);\n  relation[natural=wetland](11.94,79.6,12.08,79.76);\n  way[water](11.94,79.6,12.08,79.76);\n  relation[water](11.94,79.6,12.08,79.76);\n);\nout geom(11.78,79.58,12.1,79.94);"
+}

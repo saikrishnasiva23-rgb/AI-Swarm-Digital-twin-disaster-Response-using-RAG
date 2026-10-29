@@ -1,0 +1,13 @@
+{
+ "cacheKey": "shelters__r0c1",
+ "label": "shelters__r0c1",
+ "fetchedAt": "2026-10-05T17:59:08.542Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 5.9,
+ "attempts": 1,
+ "elements": 266,
+ "bytes": 128639,
+ "osmBase": "2026-10-05T17:57:58Z",
+ "transform": "addCenterFromBounds",
+ "query": "[out:json][timeout:240];\n(\n  nwr[amenity~\"^(school|college|university|community_centre|shelter|townhall|marketplace|place_of_worship)$\"](11.8,79.76,11.94,79.92);\n  nwr[leisure~\"^(stadium|sports_centre)$\"](11.8,79.76,11.94,79.92);\n  nwr[emergency~\"^(assembly_point|shelter)$\"](11.8,79.76,11.94,79.92);\n  nwr[building~\"^(civic|government|public|hall)$\"](11.8,79.76,11.94,79.92);\n);\nout geom;"
+}

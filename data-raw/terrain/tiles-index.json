@@ -1,0 +1,33 @@
+{
+  "zoom": 14,
+  "urlTemplate": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  "range": {
+    "z": 14,
+    "xMin": 11813,
+    "xMax": 11830,
+    "yMin": 7637,
+    "yMax": 7652,
+    "nx": 18,
+    "ny": 16,
+    "count": 288
+  },
+  "fetchedAt": "2026-10-05T16:43:44.339Z",
+  "tileCount": 288,
+  "cachedPngBytes": 16792094,
+  "missingTiles": [],
+  "bathymetry": {
+    "zoom": 10,
+    "range": {
+      "z": 10,
+      "xMin": 737,
+      "xMax": 740,
+      "yMin": 476,
+      "yMax": 479,
+      "nx": 4,
+      "ny": 4,
+      "count": 16
+    },
+    "tileCount": 16,
+    "missingTiles": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "cacheKey": "waterways__r0c1",
+ "label": "waterways__r0c1",
+ "fetchedAt": "2026-10-05T17:20:16.666Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 1.6,
+ "attempts": 3,
+ "elements": 171,
+ "bytes": 111432,
+ "osmBase": "2026-10-05T17:18:21Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  way[waterway~\"^(river|canal|stream|drain|ditch)$\"](11.8,79.76,11.94,79.92);\n);\nout geom;"
+}

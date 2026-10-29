@@ -1,0 +1,13 @@
+{
+ "cacheKey": "facilities__r0c0",
+ "label": "facilities__r0c0",
+ "fetchedAt": "2026-10-05T17:59:57.119Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 11.4,
+ "attempts": 1,
+ "elements": 27,
+ "bytes": 9904,
+ "osmBase": "2026-10-05T17:57:58Z",
+ "transform": "addCenterFromBounds",
+ "query": "[out:json][timeout:240];\n(\n  nwr[amenity~\"^(fire_station|police|ambulance_station|bus_station|ferry_terminal)$\"](11.8,79.6,11.94,79.76);\n  nwr[emergency](11.8,79.6,11.94,79.76);\n  nwr[office~\"^(government|administrative)$\"](11.8,79.6,11.94,79.76);\n  nwr[railway=station](11.8,79.6,11.94,79.76);\n  nwr[aeroway~\"^(aerodrome|helipad|terminal)$\"](11.8,79.6,11.94,79.76);\n  nwr[landuse=port](11.8,79.6,11.94,79.76);\n  nwr[harbour](11.8,79.6,11.94,79.76);\n  nwr[man_made~\"^(pier|harbour)$\"](11.8,79.6,11.94,79.76);\n  nwr[man_made~\"^(lighthouse|water_works|wastewater_plant|water_tower)$\"](11.8,79.6,11.94,79.76);\n  nwr[man_made=tower][name](11.8,79.6,11.94,79.76);\n  nwr[power~\"^(substation|plant)$\"](11.8,79.6,11.94,79.76);\n  nwr[amenity=fuel][name](11.8,79.6,11.94,79.76);\n);\nout geom;"
+}

@@ -1,0 +1,956 @@
+{
+ "generatedAt": "2026-10-06T18:52:00.215Z",
+ "generatedBy": "scripts/build-pois.mjs (DATA-BUILD-POI)",
+ "datasets": {
+  "hospitals": {
+   "file": "hospitals.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "category": "ESTIMATED",
+    "facilityType": "ESTIMATED",
+    "ownership": "ESTIMATED",
+    "isMedicalCollege": "ESTIMATED",
+    "colorClass": "ESTIMATED",
+    "specialties": "ESTIMATED",
+    "area": "ESTIMATED",
+    "footprintKind": "ESTIMATED",
+    "shortName": "CONFIGURED",
+    "tier": "CONFIGURED",
+    "curatedKey": "CONFIGURED",
+    "operatorCurated": "CONFIGURED",
+    "classificationBasis": "ESTIMATED",
+    "dedupNote": "ESTIMATED",
+    "osmIdsMerged": "ESTIMATED"
+   },
+   "fieldClassificationAll": {
+    "geometry": "REAL",
+    "name": "REAL",
+    "osmName": "REAL",
+    "nameLocal": "REAL",
+    "address": "REAL",
+    "phone": "REAL",
+    "website": "REAL",
+    "operator": "REAL",
+    "operatorType": "REAL",
+    "emergency": "REAL",
+    "osmBeds": "REAL",
+    "healthcareSpeciality": "REAL",
+    "emergencyEntrances": "REAL",
+    "wikidata": "REAL",
+    "footprint": "REAL",
+    "footprintAreaM2": "REAL",
+    "latitude": "REAL",
+    "longitude": "REAL",
+    "region": "REAL",
+    "status": "REAL",
+    "emergencyAccess": "REAL",
+    "category": "ESTIMATED",
+    "facilityType": "ESTIMATED",
+    "ownership": "ESTIMATED",
+    "isMedicalCollege": "ESTIMATED",
+    "colorClass": "ESTIMATED",
+    "specialties": "ESTIMATED",
+    "area": "ESTIMATED",
+    "footprintKind": "ESTIMATED",
+    "shortName": "CONFIGURED",
+    "tier": "CONFIGURED",
+    "curatedKey": "CONFIGURED",
+    "operatorCurated": "CONFIGURED",
+    "classificationBasis": "ESTIMATED",
+    "dedupNote": "ESTIMATED",
+    "osmIdsMerged": "ESTIMATED"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T17:02:22.995Z",
+   "featureCount": 153,
+   "bbox": [
+    79.60342,
+    11.801759,
+    79.863715,
+    12.047021
+   ],
+   "bytes": 216295,
+   "notes": "COMPLETE medical-facility dataset of the verified source (OSM) inside regions.sim (ARCHITECTURE §21.2): every human-health facility (hospitals of any size/ownership/speciality, medical-college hospitals, PHC/CHC/sub-centres, ESI, named clinics and doctors as category medical_facility); non-facilities/non-human-health objects excluded (data-raw/reports/medical_exclusions.json), duplicates merged (osmIdsMerged, dedupNote). Ownership/colorClass by the §21.3 rule (classificationBasis per feature; curated table scripts/config/hospital_ownership_curated.json — public information, verify). region and status derive from REAL OSM geometry/tags; area = nearest OSM place name. footprintKind \"site\" = campus/site outline (draw as outline, do not extrude as one building); footprintSource names the OSM element. NO capacity data here — see simulation_config/hospital_state.json (7 required hospitals only; others NO DATA). \"Hospitals from verified available dataset — OpenStreetMap (ODbL); may not include every facility.\""
+  },
+  "shelters": {
+   "file": "shelters.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "capacityEst": "ESTIMATED",
+    "capacityBasis": "ESTIMATED",
+    "elevM": "ESTIMATED",
+    "builtAreaM2": "ESTIMATED",
+    "floors": "ESTIMATED",
+    "footprintKind": "ESTIMATED",
+    "area": "ESTIMATED",
+    "selectionScore": "ESTIMATED",
+    "designation": "CONFIGURED",
+    "displayName": "CONFIGURED"
+   },
+   "fieldClassificationAll": {
+    "geometry": "REAL",
+    "name": "REAL",
+    "kind": "REAL",
+    "osmTags": "REAL",
+    "footprint": "REAL",
+    "footprintAreaM2": "REAL",
+    "address": "REAL",
+    "osmCapacity": "REAL",
+    "region": "REAL",
+    "latitude": "REAL",
+    "longitude": "REAL",
+    "capacityEst": "ESTIMATED",
+    "capacityBasis": "ESTIMATED",
+    "elevM": "ESTIMATED",
+    "builtAreaM2": "ESTIMATED",
+    "floors": "ESTIMATED",
+    "footprintKind": "ESTIMATED",
+    "area": "ESTIMATED",
+    "selectionScore": "ESTIMATED",
+    "designation": "CONFIGURED",
+    "displayName": "CONFIGURED"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T17:59:30.991Z",
+   "featureCount": 98,
+   "bbox": [
+    79.610742,
+    11.807074,
+    79.858166,
+    12.047355
+   ],
+   "bytes": 144709,
+   "notes": "Shelter CANDIDATES: real OSM buildings/sites suitable as emergency shelters (schools, colleges, community centres, town halls, stadiums, government buildings, large places of worship) plus every OSM amenity=shelter / assembly point; NOT officially designated cyclone/flood shelters (designation \"candidate\" unless OSM tags it). capacityEst ESTIMATED from footprint area (capacityBasis per feature, 2.5–4 m²/person, ≤ 5 000); elevM from the SRTM-derived DEM. All on dry land (DEM > 0.5 m, outside OSM water polygons)."
+  },
+  "facilities": {
+   "file": "facilities.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "elevM": "ESTIMATED",
+    "area": "ESTIMATED",
+    "osmIdsMerged": "ESTIMATED",
+    "displayName": "CONFIGURED"
+   },
+   "fieldClassificationAll": {
+    "geometry": "REAL",
+    "name": "REAL",
+    "kind": "REAL",
+    "subKind": "REAL",
+    "operator": "REAL",
+    "osmTags": "REAL",
+    "footprint": "REAL",
+    "footprintAreaM2": "REAL",
+    "address": "REAL",
+    "region": "REAL",
+    "latitude": "REAL",
+    "longitude": "REAL",
+    "elevM": "ESTIMATED",
+    "area": "ESTIMATED",
+    "osmIdsMerged": "ESTIMATED",
+    "displayName": "CONFIGURED"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-05T18:01:30.038Z",
+   "featureCount": 162,
+   "bbox": [
+    79.605949,
+    11.804663,
+    79.865622,
+    12.031848
+   ],
+   "bytes": 146199,
+   "notes": "Emergency & public facilities from OSM (fire, police, disaster management incl. OSM lifeguard posts, government offices incl. town halls and Raj Nivas — the raw OSM building \"Palais du Governeur\" — airport, railway/bus stations, port, helipads, lighthouse, power substations, water works). Named or significant only; Anganwadi child-care centres and private halls tagged amenity=townhall are not offices. name = OSM name (REAL); displayName = readable name (segment of a \";\"-joined OSM name, common name of a seat building, or \"<kind> (unnamed in OSM) — <place>\"). Hospitals are in hospitals.geojson; fuel stations and water towers are not included in this build."
+  },
+  "landmarks": {
+   "file": "landmarks.geojson",
+   "kind": "geojson",
+   "classification": "REAL",
+   "fieldClassification": {
+    "kind": "ESTIMATED",
+    "elevM": "ESTIMATED",
+    "area": "ESTIMATED",
+    "osmIdsMerged": "ESTIMATED",
+    "dedupNote": "ESTIMATED",
+    "mustHaveKeys": "CONFIGURED"
+   },
+   "fieldClassificationAll": {
+    "geometry": "REAL",
+    "name": "REAL",
+    "osmName": "REAL",
+    "wikidata": "REAL",
+    "wikipedia": "REAL",
+    "osmTags": "REAL",
+    "footprint": "REAL",
+    "footprintAreaM2": "REAL",
+    "address": "REAL",
+    "region": "REAL",
+    "latitude": "REAL",
+    "longitude": "REAL",
+    "kind": "ESTIMATED",
+    "elevM": "ESTIMATED",
+    "area": "ESTIMATED",
+    "osmIdsMerged": "ESTIMATED",
+    "dedupNote": "ESTIMATED",
+    "mustHaveKeys": "CONFIGURED"
+   },
+   "source": "OpenStreetMap via Overpass API",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "fetchedAt": "2026-10-06T04:27:39.330Z",
+   "featureCount": 142,
+   "bbox": [
+    79.627078,
+    11.807015,
+    79.878734,
+    12.051901
+   ],
+   "bytes": 134052,
+   "notes": "Named landmarks from OSM (monuments, temples, churches, mosques, museums, beaches, parks, heritage, viewpoints, markets, notable institutions); bus stops, paths, shops, benches and graves without notability excluded; several OSM objects of one landmark merged (osmIdsMerged, dedupNote). mustHaveKeys marks the ARCHITECTURE §5.5 must-have landmarks; Raj Nivas comes from the raw OSM building \"Palais du Governeur\" (name:en \"Governor's Residence\") with a display name from the must-have list (nameNote)."
+  }
+ },
+ "configs": {
+  "hospital_state": {
+   "file": "simulation_config/hospital_state.json",
+   "classification": "CONFIGURED",
+   "fieldClassification": {
+    "capacityBeds": "CONFIGURED",
+    "icuBeds": "CONFIGURED",
+    "baselineOccupancyPct": "CONFIGURED",
+    "generatorHours": "CONFIGURED",
+    "emergencyStatus": "CONFIGURED"
+   },
+   "entries": 7,
+   "notes": "Illustrative values, not official. Approximate public bed figures for the seven required hospitals only; ICU share, baseline occupancy and generator hours are illustrative seeds chosen by a deterministic hash. Replace with official data."
+  }
+ },
+ "report": {
+  "hospitals": {
+   "features": 153,
+   "byColorClass": {
+    "government": 78,
+    "other": 60,
+    "private": 9,
+    "medicalCollege": 6
+   },
+   "byTier": {
+    "local": 108,
+    "secondary": 38,
+    "major": 7
+   },
+   "accounting": {
+    "rawElements": 210,
+    "features": 153,
+    "mergedIntoOtherFeatures": 33,
+    "excluded": 24,
+    "balanced": true,
+    "unaccounted": [],
+    "doubled": []
+   },
+   "required": [
+    {
+     "key": "jipmer",
+     "id": "H-r16127659",
+     "name": "Jawaharlal Institute of Postgraduate Medical Education and Research (JIPMER)",
+     "shortName": "JIPMER",
+     "lat": 11.951095,
+     "lon": 79.80011,
+     "expected": {
+      "lat": 11.9525,
+      "lon": 79.7995
+     },
+     "distanceM": 170,
+     "colorClass": "government",
+     "ownership": "government",
+     "osmIdsMerged": [
+      "r16127659",
+      "n6908065227"
+     ],
+     "locationSource": "osm-relation-centroid"
+    },
+    {
+     "key": "igggh",
+     "id": "H-w334271509",
+     "name": "Indira Gandhi Government General Hospital",
+     "shortName": "IGGGH",
+     "lat": 11.93192,
+     "lon": 79.832501,
+     "expected": {
+      "lat": 11.9319,
+      "lon": 79.8325
+     },
+     "distanceM": 2,
+     "colorClass": "government",
+     "ownership": "government",
+     "osmIdsMerged": [
+      "w334271509",
+      "w298331991"
+     ],
+     "locationSource": "osm-way-centroid"
+    },
+    {
+     "key": "igmcri",
+     "id": "H-n1397071045",
+     "name": "Indira Gandhi Medical College and Research Institute",
+     "shortName": "IGMCRI",
+     "lat": 11.940401,
+     "lon": 79.796224,
+     "expected": {
+      "lat": 11.9404,
+      "lon": 79.7962
+     },
+     "distanceM": 3,
+     "colorClass": "government",
+     "ownership": "government",
+     "osmIdsMerged": [
+      "n1397071045"
+     ],
+     "locationSource": "osm-node"
+    },
+    {
+     "key": "rggwch",
+     "id": "H-w332629251",
+     "name": "Rajiv Gandhi Government Women and Children Hospital",
+     "shortName": "RGGWCH",
+     "lat": 11.93767,
+     "lon": 79.806975,
+     "expected": {
+      "lat": 11.9377,
+      "lon": 79.8069
+     },
+     "distanceM": 9,
+     "colorClass": "government",
+     "ownership": "government",
+     "osmIdsMerged": [
+      "w332629251"
+     ],
+     "locationSource": "osm-way-centroid"
+    },
+    {
+     "key": "pims",
+     "id": "H-w464766467",
+     "name": "Pondicherry Institute of Medical Sciences",
+     "shortName": "PIMS",
+     "lat": 12.047021,
+     "lon": 79.855653,
+     "expected": {
+      "lat": 12.047,
+      "lon": 79.8556
+     },
+     "distanceM": 6,
+     "colorClass": "medicalCollege",
+     "ownership": "private",
+     "osmIdsMerged": [
+      "w464766467"
+     ],
+     "locationSource": "osm-way-centroid"
+    },
+    {
+     "key": "svmch",
+     "id": "H-n6908083730",
+     "name": "Sri Venkateshwaraa Medical College Hospital and Research Centre",
+     "shortName": "SVMCH",
+     "lat": 11.903603,
+     "lon": 79.700559,
+     "expected": {
+      "lat": 11.9036,
+      "lon": 79.7006
+     },
+     "distanceM": 4,
+     "colorClass": "medicalCollege",
+     "ownership": "private",
+     "osmIdsMerged": [
+      "n6908083730"
+     ],
+     "locationSource": "osm-node"
+    },
+    {
+     "key": "smvmch",
+     "id": "H-n1841354844",
+     "name": "Sri Manakula Vinayagar Medical College and Hospital",
+     "shortName": "SMVMCH",
+     "lat": 11.921261,
+     "lon": 79.628209,
+     "expected": {
+      "lat": 11.9213,
+      "lon": 79.6282
+     },
+     "distanceM": 4,
+     "colorClass": "medicalCollege",
+     "ownership": "private",
+     "osmIdsMerged": [
+      "n1841354844"
+     ],
+     "locationSource": "osm-node"
+    }
+   ]
+  },
+  "shelters": {
+   "features": 98,
+   "inCore": 91,
+   "byKind": {
+    "school": 25,
+    "place_of_worship": 22,
+    "college": 15,
+    "shelter": 14,
+    "community_centre": 12,
+    "government": 5,
+    "stadium": 4,
+    "townhall": 1
+   },
+   "byDesignation": {
+    "candidate": 84,
+    "osm-shelter": 14
+   },
+   "totalCapacityEst": 74190,
+   "selection": {
+    "coreSpacing": 250,
+    "outerSpacing": 600,
+    "minBuilt": 350
+   },
+   "pool": 563,
+   "rejected": [
+    {
+     "osmId": "w164698095",
+     "name": "Villiyanur Temple",
+     "kind": "place_of_worship",
+     "reason": "surface_mask cell = 2 (not land)"
+    },
+    {
+     "osmId": "n11070039392",
+     "name": "Maasi Magam Ground",
+     "kind": "place_of_worship",
+     "reason": "surface_mask cell = 1 (not land)"
+    }
+   ],
+   "masks": [
+    "terrain/surface_mask.bin present: shelters must sit on land cells (0)",
+    "sea.geojson present: 1 polygon(s) used to reject offshore candidates"
+   ],
+   "waterPolygons": 147
+  },
+  "facilities": {
+   "features": 162,
+   "byKind": {
+    "government_office": 73,
+    "power_substation": 31,
+    "police": 25,
+    "water_works": 12,
+    "bus_station": 8,
+    "disaster_management": 3,
+    "helipad": 3,
+    "fire_station": 2,
+    "railway_station": 2,
+    "airport": 1,
+    "port": 1,
+    "lighthouse": 1
+   },
+   "merges": [
+    {
+     "keep": "w1177236426",
+     "drop": "w1177236427",
+     "reason": "same name within 250 m",
+     "distM": 0
+    },
+    {
+     "keep": "w1192782119",
+     "drop": "n10848063720",
+     "reason": "same name within 250 m",
+     "distM": 62
+    },
+    {
+     "keep": "w221066096",
+     "drop": "n5267714830",
+     "reason": "same name within 250 m",
+     "distM": 2
+    },
+    {
+     "keep": "n4316621643",
+     "drop": "w1192455106",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 165
+    },
+    {
+     "keep": "w1192498488",
+     "drop": "w1192498491",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 47
+    },
+    {
+     "keep": "n12160105229",
+     "drop": "w1313768477",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 18
+    },
+    {
+     "keep": "w1347741308",
+     "drop": "w1347741309",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 38
+    },
+    {
+     "keep": "w140339787",
+     "drop": "w140339788",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 66
+    },
+    {
+     "keep": "w140339787",
+     "drop": "w140339791",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 97
+    },
+    {
+     "keep": "w684943660",
+     "drop": "w684943661",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 54
+    },
+    {
+     "keep": "w684943660",
+     "drop": "w684943662",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 86
+    },
+    {
+     "keep": "w775148759",
+     "drop": "w775148760",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 68
+    },
+    {
+     "keep": "n12441385817",
+     "drop": "n12466642910",
+     "reason": "unnamed record within 250 m of a same-kind record",
+     "distM": 160
+    }
+   ],
+   "skipped": {
+    "not a facility kind of this dataset": 2,
+    "fuel station (not in this build)": 50,
+    "emergency water tank / pond": 5,
+    "power_substation: unnamed / not significant": 7,
+    "hospital (hospitals.geojson)": 10,
+    "water tower (not in this build)": 40,
+    "government_office: Anganwadi (ICDS child-care centre, not an office)": 4,
+    "government_office: not an office (retail ration/fair-price shop, lawyer, pole)": 9,
+    "emergency-ward entrance (attached to hospital)": 4,
+    "government_office: unnamed / not significant": 16,
+    "water_works: name contradicts the tag (place-of-worship name)": 1,
+    "government_office: amenity=townhall on a private hall / hotel (name is not a civic office)": 2
+   },
+   "seatBuildingsFromRawBuildings": [
+    "w332496380"
+   ]
+  },
+  "landmarks": {
+   "features": 142,
+   "byKind": {
+    "park": 42,
+    "monument": 28,
+    "heritage": 20,
+    "beach": 16,
+    "market": 13,
+    "viewpoint": 6,
+    "museum": 6,
+    "church": 5,
+    "institution": 5,
+    "temple": 1
+   },
+   "mustHave": [
+    {
+     "key": "raj-nivas",
+     "label": "Raj Nivas",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w332496380",
+       "name": "Palais du Governeur",
+       "kind": "heritage",
+       "lat": 11.934911,
+       "lon": 79.83461
+      }
+     ]
+    },
+    {
+     "key": "rock-beach-promenade",
+     "label": "Rock Beach / Promenade",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w205361183",
+       "name": "La plage de Pondichéry",
+       "kind": "beach",
+       "lat": 11.933388,
+       "lon": 79.836219
+      }
+     ]
+    },
+    {
+     "key": "gandhi-statue",
+     "label": "Gandhi statue",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-n648954462",
+       "name": "Mahatma Gandhi",
+       "kind": "monument",
+       "lat": 11.932509,
+       "lon": 79.835955
+      }
+     ]
+    },
+    {
+     "key": "sacred-heart-basilica",
+     "label": "Sacred Heart Basilica",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w285876085",
+       "name": "Basilica of the Sacred Heart of Jesus",
+       "kind": "church",
+       "lat": 11.926202,
+       "lon": 79.827013
+      }
+     ]
+    },
+    {
+     "key": "manakula-vinayagar-temple",
+     "label": "Manakula Vinayagar Temple",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w333937093",
+       "name": "Sri Manakula Vinayagar Temple",
+       "kind": "temple",
+       "lat": 11.935817,
+       "lon": 79.833612
+      }
+     ]
+    },
+    {
+     "key": "sri-aurobindo-ashram",
+     "label": "Sri Aurobindo Ashram",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w283536972",
+       "name": "Sri Aurobindo Ashram",
+       "kind": "institution",
+       "lat": 11.936803,
+       "lon": 79.83429
+      }
+     ]
+    },
+    {
+     "key": "botanical-garden",
+     "label": "Botanical Garden",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w156782317",
+       "name": "Botanical Gardern",
+       "kind": "park",
+       "lat": 11.92841,
+       "lon": 79.822702
+      }
+     ]
+    },
+    {
+     "key": "auroville-matrimandir",
+     "label": "Auroville / Matrimandir",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w45781323",
+       "name": "Matrimandir",
+       "kind": "heritage",
+       "lat": 12.00703,
+       "lon": 79.810634
+      },
+      {
+       "id": "L-w390547309",
+       "name": "Botanical Garden Auroville",
+       "kind": "park",
+       "lat": 11.986683,
+       "lon": 79.807425
+      },
+      {
+       "id": "L-w245450900",
+       "name": "Auroville Beach",
+       "kind": "beach",
+       "lat": 11.98495,
+       "lon": 79.84877
+      },
+      {
+       "id": "L-n1669890518",
+       "name": "Matrimandir viewpoint",
+       "kind": "viewpoint",
+       "lat": 12.004451,
+       "lon": 79.809808
+      },
+      {
+       "id": "L-w45781289",
+       "name": "Auroville Visitors Centre",
+       "kind": "institution",
+       "lat": 12.003855,
+       "lon": 79.800822
+      }
+     ]
+    },
+    {
+     "key": "paradise-beach",
+     "label": "Paradise Beach",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w326909927",
+       "name": "Paradise Beach",
+       "kind": "beach",
+       "lat": 11.870323,
+       "lon": 79.820022
+      }
+     ]
+    },
+    {
+     "key": "chunnambar",
+     "label": "Chunnambar",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-n4414178989",
+       "name": "Chunnambar Backwaters",
+       "kind": "park",
+       "lat": 11.881353,
+       "lon": 79.810588
+      },
+      {
+       "id": "L-n6295659886",
+       "name": "Chunnambar Boat boarding",
+       "kind": "park",
+       "lat": 11.885431,
+       "lon": 79.79983
+      }
+     ]
+    },
+    {
+     "key": "bharathi-park",
+     "label": "Bharathi Park",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w90789836",
+       "name": "Parc Bharathi",
+       "kind": "park",
+       "lat": 11.933073,
+       "lon": 79.834207
+      }
+     ]
+    },
+    {
+     "key": "puducherry-lighthouse",
+     "label": "Puducherry Lighthouse",
+     "found": true,
+     "matches": [
+      {
+       "id": "L-w140339749",
+       "name": "Pondicherry Lighthouse",
+       "kind": "heritage",
+       "lat": 11.916602,
+       "lon": 79.830849
+      },
+      {
+       "id": "L-w334270981",
+       "name": "Pondichery Old Lighthouse",
+       "kind": "heritage",
+       "lat": 11.932975,
+       "lon": 79.835616
+      }
+     ]
+    }
+   ],
+   "missingInLandmarkData": [
+    "raj-nivas"
+   ],
+   "supplementedFromBuildings": [
+    "w332496380"
+   ],
+   "merges": [
+    {
+     "keep": "w333937093",
+     "drop": "n7016742495",
+     "keepName": "Sri Manakula Vinayagar Temple",
+     "dropName": "Manakula Vinayagar Temple",
+     "reason": "same wikidata Q1888623",
+     "distM": 0
+    },
+    {
+     "keep": "n7686583985",
+     "drop": "w439443888",
+     "keepName": "National Fossil Wood Park, Tiruvakkarai",
+     "dropName": "Thiruvakkarai National Fossil Wood Park",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "w205361183",
+     "drop": "w205361184",
+     "keepName": "La plage de Pondichéry",
+     "dropName": "La plage de Pondichéry",
+     "reason": "same name within 300 m",
+     "distM": 187
+    },
+    {
+     "keep": "w398204176",
+     "drop": "w398204177",
+     "keepName": "School Of Tamil And Literature",
+     "dropName": "School Of Tamil And Literature",
+     "reason": "same name within 300 m",
+     "distM": 13
+    },
+    {
+     "keep": "w398204181",
+     "drop": "w398204182",
+     "keepName": "UNESCO",
+     "dropName": "UNESCO",
+     "reason": "same name within 300 m",
+     "distM": 27
+    },
+    {
+     "keep": "n10304747321",
+     "drop": "n10304747322",
+     "keepName": "State Emblem of India",
+     "dropName": "State Emblem of India",
+     "reason": "same name within 300 m",
+     "distM": 37
+    },
+    {
+     "keep": "w205361183",
+     "drop": "n10657324566",
+     "keepName": "La plage de Pondichéry",
+     "dropName": "Promenade",
+     "reason": "beach node inside the beach polygon",
+     "distM": 0
+    },
+    {
+     "keep": "w1490449338",
+     "drop": "n12543291951",
+     "keepName": "Mothers Flower Garden",
+     "dropName": "Mother's Flower Garden",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "w390181590",
+     "drop": "n5267670797",
+     "keepName": "Fish Market",
+     "dropName": "Fish Market",
+     "reason": "same name within 300 m",
+     "distM": 1
+    },
+    {
+     "keep": "w345027981",
+     "drop": "n3520421003",
+     "keepName": "Shanmugapuram Market",
+     "dropName": "Shanmugapuram Market",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "w90789836",
+     "drop": "n5267562519",
+     "keepName": "Parc Bharathi",
+     "dropName": "Bharathi Park",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "w229024709",
+     "drop": "n9478501834",
+     "keepName": "Bodhi Beach",
+     "dropName": "Serenity",
+     "reason": "same distinctive name within 500 m (same kind)",
+     "distM": 0
+    },
+    {
+     "keep": "w1192559789",
+     "drop": "n8869127868",
+     "keepName": "Pondy Marina Beach",
+     "dropName": "Pondy Marina",
+     "reason": "same distinctive name within 500 m (bare tourism=attraction record)",
+     "distM": 52
+    },
+    {
+     "keep": "w244016159",
+     "drop": "n5694111735",
+     "keepName": "Our Lady of Immaculate Conception Cathedral",
+     "dropName": "Notre-Dame de Pondicherry",
+     "reason": "distinctive name contained in the other name, within 500 m (bare tourism=attraction record)",
+     "distM": 0
+    },
+    {
+     "keep": "w285876085",
+     "drop": "n7016742496",
+     "keepName": "Basilica of the Sacred Heart of Jesus",
+     "dropName": "Basilica of the Sacred Heart of Jesus",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "w90789836",
+     "drop": "n7016742586",
+     "keepName": "Parc Bharathi",
+     "dropName": "Bharathi Park",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "w334270981",
+     "drop": "n7350171785",
+     "keepName": "Pondichery Old Lighthouse",
+     "dropName": "Old Lighthouse, Puducherry",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "w283536972",
+     "drop": "n11687545428",
+     "keepName": "Sri Aurobindo Ashram",
+     "dropName": "Sri Aurobindo Ashram",
+     "reason": "same name within 300 m",
+     "distM": 0
+    },
+    {
+     "keep": "n1669890518",
+     "drop": "n11687545468",
+     "keepName": "Matrimandir viewpoint",
+     "dropName": "Matrimandir Viewpoint",
+     "reason": "same name within 300 m",
+     "distM": 11
+    },
+    {
+     "keep": "n11233348841",
+     "drop": "n7020233887",
+     "keepName": "Eden Beach - Blue flag Beach",
+     "dropName": "Eden Beach",
+     "reason": "distinctive name contained in the other name, within 500 m (bare tourism=attraction record)",
+     "distM": 333
+    }
+   ],
+   "dropped": {
+    "unnamed": 36,
+    "shop / ticket counter": 12,
+    "transport stop / path (highway or public_transport tag)": 72,
+    "bench": 1,
+    "not a landmark kind": 92,
+    "grave / tomb without notability (no wikidata/wikipedia)": 2
+   }
+  },
+  "errors": [],
+  "seconds": 1.1
+ }
+}

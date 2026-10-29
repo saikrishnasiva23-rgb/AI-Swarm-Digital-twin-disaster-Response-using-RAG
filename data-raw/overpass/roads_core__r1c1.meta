@@ -1,0 +1,13 @@
+{
+ "cacheKey": "roads_core__r1c1",
+ "label": "roads_core__r1c1",
+ "fetchedAt": "2026-10-05T17:25:57.063Z",
+ "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "seconds": 30.2,
+ "attempts": 1,
+ "elements": 2364,
+ "bytes": 1207836,
+ "osmBase": "2026-10-05T17:24:25Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  way[highway~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"](11.94,79.783333,12,79.826667);\n);\nout geom;"
+}

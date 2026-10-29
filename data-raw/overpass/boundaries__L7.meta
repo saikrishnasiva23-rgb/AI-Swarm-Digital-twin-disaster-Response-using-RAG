@@ -1,0 +1,13 @@
+{
+ "cacheKey": "boundaries__L7",
+ "label": "boundaries__L7",
+ "fetchedAt": "2026-10-05T17:10:20.340Z",
+ "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "seconds": 26.2,
+ "attempts": 2,
+ "elements": 0,
+ "bytes": 247,
+ "osmBase": "2026-10-05T17:09:12Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  relation[boundary=administrative][admin_level=7](11.8,79.6,12.08,79.92);\n);\nout geom(11.78,79.58,12.1,79.94);"
+}

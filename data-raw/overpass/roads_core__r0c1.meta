@@ -1,0 +1,13 @@
+{
+ "cacheKey": "roads_core__r0c1",
+ "label": "roads_core__r0c1",
+ "fetchedAt": "2026-10-05T17:23:25.895Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 3.2,
+ "attempts": 1,
+ "elements": 3450,
+ "bytes": 1634213,
+ "osmBase": "2026-10-05T17:21:21Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  way[highway~\"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$\"](11.88,79.783333,11.94,79.826667);\n);\nout geom;"
+}

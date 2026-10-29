@@ -1,0 +1,13 @@
+{
+ "cacheKey": "places__all",
+ "label": "places__all",
+ "fetchedAt": "2026-10-05T17:22:49.166Z",
+ "mirror": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "seconds": 18.7,
+ "attempts": 1,
+ "elements": 299,
+ "bytes": 46883,
+ "osmBase": "2026-10-05T17:21:21Z",
+ "transform": null,
+ "query": "[out:json][timeout:120];\n(\n  node[place](11.7,79.5,12.18,80.02);\n);\nout body;"
+}

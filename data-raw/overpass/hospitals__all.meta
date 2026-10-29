@@ -1,0 +1,13 @@
+{
+ "cacheKey": "hospitals__all",
+ "label": "hospitals__all",
+ "fetchedAt": "2026-10-05T17:02:22.995Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 2,
+ "attempts": 3,
+ "elements": 210,
+ "bytes": 84989,
+ "osmBase": "2026-10-05T17:00:06Z",
+ "transform": "addCenterFromBounds",
+ "query": "[out:json][timeout:180];\n(\n  nwr[amenity~\"^(hospital|clinic|doctors)$\"](11.8,79.6,12.08,79.92);\n  nwr[healthcare~\"^(hospital|clinic|centre|doctor)$\"](11.8,79.6,12.08,79.92);\n);\nout geom;"
+}

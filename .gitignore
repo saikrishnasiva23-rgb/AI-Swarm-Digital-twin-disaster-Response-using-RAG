@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data-raw/
+.env
+.env.local
+*.log
+backups/
+.claude/

@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-10-06T19:16:56.330Z",
+  "script": "scripts/build-buildings.mjs",
+  "datasets": {
+    "buildings": {
+      "file": "buildings/index.json",
+      "kind": "chunked-geojson",
+      "classification": "REAL",
+      "fieldClassification": {
+        "geometry": "REAL",
+        "id": "REAL",
+        "type": "REAL|ESTIMATED",
+        "typeSource": "REAL",
+        "osmBuilding": "REAL",
+        "name": "REAL",
+        "levels": "REAL",
+        "height": "REAL|ESTIMATED",
+        "heightSource": "REAL",
+        "areaM2": "REAL-derived",
+        "centroid": "REAL-derived",
+        "orientationDeg": "REAL-derived",
+        "popEst": "ESTIMATED",
+        "facilityId": "REAL-derived"
+      },
+      "fieldClassificationRule": {
+        "type": {
+          "by": "typeSource",
+          "REAL": [
+            "osm:building",
+            "osm:amenity"
+          ],
+          "ESTIMATED": [
+            "inferred"
+          ]
+        },
+        "height": {
+          "by": "heightSource",
+          "REAL": [
+            "osm:height",
+            "osm:levels"
+          ],
+          "ESTIMATED": [
+            "estimated"
+          ]
+        }
+      },
+      "fieldNotes": {
+        "type": "REAL when typeSource is osm:building (building=* value) or osm:amenity (amenity/shop/office/healthcare/religion/… tags of the element, or the OSM facility it is the footprint of); ESTIMATED when typeSource is inferred (OSM landuse at the centroid, footprint size, or the facility site it lies in)",
+        "height": "REAL when heightSource is osm:height (tagged height) or osm:levels (tagged levels × 3.2 m + roof); ESTIMATED when heightSource is estimated (deterministic model, buildings/index.json.heightModel)",
+        "levels": "REAL OSM building:levels; null when untagged (estimated floors are NOT written here)",
+        "popEst": "ESTIMATED persons (area × floors × occupancy by type, scaled to simulation_config/population.json targetCoreTotal); NOT census data",
+        "areaM2": "REAL-derived: area of the stored (simplified) REAL footprint ring",
+        "centroid": "REAL-derived: area centroid of the stored ring",
+        "orientationDeg": "REAL-derived: long-axis azimuth (minimum-area rectangle), degrees clockwise from north in [0,180)",
+        "facilityId": "REAL-derived: same OSM id as the facility, the facility node inside the footprint, or the footprint centroid inside the facility footprint/site (spatial join of REAL geometries)"
+      },
+      "source": "OpenStreetMap via Overpass API",
+      "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+      "fetchedAt": "2026-10-06T04:26:34Z",
+      "featureCount": 34890,
+      "bbox": [
+        79.626425,
+        11.8802,
+        79.870035,
+        12.060052
+      ],
+      "notes": "34890 REAL OSM footprints in 183 chunks of 0.01° (outer ring only, DP 0.25 m, ≤ 40 vertices). 5.89% have REAL height/levels tags; the rest use the documented ESTIMATED height model. popEst ESTIMATED (core total 650000 = configured target)."
+    }
+  },
+  "demBlocks": {
+    "population": {
+      "file": "terrain/population_density.bin",
+      "encoding": "float32-le",
+      "unit": "persons per cell",
+      "classification": "ESTIMATED",
+      "method": "ESTIMATED, NOT census data: per-building popEst = effective footprint area (A up to 3000 m², 0.3 × the part above) × floors × occupancy by building type (persons/m² floor area: residential 0.045, other 0.02, healthcare 0.02, commercial 0.015, education 0.012, institutional 0.01, public 0.006, industrial 0.004, religious 0.003, agricultural 0.0005, utility 0), scaled (k = 1.4367) so the sum over buildings with centroid in regions.core equals targetCoreTotal = 650000 (simulation_config/population.json: Approximate census-informed assumption: the 2011 Census of India population of the Puducherry Urban Agglomeration (Puducherry + Ozhukarai municipalities and adjoining census towns) is commonly quoted as ≈ 657 000; rounded to 650 000 for the built-up area inside regions.core. 2011 figure, not current; not verified against the census tables by this build.); rasterised by footprint centroid into the 40 m canonical grid (871×774, row 0 = north).",
+      "total": 651035.6,
+      "source": "OpenStreetMap building footprints (REAL geometry) + ESTIMATED height/occupancy model + census-informed target total",
+      "stats": {
+        "coreTotal": 650000,
+        "maxCellPersons": 1546.7,
+        "occupiedCells": 8701,
+        "cellAreaM2Approx": 1600.6,
+        "top5Cells": [
+          {
+            "lon": 79.791596,
+            "lat": 11.904729,
+            "persons": 1546.7,
+            "row": 484,
+            "col": 521
+          },
+          {
+            "lon": 79.847807,
+            "lat": 12.021214,
+            "persons": 1330.1,
+            "row": 162,
+            "col": 674
+          },
+          {
+            "lon": 79.824294,
+            "lat": 11.940181,
+            "persons": 1187.9,
+            "row": 386,
+            "col": 610
+          },
+          {
+            "lon": 79.844868,
+            "lat": 12.014341,
+            "persons": 1059.4,
+            "row": 181,
+            "col": 666
+          },
+          {
+            "lon": 79.798576,
+            "lat": 11.950672,
+            "persons": 804.7,
+            "row": 357,
+            "col": 540
+          }
+        ]
+      },
+      "note": "Not a real-time count and not census data at cell level. Unmapped buildings (OSM completeness is partial) hold zero population; their residents are redistributed to mapped footprints by the scale factor."
+    }
+  }
+}

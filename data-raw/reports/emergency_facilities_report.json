@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-10-06T16:21:35.708Z",
+  "counts": {
+    "hospital": 153,
+    "fire": 2,
+    "rescue": 28,
+    "shelter": 94,
+    "total": 277
+  },
+  "excluded": [
+    {
+      "id": "w690723275",
+      "name": "Night Shelter",
+      "reason": "shelter_type=public_transport is not an accommodation shelter"
+    },
+    {
+      "id": "w691956725",
+      "name": "Patient Waiting Area",
+      "reason": "shelter_type=public_transport is not an accommodation shelter"
+    },
+    {
+      "id": "w1257122628",
+      "name": null,
+      "reason": "shelter_type=sun_shelter is not an accommodation shelter"
+    },
+    {
+      "id": "w1354879951",
+      "name": "Serendipity Kitchen",
+      "reason": "shelter_type=picnic_shelter is not an accommodation shelter"
+    }
+  ],
+  "sources": {},
+  "invalid": 0,
+  "duplicateIds": 0,
+  "byType": {
+    "hospital: Medical college hospital": 8,
+    "hospital: General hospital": 20,
+    "hospital: Women & children's hospital": 3,
+    "hospital: Eye hospital": 2,
+    "hospital: Maternity home": 1,
+    "hospital: Community Health Centre (CHC)": 2,
+    "hospital: ESI facility": 3,
+    "hospital: Specialty hospital": 2,
+    "hospital: Nursing home": 5,
+    "hospital: Dental hospital": 1,
+    "hospital: Clinic": 33,
+    "hospital: Medical facility": 5,
+    "hospital: Doctors' practice": 7,
+    "hospital: Primary Health Centre (PHC)": 37,
+    "hospital: Health sub-centre": 24,
+    "fire: Fire control room": 1,
+    "fire: Fire station": 1,
+    "rescue: Police station (first responder)": 25,
+    "rescue: Emergency operations / rescue coordination": 2,
+    "rescue: Lifeguard post": 1,
+    "shelter: Shelter (OSM)": 10,
+    "shelter: College (potential relief shelter)": 15,
+    "shelter: Community hall (potential relief shelter)": 12,
+    "shelter: School (potential relief shelter)": 25,
+    "shelter: Stadium (potential relief shelter)": 4,
+    "shelter: Government building (potential relief shelter)": 5,
+    "shelter: Place-of-worship hall (potential relief shelter)": 22,
+    "shelter: Town hall (potential relief shelter)": 1
+  }
+}

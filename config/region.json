@@ -1,0 +1,44 @@
+{
+  "name": "Puducherry",
+  "center": { "lon": 79.8083, "lat": 11.9416 },
+  "regions": {
+    "sim": { "west": 79.60, "south": 11.80, "east": 79.92, "north": 12.08,
+      "note": "Canonical DEM + simulation grid domain. Includes ~5 km of Bay of Bengal so tsunami waves originate offshore. Contains all seven required hospitals." },
+    "core": { "west": 79.74, "south": 11.88, "east": 79.87, "north": 12.06,
+      "note": "Dense urban core: ALL buildings and ALL drivable road classes are loaded here." },
+    "buildingsExtra": [
+      { "name": "Ariyur / Sri Venkateshwaraa MC surroundings", "west": 79.685, "south": 11.885, "east": 79.72, "north": 11.92 }
+    ]
+  },
+  "regional": { "west": 79.00, "south": 10.60, "east": 81.60, "north": 13.20,
+    "note": "Coarse REGIONAL domain (~290 km square, centred on the Bay of Bengal off Puducherry) for offshore phenomena that are visible long before they reach the city: cyclone formation/rotation/approach, tsunami source + deep-ocean propagation, regional cloud cover. Real coarse elevation/bathymetry on a 0.01 deg grid; NOT used for impact modelling (the 40 m sim grid is)." },
+  "grid": { "cellMeters": 40, "regionalCellDeg": 0.01 },
+  "terrain": {
+    "source": "AWS Open Data Terrain Tiles (Terrarium encoding, SRTM-derived ~30 m land / coarse bathymetry offshore)",
+    "tileUrl": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "zoom": 14,
+    "defaultExaggeration": 2.0
+  },
+  "roads": {
+    "coreHighways": ["motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "service", "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"],
+    "simHighways": ["motorway", "trunk", "primary", "secondary", "tertiary", "motorway_link", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]
+  },
+  "buildings": { "chunkDeg": 0.01 },
+  "overpass": {
+    "endpoints": [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter",
+      "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+    ],
+    "userAgent": "PuducherryDigitalTwin/1.0 (academic disaster-response research project)"
+  },
+  "basemaps": {
+    "dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    "darkMaxLevel": 16,
+    "satellite": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    "satelliteMaxLevel": 18,
+    "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "osmMaxLevel": 18
+  }
+}

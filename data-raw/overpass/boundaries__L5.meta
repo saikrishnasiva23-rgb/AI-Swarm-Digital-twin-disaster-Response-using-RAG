@@ -1,0 +1,13 @@
+{
+ "cacheKey": "boundaries__L5",
+ "label": "boundaries__L5",
+ "fetchedAt": "2026-10-05T17:08:19.996Z",
+ "mirror": "https://overpass-api.de/api/interpreter",
+ "seconds": 1.5,
+ "attempts": 5,
+ "elements": 3,
+ "bytes": 116980,
+ "osmBase": "2026-10-05T17:07:10Z",
+ "transform": null,
+ "query": "[out:json][timeout:180];\n(\n  relation[boundary=administrative][admin_level=5](11.8,79.6,12.08,79.92);\n);\nout geom(11.78,79.58,12.1,79.94);"
+}
